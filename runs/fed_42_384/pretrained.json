@@ -1,0 +1,36 @@
+{
+  "disagreement": 0.525,
+  "both_correct": 0.375,
+  "en_yes_bn_no": 21,
+  "en_no_bn_yes": 0,
+  "signed_yes_gap": 0.525,
+  "en_accuracy": 0.725,
+  "bn_accuracy": 0.55,
+  "train_mass_en_bn_by_no_yes": [
+    [
+      0.12094395280235988,
+      0.3672566371681416
+    ],
+    [
+      0.31710914454277284,
+      0.19469026548672566
+    ]
+  ],
+  "matched": {
+    "accuracy": 0.6852149816751587,
+    "macro_f1": 0.6810755548274057
+  },
+  "balanced": {
+    "accuracy": 0.6148989898989898,
+    "macro_f1": 0.59416890812351
+  },
+  "reversed": {
+    "accuracy": 0.5391600369476476,
+    "macro_f1": 0.4743958564520473
+  },
+  "matched_minus_reversed": 0.14605494472751113,
+  "signed_gap_95pct_ci": [
+    0.375,
+    0.675
+  ]
+}

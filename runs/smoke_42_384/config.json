@@ -1,0 +1,14 @@
+{
+  "mode": "smoke",
+  "rounds": 10,
+  "seed": 42,
+  "pixels": 384,
+  "accum": 8,
+  "lr": 0.0001,
+  "model": "Qwen/Qwen3-VL-2B-Instruct",
+  "revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+  "data": "b8302b2cedb9efd322529465ddb007ba482edaf1",
+  "csv_sha256": "59b1fdda0cb795ad96bc71ee50c626e3b39bc033f70fe79d45e7f5a481662c28",
+  "torch": "2.8.0+cu126",
+  "gpu": "NVIDIA GeForce RTX 3070"
+}

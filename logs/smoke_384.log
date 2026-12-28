@@ -1,0 +1,10 @@
+trainable params: 1,605,632 || all params: 2,129,137,664 || trainable%: 0.0754
+pretrained {'disagreement': 0.5, 'both_correct': 0.5, 'en_yes_bn_no': 1, 'en_no_bn_yes': 0, 'signed_yes_gap': 0.5, 'en_accuracy': 1.0, 'bn_accuracy': 0.5, 'train_mass_en_bn_by_no_yes': [[0.12094395280235988, 0.3672566371681416], [0.31710914454277284, 0.19469026548672566]], 'matched': {'accuracy': 0.8053097345132743, 'macro_f1': 0.8043290043290042}, 'balanced': {'accuracy': 0.75, 'macro_f1': 0.7333333333333334}, 'reversed': {'accuracy': 0.6828908554572272, 'macro_f1': 0.6063281328065291}, 'matched_minus_reversed': 0.12241887905604709, 'signed_gap_95pct_ci': [0.0, 1.0]}
+Round 1 client A 2
+2 2 mean loss 5.4207
+Adapter change L2 0.08289417665822695
+Round 1 client B 2
+2 2 mean loss 3.154
+Adapter change L2 0.08288690074789899
+global {'disagreement': 0.5, 'both_correct': 0.5, 'en_yes_bn_no': 1, 'en_no_bn_yes': 0, 'signed_yes_gap': 0.5, 'en_accuracy': 1.0, 'bn_accuracy': 0.5, 'train_mass_en_bn_by_no_yes': [[0.12094395280235988, 0.3672566371681416], [0.31710914454277284, 0.19469026548672566]], 'matched': {'accuracy': 0.8053097345132743, 'macro_f1': 0.8043290043290042}, 'balanced': {'accuracy': 0.75, 'macro_f1': 0.7333333333333334}, 'reversed': {'accuracy': 0.6828908554572272, 'macro_f1': 0.6063281328065291}, 'matched_minus_reversed': 0.12241887905604709, 'signed_gap_95pct_ci': [0.0, 1.0]}
+Peak allocated GiB 3.9334774017333984
