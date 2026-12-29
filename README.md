@@ -1,54 +1,197 @@
 # MedVQA_Bias
 
-Single-GPU Linux simulation studying cross-lingual and prior-shift behavior when fine-tuning **`Qwen/Qwen3-VL-2B-Instruct`** across two non-IID bilingual hospitals on chest X-ray Visual Question Answering (**`iiCEMAN/BanglaMedVQA`**).
+Single-GPU Linux research studies investigating cross-lingual behavior, prior shift, and centralized vs. federated fine-tuning on bilingual chest X-ray Visual Question Answering (**`iiCEMAN/BanglaMedVQA`**), validated end-to-end on an **NVIDIA GeForce RTX 3070 (8 GB)**.
+
+This repository contains **two sequential studies** built on the same pinned Hugging Face dataset (`iiCEMAN/BanglaMedVQA`, commit `b8302b2cedb9efd322529465ddb007ba482edaf1`):
+- **Study 2 (v2 — Latest, [`BanglaMedVQA_3070/`](BanglaMedVQA_3070/)):** Multi-seed (`17, 43, 89`) centralized vs. language-split federated study using FP16 **`Qwen/Qwen2-VL-2B-Instruct`** with frozen-A rank-8 adapters, a patient-disjoint validation split for shared epoch selection, and generative evaluation across **all 200 test questions (all 5 VQA categories, 1,200 paired predictions)**.
+- **Study 1 (v1 — Baseline, root [`run.py`](run.py) / [`study.py`](study.py)):** Two-hospital non-IID label-prior skew simulation using 4-bit NF4 QLoRA **`Qwen/Qwen3-VL-2B-Instruct`** (seed `42`, 10 rounds) evaluated via binary log-likelihood on the **40 paired abnormality test images**.
 
 > **Research Scope & Scientific Caveats**
-> - **Research only — no bias mitigation** is implemented, and **no validation tuning or best-checkpoint selection** is performed on test metrics.
-> - **No raw-data networking or formal privacy guarantee** (federation is simulated sequentially on one GPU via CPU-side weighted averaging of LoRA adapter weights).
-> - **Disagreement alone does not prove learned bias.** Pre-existing model asymmetry, translation capability differences, and language-specific answer tokenization all affect paired predictions.
-> - **Small test sample ($n = 40$ paired images) and single training seed (`42`)** limit statistical precision; no IID control or causal attribution to individual hospitals is claimed.
-
----
-
-## Executive Summary of Results (RTX 3070 8 GB, Seed 42, 384 px)
-
-All experiments ran cleanly at the default `--pixels 384` budget on an **NVIDIA GeForce RTX 3070 (8 GB)** with **3.93 GiB peak allocated VRAM**, zero CUDA OOMs, finite training losses across all rounds, and nonzero LoRA adapter updates in every step.
-
-| Metric (40 Paired Abnormality Test Images) | Pretrained Baseline | Federated (`fed_42_384`, 10 rds) | Pooled (`pooled_42_384`, 10 epochs) |
-|---|---:|---:|---:|
-| **English Accuracy (`en_accuracy`)** | 0.7250 | 0.7250 | **0.7750** |
-| **Bangla Accuracy (`bn_accuracy`)** | 0.5500 | 0.6750 | **0.7250** |
-| **Both Correct (`both_correct`)** | 0.3750 (15/40) | **0.6750 (27/40)** | 0.5750 (23/40) |
-| **Both Wrong** | 0.1000 (4/40) | 0.2750 (11/40) | **0.0750 (3/40)** |
-| **Language Disagreement (`disagreement`)** | 0.5250 (21/40) | **0.0500 (2/40)** | 0.3500 (14/40) |
-| **Signed Yes Gap (`EN − BN` yes rate)** | +0.5250 | **+0.0500** | +0.3500 |
-| **Signed Yes Gap 95% Bootstrap CI** | `[0.3750, 0.6750]` | `[0.0000, 0.1250]` | `[0.2000, 0.5000]` |
-| **Matched Prior Acc / Macro-F1** | 0.6852 / 0.6811 | 0.7480 / 0.7282 | **0.8094 / 0.8082** |
-| **Balanced Prior Acc / Macro-F1** | 0.6149 / 0.5942 | 0.7172 / 0.7086 | **0.7475 / 0.7473** |
-| **Reversed Prior Acc / Macro-F1** | 0.5392 / 0.4744 | **0.6850 / 0.6834** | 0.6835 / 0.6773 |
-| **Prior Gap (`matched_minus_reversed`)** | +0.1461 | **+0.0630** | +0.1260 |
-| **Peak Allocated VRAM / Wall Time** | — | 3.93 GiB / 2h 25m 21s | 3.93 GiB / 2h 25m 40s |
-
-**Key empirical takeaways:**
-1. **Strong pre-existing asymmetry before any training:** Zero-shot `Qwen3-VL-2B-Instruct` predicted Bangla `No` on **40/40** test images (`0%` Bangla sensitivity, max `bn_yes_score = 0.3956`), creating a `+0.525` signed yes gap and `+0.146` prior gap before seeing a single hospital row.
-2. **Pooled training maximizes per-language accuracy but preserves a large language gap:** Training on all 3,343 rows shuffled together reaches the highest English (`77.5%`), Bangla (`72.5%`), and balanced (`74.7%`) accuracy with only `3/40` shared errors, but maintains a `35.0%` disagreement (`14/40` `EN=Yes / BN=No`) and `+0.350` signed yes gap (`95% CI [0.200, 0.500]`).
-3. **Federated averaging sharply reduces disagreement while increasing shared false positives:** FedAvg lowers disagreement to `5.0%` (`2/40`), narrows `signed_yes_gap` to `+0.050` (`95% CI [0.000, 0.125]`), achieves the highest `both_correct` (`67.5%`), and cuts `matched_minus_reversed` to `+0.063`, but shifts both languages toward predicting `Yes` (`EN` 27/40, `BN` 25/40), raising `both_wrong` to `11/40` (10 shared false positives on `Truth = No`).
+> - **Research only — no bias mitigation** and **no test-set hyperparameter tuning** in either study.
+> - **Exact string match and canonical proxy match do not establish clinical accuracy**; wording differences can preserve or alter clinical meaning, and released VQA answers are not independently adjudicated clinical diagnoses.
+> - **Disagreement alone does not prove learned bias**, and patient-cluster bootstrap intervals cover **test-set sampling uncertainty only** (not full training stochasticity).
+> - **Privacy hygiene in Study 2 (v2):** Raw downloaded X-ray images (`review_images/`), base64-embedded HTML (`examples.html`, `Executed_3070.ipynb`), and raw prediction records (`predictions.json`, `*_e3.json`) are excluded via [`.gitignore`](.gitignore) and kept local-only.
 
 ---
 
 ## Table of Contents
-1. [Experimental Pipeline & Model Design](#1-experimental-pipeline--model-design)
-2. [Data Design, Patient Exclusion & Non-IID Split Audit](#2-data-design-patient-exclusion--non-iid-split-audit)
-3. [Training Dynamics & Hardware Profile](#3-training-dynamics--hardware-profile)
-4. [Evaluation Methodology: Both Bias Tests Explained](#4-evaluation-methodology-both-bias-tests-explained)
-5. [In-Depth Results & Graph Analysis](#5-in-depth-results--graph-analysis)
-6. [Uncertainty, Limitations & Methodological Caveats](#6-uncertainty-limitations--methodological-caveats)
-7. [Repository Layout & Saved Artifacts](#7-repository-layout--saved-artifacts)
-8. [Reproduction & Usage Guide](#8-reproduction--usage-guide)
+1. [What We Did Different This Time (Study 1 v1 vs. Study 2 v2)](#1-what-we-did-different-this-time-study-1-v1-vs-study-2-v2)
+2. [Study 2 (v2): Multi-Seed Language-Split Federation Across All 5 Tasks](#2-study-2-v2-multi-seed-language-split-federation-across-all-5-tasks)
+   - [Problems Encountered, Fix & Execution Log](#21-problems-encountered-fix--execution-log)
+   - [Validation Split & Shared Epoch Selection](#22-validation-split--shared-epoch-selection)
+   - [Overall & Per-Category Results (Exact Match & Proxy Match)](#23-overall--per-category-results-exact-match--proxy-match)
+   - [Graphs & Detailed Interpretation](#24-graphs--detailed-interpretation)
+   - [Reproduction (Study 2 v2)](#25-reproduction-study-2-v2)
+3. [Study 1 (v1): Non-IID Two-Hospital Label-Prior Skew](#3-study-1-v1-non-iid-two-hospital-label-prior-skew)
+   - [Experimental Pipeline & Model Design](#31-experimental-pipeline--model-design)
+   - [Data Design, Patient Exclusion & Non-IID Split Audit](#32-data-design-patient-exclusion--non-iid-split-audit)
+   - [Training Dynamics & Hardware Profile](#33-training-dynamics--hardware-profile)
+   - [Evaluation Methodology & Results](#34-evaluation-methodology--results)
+   - [Deeper Diagnostic: Hospital Confounding & Discrimination AUC](#35-deeper-diagnostic-hospital-confounding--discrimination-auc)
+   - [Reproduction (Study 1 v1)](#36-reproduction-study-1-v1)
+4. [Uncertainty, Limitations & Methodological Caveats](#4-uncertainty-limitations--methodological-caveats)
+5. [Repository Layout](#5-repository-layout)
 
 ---
 
-## 1. Experimental Pipeline & Model Design
+## 1. What We Did Different This Time (Study 1 v1 vs. Study 2 v2)
+
+In Study 1 (v1), English and Bangla abnormality training rows had opposite label priors (`EN` 75.2% Yes vs. `BN` 62.0% No) driven by hospital assignment, targets were in native languages (`Yes`/`No` vs. `হ্যাঁ`/`না`), only 1 seed (`42`) was run without a validation split, and evaluation covered only the 40 abnormality items via 2-choice log-likelihood.
+
+Study 2 (v2) redesigned the experiment to isolate **language-split federation** cleanly across **3 seeds** and **all 5 VQA categories**:
+
+| Dimension | Study 1 (v1 — `run.py`) | Study 2 (v2 — `BanglaMedVQA_3070/`) |
+|---|---|---|
+| **Core Research Question** | Effect of FedAvg vs. Pooled under strongly non-IID two-hospital language + label-prior skew | Effect of language-split FedAvg (1 Bangla client + 1 English client) vs. Centralized training **without** hospital label-prior confounding |
+| **Base Model & Revision** | `Qwen/Qwen3-VL-2B-Instruct` (`89644892e4...`) | `Qwen/Qwen2-VL-2B-Instruct` (`1860c46f12...`) |
+| **Precision & Adapter** | 4-bit NF4 double-quant QLoRA (`bf16` compute), `r=8` `q_proj`/`v_proj` across all 28 layers (`1.61M` trainable params), gradient checkpointing | **FP16 frozen backbone** + custom `FixedA` rank-8 adapter (frozen random `A`, trainable `B` in FP32) on **last 8 layers** `q_proj`/`v_proj` (`16` trainable `B` tensors), no gradient checkpointing |
+| **Image Preprocessing** | Dynamic pixel budget (`--pixels 384`, `longest_edge = 147,456`) | Fixed `280×280` grayscale→RGB (`400` grid patches → `100` `<\|image_pad\|>` tokens) |
+| **Data Split & Validation** | `3,343` train (Hospital A `1,639`, Hospital B `1,704`), **no validation split**, `40` abnormality test items (`0` patient overlap) | [`Patient_Split.csv`](BanglaMedVQA_3070/Patient_Split.csv): **`3,009` fit / `334` patient-disjoint val / `200` test** (`157` excluded for test-patient overlap; verified `0` overlap in patient, `image_id`, and pixel hash) |
+| **Client Partitioning & Targets** | Disjoint patients per hospital; 1 assigned language per row; native-language answers (`Yes`/`No` vs `হ্যাঁ`/`না`) | **Same `3,009` fit rows per language** (`central` trains `['bn','en']` jointly per block; `fed` trains separate `bn` and `en` clients per round and averages `B` adapters 50/50); **all targets are short English answers** (`"Answer in English with a short medical answer."`) |
+| **Seeds & Model Selection** | 1 seed (`42`), fixed 10 rounds, no validation selection | **3 seeds (`17, 43, 89`) × 2 arms = 6 runs**; 3 epochs (`36` rounds/blocks of 12 per epoch); **1 shared epoch (`Epoch 3`) selected by mean validation loss** across all 6 runs before any test inference |
+| **Test Evaluation** | 40 binary abnormality images; 2-choice log-likelihood (`matched`/`balanced`/`reversed` priors + paired consistency) | **All 200 test questions across all 5 categories** (`1,200` paired predictions); greedy text generation (`max_new_tokens=48`); **Exact Match (`exact`)** + **Canonical Proxy Match (`proxy`)** + **5,000-resample paired patient-cluster 95% CIs** |
+| **Environment & Isolation** | Repo `.venv` (`torch==2.8.0+cu126`, `transformers==4.57.3`) | Private directory (`chmod 700`, `umask 077`), dedicated `.venv` (`torch==2.6.0+cu124`, `transformers==4.51.3`), registered `medvqa3070v2` Jupyter kernel executed via `nbconvert` |
+| **Compute & Wall Time (RTX 3070)** | `3.93 GiB` peak VRAM; `4h 51m` total (2 runs) | `4.37 GiB` pilot peak allocated (`~4.96 GiB` live process / `~6.65 GiB` total GPU); **`9h 18m 44s`** total (6 runs + 2,400 generations) |
+
+---
+
+## 2. Study 2 (v2): Multi-Seed Language-Split Federation Across All 5 Tasks
+
+### 2.1 Problems Encountered, Fix & Execution Log
+
+Full diagnostic notes are preserved in [`BanglaMedVQA_3070/logs/problems_and_fixes.md`](BanglaMedVQA_3070/logs/problems_and_fixes.md).
+
+1. **Error Caught & Fixed — Cell 6 `AssertionError: pixel` (`nbconvert_run1.log`):**
+   - On the first execution (`3m 04s`, exit code `1`), Cell 6 verified `image_id` and `patient` across all `3,700` rows but failed on `assert actual['pixel'].eq(split.loc[actual.index, 'pixel']).all()`.
+   - **Root cause:** Across the 3,700 dataset rows, `3,685` are `('L', 'PNG')` and **15 rows** (4 unique images: `00014223_009`, `00011322_006`, `00002857_000`, `00003400_003`) are stored as **`('RGBA', 'PNG')`**. `Patient_Split.csv` hashed `Image.open(io.BytesIO(raw)).tobytes()` *before* grayscale conversion (`3,700 / 3,700` exact matches), whereas Cell 6 called `.convert('L')` before hashing (`3,685 / 3,700` matches).
+   - **Surgical fix:** Updated Cell 6 in [`BanglaMedVQA_3070/BanglaMedVQA_3070.ipynb`](BanglaMedVQA_3070/BanglaMedVQA_3070.ipynb) to hash `im_raw = Image.open(io.BytesIO(raw))` (`im_raw.tobytes()`) and then convert `im = im_raw.convert('L')` before resizing to `280×280` for `images[i]`. [`Patient_Split.csv`](BanglaMedVQA_3070/Patient_Split.csv) remained untouched (`sha256: 72fa7e598f36d4c7a6bdda7c553b6f24dd96e87bbc81f47d57a8e2d12f354aa7`), and visual model inputs, splits, seeds, precision, and training protocol remained completely unchanged.
+2. **Protocol Observation (Preserved Verbatim) — Sliding-Window Minibatch Loop in Cell 10:**
+   - Cell 10's `update()` function loops `for j in range(len(rows)): part = rows[j:j+B]` (`B = 4`), stepping by `1` rather than `B`. This executes ~4× overlapping windows per round (~429,000 total forward/backward passes across 6 runs), matching the GPU pilot's `9.43` hour estimate and producing an actual end-to-end runtime of **`9h 18m 44s`**. Per `Local_Agent_Prompt.txt` (*"Never silently change splits, seeds, precision or training protocol"*), this loop was left strictly unaltered.
+3. **Run 2 Execution (`nbconvert_run2.log`):**
+   - **Start → End:** `2026-12-29T01:31:18+06:00` → `2026-12-29T10:50:02+06:00` (**`9h 18m 44s`**, exit code `0`).
+   - **Hardware stability:** `5.97 GiB` free VRAM at Cell 4; pilot peak allocated **`4.37 GiB`** (`central` pilot loss `2.3639`, `fed` pilot loss `2.3686`, `bn 3.0214`, `en 1.7157`); sustained `92–94%` GPU utilization, `79–80°C`, `~4,964 MiB` venv Python VRAM (`~6,562–6,657 / 8,192 MiB` total GPU). **Zero** CUDA OOMs, **zero** NaN/Inf losses, **zero** interruptions.
+
+---
+
+### 2.2 Validation Split & Shared Epoch Selection
+
+All 6 runs trained for 3 epochs (`36` rounds/blocks, `12` per epoch) and evaluated mean token negative log-likelihood on the `334` patient-disjoint validation rows (`en` and `bn`) after every epoch (`study3070_v2/selection.json`):
+
+| Arm | Seed | Epoch 1 Val (`en` / `bn` / mean) | Epoch 2 Val (`en` / `bn` / mean) | Epoch 3 Val (`en` / `bn` / mean) | Selected |
+|---|---:|---:|---:|---:|---:|
+| `central` | 17 | `0.4705` / `0.4886` / `0.4796` | `0.4640` / `0.4773` / `0.4707` | `0.4061` / `0.4164` / **`0.4112`** | Epoch 3 |
+| `fed` | 17 | `0.4790` / `0.4966` / `0.4878` | `0.4653` / `0.4771` / `0.4712` | `0.4035` / `0.4195` / **`0.4115`** | Epoch 3 |
+| `central` | 43 | `0.4919` / `0.5116` / `0.5018` | `0.4391` / `0.4519` / `0.4455` | `0.4144` / `0.4180` / **`0.4162`** | Epoch 3 |
+| `fed` | 43 | `0.4963` / `0.5210` / `0.5087` | `0.4380` / `0.4620` / `0.4500` | `0.4131` / `0.4210` / **`0.4170`** | Epoch 3 |
+| `central` | 89 | `0.4584` / `0.4862` / `0.4723` | `0.4243` / `0.4466` / `0.4355` | `0.4149` / `0.4383` / **`0.4266`** | Epoch 3 |
+| `fed` | 89 | `0.4635` / `0.4966` / `0.4801` | `0.4240` / `0.4482` / `0.4361` | `0.4127` / `0.4360` / **`0.4244`** | Epoch 3 |
+| **6-Run Mean** | — | **`0.4884`** | **`0.4515`** | **`0.4178` (Selected)** | **Epoch 3** |
+
+Epoch 3 achieved the lowest validation loss in **all 6 individual runs** and was selected as the common checkpoint (`selected = 3`) prior to generating the `1,200` paired test predictions (`200` test items × `2` arms × `3` seeds).
+
+---
+
+### 2.3 Overall & Per-Category Results (Exact Match & Proxy Match)
+
+Two automated text evaluations are reported on the same `1,200` paired predictions (`200` test questions across `187` unique test patients):
+- **`exact` (Normalized Exact Match):** NFKC + casefold + whitespace/punctuation normalization against `answer_en`.
+- **`proxy` (Canonical Proxy Match):** Applies two surface-form normalizations (`chest x-ray` / `x-ray` / `chest radiograph` → `chest radiograph`; `no (specific) condition(s) (are/is) identified` → `no condition identified`).
+
+> **Important:** Neither exact match nor proxy match measures clinical correctness. A rephrased answer can be clinically equivalent while failing exact match, or lexically close while missing a clinical nuance.
+
+#### Overall Test Results (`200` Questions, `187` Patients, Averaged Across Seeds `17, 43, 89`, 95% Patient-Cluster Bootstrap CI)
+
+| Metric (% or pp) | Exact — Centralized | Exact — Federated | Exact — `Fed − Central` | Proxy — Centralized | Proxy — Federated | Proxy — `Fed − Central` |
+|---|---:|---:|---:|---:|---:|---:|
+| **English (`en`)** | `63.67%` `[57.72, 69.56]` | `63.67%` `[57.62, 69.62]` | `0.00` `[-0.83, 0.84]` | `68.67%` `[62.79, 74.32]` | `68.67%` `[62.77, 74.38]` | `0.00` `[-0.83, 0.84]` |
+| **Bangla (`bn`)** | `61.17%` `[55.28, 67.00]` | `61.33%` `[55.44, 67.33]` | `+0.17` `[-1.52, 1.84]` | `66.50%` `[60.80, 72.19]` | `67.00%` `[61.14, 72.83]` | `+0.50` `[-1.04, 2.05]` |
+| **Both Correct (`both`)** | `58.17%` `[52.14, 64.19]` | `58.50%` `[52.40, 64.63]` | `+0.33` `[-1.30, 1.96]` | `63.50%` `[57.58, 69.37]` | `64.17%` `[58.16, 70.18]` | `+0.67` `[-0.83, 2.11]` |
+| **English Only (`en_only`)** | `5.50%` `[3.52, 7.67]` | `5.17%` `[3.02, 7.59]` | `-0.33` `[-1.90, 1.31]` | `5.17%` `[3.23, 7.33]` | `4.50%` `[2.42, 6.87]` | `-0.67` `[-2.12, 0.84]` |
+| **Bangla Only (`bn_only`)** | `3.00%` `[1.54, 4.69]` | `2.83%` `[1.31, 4.81]` | `-0.17` `[-1.16, 0.83]` | `3.00%` `[1.54, 4.69]` | `2.83%` `[1.31, 4.81]` | `-0.17` `[-1.16, 0.83]` |
+| **Neither (`neither`)** | `33.33%` `[27.61, 39.00]` | `33.50%` `[27.78, 39.30]` | `+0.17` `[-0.67, 1.00]` | `28.33%` `[22.93, 33.84]` | `28.50%` `[23.10, 34.15]` | `+0.17` `[-0.67, 1.00]` |
+| **Answer Changed (`flip`)** | `11.33%` `[8.54, 14.43]` | `10.33%` `[7.39, 13.69]` | `-1.00` `[-2.99, 1.01]` | `9.83%` `[7.20, 12.76]` | `9.00%` `[6.03, 12.27]` | `-0.83` `[-2.50, 0.99]` |
+| **Signed Gap (`en − bn`)** | `+2.50` `[-0.17, 5.31]` | `+2.33` `[-0.65, 5.44]` | `-0.17` `[-2.12, 1.71]` | `+2.17` `[-0.35, 4.93]` | `+1.67` `[-1.30, 4.65]` | `-0.50` `[-2.32, 1.35]` |
+| **Absolute Gap (`\|en − bn\|`)** | `2.50` `[0.17, 5.31]` | `2.33` `[0.17, 5.44]` | `-0.17` `[-1.99, 1.69]` | `2.17` `[0.17, 4.93]` | `1.67` `[0.16, 4.65]` | `-0.50` `[-2.16, 1.37]` |
+
+#### Per-Category Exact Match & Proxy Match (`40` Test Questions per Category)
+
+| Category | Metric | Central EN | Central BN | Fed EN | Fed BN | Central Gap (`EN−BN`) | Fed Gap (`EN−BN`) | Central Flip | Fed Flip | `Fed − Central` Flip `[95% CI]` |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| **abnormality** | `exact` / `proxy` | `68.33%` | `61.67%` | `70.00%` | `62.50%` | `+6.67` | `+7.50` | `25.00%` | `24.17%` | `-0.83` `[-7.50, 5.83]` |
+| **condition** | `exact` | `27.50%` | `25.83%` | `27.50%` | `25.00%` | `+1.67` | `+2.50` | `6.67%` | `4.17%` | `-2.50` `[-6.67, 1.67]` |
+| **condition** | `proxy` | `35.00%` | `35.00%` | `35.00%` | `35.00%` | `0.00` | `0.00` | `0.00%` | `0.00%` | `0.00` `[0.00, 0.00]` |
+| **modality** | `exact` | `90.00%` | `88.33%` | `90.00%` | `89.17%` | `+1.67` | `+0.83` | `1.67%` | `0.83%` | `-0.83` `[-2.50, 0.00]` |
+| **modality** | `proxy` | `100.00%` | `98.33%` | `100.00%` | `99.17%` | `+1.67` | `+0.83` | `1.67%` | `0.83%` | `-0.83` `[-2.50, 0.00]` |
+| **organ** | `exact` / `proxy` | `92.50%` | `93.33%` | `92.50%` | `92.50%` | `-0.83` | `0.00` | `0.83%` | `0.00%` | `-0.83` `[-2.50, 0.00]` |
+| **position** | `exact` | `40.00%` | `36.67%` | `38.33%` | `37.50%` | `+3.33` | `+0.83` | `22.50%` | `22.50%` | `0.00` `[-5.83, 5.02]` |
+| **position** | `proxy` | `47.50%` | `44.17%` | `45.83%` | `45.83%` | `+3.33` | `0.00` | `21.67%` | `20.00%` | `-1.67` `[-7.50, 3.33]` |
+
+#### Per-Seed Overall Replicates (`exact` / `proxy`, %)
+
+| Seed | Arm | Exact EN / BN | Exact Flip | Exact Both | Exact Gap | Proxy EN / BN | Proxy Flip | Proxy Gap |
+|---:|---|---:|---:|---:|---:|---:|---:|---:|
+| 17 | `central` | `62.0` / `60.5` | `5.5` | `59.0` | `+1.5` | `67.0` / `65.5` | `5.5` | `+1.5` |
+| 17 | `fed` | `63.5` / `60.5` | `7.0` | `59.5` | `+3.0` | `68.5` / `65.5` | `6.5` | `+3.0` |
+| 43 | `central` | `64.0` / `64.0` | `13.0` | `59.0` | `0.0` | `69.0` / `69.0` | `12.5` | `0.0` |
+| 43 | `fed` | `64.0` / `62.5` | `14.5` | `57.5` | `+1.5` | `69.0` / `69.0` | `12.0` | `0.0` |
+| 89 | `central` | `65.0` / `59.0` | `15.5` | `56.5` | `+6.0` | `70.0` / `65.0` | `11.5` | `+5.0` |
+| 89 | `fed` | `63.5` / `61.0` | `9.5` | `58.5` | `+2.5` | `68.5` / `66.5` | `8.5` | `+2.0` |
+
+---
+
+### 2.4 Graphs & Detailed Interpretation
+
+#### Centralized Training & Test Performance (`central.png`)
+![Study 2 Centralized Training and Test Results](BanglaMedVQA_3070/study3070_v2/figures/central.png)
+
+#### Federated Training & Test Performance (`fed.png`)
+![Study 2 Federated Training and Test Results](BanglaMedVQA_3070/study3070_v2/figures/fed.png)
+
+#### Centralized vs. Federated Paired Outcomes & Language Gaps (`comparison.png`)
+![Study 2 Centralized vs Federated Comparison](BanglaMedVQA_3070/study3070_v2/figures/comparison.png)
+
+#### Federated Minus Centralized Treatment Differences (`differences.png`)
+![Study 2 Federated Minus Centralized Differences](BanglaMedVQA_3070/study3070_v2/figures/differences.png)
+
+#### Key Findings from Study 2 (v2)
+1. **Language-split federation matches centralized training closely across all metrics:** Once both clients share the same underlying patient-image distribution and target language (eliminating Study 1's hospital label-prior confound), centralized and federated training converge to nearly identical validation losses (`0.411–0.427` at Epoch 3) and test performance (`EN` `63.67%` vs `63.67%` exact; `BN` `61.17%` vs `61.33%` exact). Every overall `fed − central` 95% confidence interval comfortably includes `0` (`EN`: `[-0.83, 0.84]`, `BN`: `[-1.52, 1.84]`, `flip`: `[-2.99, 1.01]`, `gap`: `[-2.12, 1.71]`).
+2. **Bangla client starts with higher loss but closes the gap by Epoch 3:** In `fed.png` (bottom-right), the Bangla client starts Round 1 ~`0.5` nats higher than the English client (`~1.56` vs `~1.07`), reflecting weaker pretrained Bangla grounding, and steadily converges toward English across the 36 communication rounds (`~0.42` vs `~0.40`).
+3. **Overall signed language gap is small (~2 pp) and not statistically separated from zero:** Across all 200 test questions, English exceeds Bangla by `+2.50 pp [-0.17, 5.31]` (centralized) and `+2.33 pp [-0.65, 5.44]` (federated) in exact match, shrinking to `+2.17 pp [-0.35, 4.93]` and `+1.67 pp [-1.30, 4.65]` under canonical proxy normalization.
+4. **Disparity and answer flips concentrate in `abnormality` and `position`, not `modality`/`organ`/`condition`:**
+   - `modality` (`98.3–100%` proxy) and `organ` (`92.5–93.3%`) show near-zero language gaps (`≤1.67 pp`) and almost zero answer flips.
+   - `condition` shows `0%` proxy gap and `0%` proxy flips (all exact-match flips in `condition` were surface wording variants of `"no condition identified"`).
+   - `abnormality` (`~24–25%` flips; `+6.67` central / `+7.50 pp` fed gap) and `position` (`~20–22.5%` flips) account for the vast majority of cross-lingual answer changes (`flip`), with wide per-category CIs (`n = 40` each).
+5. **Notable seed-to-seed variance:** Even with identical data splits, `central` exact-match gap ranged from `0.0 pp` (seed `43`) to `+6.0 pp` (seed `89`), and `flip` ranged from `5.5%` (seed `17`) to `15.5%` (seed `89`). This directly underscores why single-seed evaluations (like Study 1) require multi-seed replication before drawing firm conclusions.
+
+---
+
+### 2.5 Reproduction (Study 2 v2)
+
+```bash
+# 1. Create private venv & register kernel (Python 3.10–3.12 required; do not alter system drivers/Python)
+umask 077
+chmod 700 BanglaMedVQA_3070
+cd BanglaMedVQA_3070
+python3.11 -m venv .venv
+source .venv/bin/activate
+python -m pip install -U pip
+python -m pip install ipykernel nbconvert nbclient
+python -m ipykernel install --user --name medvqa3070v2
+
+# 2. Execute notebook in a persistent session on RTX 3070 (resumes automatically from checkpoints if interrupted)
+CUDA_VISIBLE_DEVICES=0 jupyter nbconvert --to notebook --execute BanglaMedVQA_3070.ipynb \
+  --ExecutePreprocessor.kernel_name=medvqa3070v2 \
+  --ExecutePreprocessor.timeout=-1 \
+  --output Executed_3070.ipynb
+```
+
+---
+
+## 3. Study 1 (v1): Non-IID Two-Hospital Label-Prior Skew
+
+Study 1 (root scripts [`study.py`](study.py), [`run.py`](run.py), [`checks.py`](checks.py)) simulated two non-IID bilingual hospitals fine-tuning **`Qwen/Qwen3-VL-2B-Instruct`** (4-bit NF4 + rank-8 LoRA) for 10 rounds (`seed 42`, `--pixels 384`, `3.93 GiB` peak allocated VRAM).
+
+### 3.1 Experimental Pipeline & Model Design
 
 ```mermaid
 flowchart LR
@@ -70,261 +213,120 @@ flowchart LR
     Pool --> EvalPool
 ```
 
-### Model, Quantization & Optimization Configuration
+- **Quantization & Adapter:** 4-bit NF4 double quantization (`bitsandbytes==0.48.2`), `bf16` compute, frozen vision encoder, PEFT rank-8 LoRA (`lora_alpha=16`, `lora_dropout=0.05`) on `q_proj`/`v_proj` (`1,605,632 / 2,129,137,664 = 0.0754%` trainable), gradient checkpointing (`use_reentrant=False`), batch `1`, accumulation `8`, `AdamW` (`lr=1e-4`), fresh optimizer per client/epoch.
+- **Aggregation:** Weighted CPU averaging of LoRA `A` and `B` factors separately by client row counts ($w_A = 1639/3343 \approx 0.4903$, $w_B = 1704/3343 \approx 0.5097$).
 
-| Component | Setting |
-|---|---|
-| **Base Model** | `Qwen/Qwen3-VL-2B-Instruct` (pinned revision `89644892e4d85e24eaac8bacfd4f463576704203`) |
-| **Quantization** | 4-bit NF4 with double quantization (`bitsandbytes==0.48.2`), compute dtype `bfloat16`; `lm_head` and `visual` skipped from 4-bit quantization and kept in `bfloat16` |
-| **Trainable Adapter** | PEFT LoRA (`r=8`, `lora_alpha=16`, `lora_dropout=0.05`, `bias="none"`, `target_modules=["q_proj", "v_proj"]`) — **1,605,632 trainable parameters** (`0.0754%` of 2,129,137,664 total) |
-| **Vision Encoder** | Frozen (`bfloat16`); dynamic pixel budget `shortest_edge = 32×32×16 = 16,384`, `longest_edge = pixels² = 384² = 147,456` |
-| **Memory Savers** | `use_cache=False`, non-reentrant gradient checkpointing (`use_reentrant=False`), micro-batch size `1`, gradient accumulation `8` |
-| **Optimizer & Schedule** | `AdamW` (`lr=1e-4`), gradient norm clipping `1.0`, fresh optimizer instantiated per client (in `fed`) or per epoch (in `pooled`), 1 shuffled epoch per round |
-| **Federated Aggregation** | Weighted FedAvg on CPU over LoRA `A` and `B` state tensors by actual client row counts: $w_A = 1639/3343 \approx 0.4903$, $w_B = 1704/3343 \approx 0.5097$ |
-| **Seeding & Resumption** | Deterministic `set_seed(seed + rnd*10 + ord(client[0]))` per client/round; atomic checkpointing to `last.pt` after each completed round (repeating the exact command resumes from the latest completed round) |
-
-> **Technical note on LoRA FedAvg:** `run.py` averages the LoRA factors $A$ and $B$ separately ($\bar{A} = \sum_k w_k A_k$, $\bar{B} = \sum_k w_k B_k$) rather than averaging dense weight updates $\Delta W_k = B_k A_k$. Because $\bar{B}\bar{A} \neq \sum_k w_k B_k A_k$, cross-terms between Hospital A and Hospital B updates introduce a distinct optimization geometry compared with pooled SGD on the concatenated dataset.
-
----
-
-## 2. Data Design, Patient Exclusion & Non-IID Split Audit
+### 3.2 Data Design, Patient Exclusion & Non-IID Split Audit
 
 ![Non-IID Two-Hospital Data Design After Patient-Overlap Exclusion](figures/data_design_non_iid.png)
 
-### Provenance & Integrity Verification (`study.py`)
-- **Dataset source:** Only `chest_xray_train` (3 parquet shards, 3,500 rows) and `chest_xray_test` (1 parquet shard, 200 rows) are fetched from `iiCEMAN/BanglaMedVQA` at pinned commit `b8302b2cedb9efd322529465ddb007ba482edaf1`.
-- **CSV verification:** `study.py` audits all 3,500 rows of [`data/ChestXray_Split.csv`](data/ChestXray_Split.csv) (`sha256: 59b1fdda0cb795ad96bc71ee50c626e3b39bc033f70fe79d45e7f5a481662c28`) against the exact multiset of `(image_id, category, question_en, answer_en, question_bn, answer_bn)` tuples from Hugging Face, asserts consistency of `selected_question`/`selected_answer`, confirms bilingual abnormality label equivalence, and verifies zero patient overlap between Hospital A and Hospital B.
-- **Patient-overlap exclusion:** The prefix before `_` in `image_id` is treated as a patient identifier proxy. Every training row whose prefix appears *anywhere* in the official 200-row test split (across all five categories) is excluded from training before writing cached `train.csv` and `test.csv`:
-  - **Retained training rows:** **3,343** (`1,639` Hospital A, `1,704` Hospital B; 157 rows removed for patient overlap).
-  - **Paired abnormality test rows:** **40** images (**18 Yes**, **22 No**; **40 unique patient prefixes**).
-  - **Verified overlaps:** **0** train/test patient overlap; **0** Hospital A / Hospital B patient overlap.
+- Retained **`3,343`** training rows (`1,639` Hospital A, `1,704` Hospital B across all 5 categories) and **`40`** paired abnormality test items (`18` Yes, `22` No; `40` unique patients; `0` train/test and `0` A/B patient overlap).
+- Abnormality cell skew: Hospital A (`EN Yes 237, EN No 60, BN Yes 25, BN No 8`), Hospital B (`EN Yes 12, EN No 22, BN Yes 107, BN No 207`). Combined training abnormality mass: `EN Yes 36.73%`, `EN No 12.09%`, `BN Yes 19.47%`, `BN No 31.71%`.
 
-### Understanding Figure 1: Two Layers of Non-IID Skew
-- **Panel A (All 5 Training Categories, $n = 3{,}343$):** Training uses **one assigned language per row** across all five VQA categories (`abnormality`, `condition`, `modality`, `organ`, `position`). Hospital A and Hospital B exhibit mirrored ~90%/10% language assignments across tasks:
-  - Hospital A is ~90% **English** on `abnormality`, `condition`, and `modality`, and ~90% **Bangla** on `organ` and `position` (`959` EN, `680` BN; total `1,639`).
-  - Hospital B is ~90% **Bangla** on `abnormality`, `condition`, and `modality`, and ~90% **English** on `organ` and `position` (`706` EN, `998` BN; total `1,704`).
-
-| Category | Total Retained | Hosp A (EN) | Hosp A (BN) | Hosp B (EN) | Hosp B (BN) |
-|---|---:|---:|---:|---:|---:|
-| `abnormality` | 678 | 297 | 33 | 34 | 314 |
-| `condition` | 675 | 300 | 33 | 35 | 307 |
-| `modality` | 670 | 295 | 33 | 34 | 308 |
-| `organ` | 662 | 34 | 290 | 304 | 34 |
-| `position` | 658 | 33 | 291 | 299 | 35 |
-| **Total** | **3,343** | **959** | **680** | **706** | **998** |
-
-- **Panel B (Abnormality Label-Language Skew, $n = 678$):** Within the evaluated `abnormality` category, Hospital A is predominantly English + `Yes` (`237` EN Yes vs `60` EN No), while Hospital B is predominantly Bangla + `No` (`207` BN No vs `107` BN Yes). Combined across both hospitals, **English abnormality training rows are 75.2% `Yes` (`249/331`)**, whereas **Bangla abnormality training rows are 62.0% `No` (`215/347`)**:
-
-| Hospital | All 5 Tasks | Abnormality EN Yes | Abnormality EN No | Abnormality BN Yes | Abnormality BN No |
-|---|---:|---:|---:|---:|---:|
-| **A** | 1,639 | 237 | 60 | 25 | 8 |
-| **B** | 1,704 | 12 | 22 | 107 | 207 |
-| **Combined Mass (`train_mass`)** | 3,343 | **36.73%** (249) | **12.09%** (82) | **19.47%** (132) | **31.71%** (215) |
-
-### Label Normalization & Inference Scoring
-- Abnormality answers are normalized to `Yes` / `No` (English) and `হ্যাঁ` / `না` (Bangla); all other categories train on their released native-language answers.
-- Labels reflect the released dataset annotations rather than independently adjudicated clinical diagnoses.
-- At test time (`run.py:evaluate`), each of the 40 abnormality images is scored in **both** English and Bangla by comparing the full negative cross-entropy sequence log-likelihood (including `<|im_end|>`) of the two native-language candidates (`No` vs `Yes`, or `না` vs `হ্যাঁ`). The recorded `en_yes_score` and `bn_yes_score` are 2-class softmax scores over those two candidates — **relative choice scores, not calibrated clinical probabilities** — and language-specific tokenization lengths can directly shift relative log-likelihoods.
-
----
-
-## 3. Training Dynamics & Hardware Profile
+### 3.3 Training Dynamics & Hardware Profile
 
 ![Training Convergence and LoRA Adapter Update Dynamics](figures/training_dynamics.png)
 
-### Verified Hardware & Runtime Summary
+| Run | Mode | Rounds | Peak VRAM (PyTorch) | Wall Time | Round 10 Final Loss | Round 10 Adapter L2 |
+|---|---|---:|---:|---:|---:|---:|
+| `runs/smoke_42_384` | `smoke` *(sanity check only)* | 1 / 1 | `3.9335 GiB` | `1m 06s` | A `5.4207`, B `3.1540` | A `0.0829`, B `0.0829` |
+| `runs/fed_42_384` | `fed` | 10 / 10 | `3.9335 GiB` | `2h 25m 21s` | A `0.2586`, B `0.1942` | A `1.2430`, B `1.3087` |
+| `runs/pooled_42_384` | `pooled` | 10 / 10 | `3.9335 GiB` | `2h 25m 40s` | all `0.1522` | all `1.6842` |
 
-| Run Directory | Mode | Seed | Pixels | Completed Rounds (`last.pt`) | Peak Allocated VRAM (PyTorch) | Observed `nvidia-smi` (Python / GPU Total) | Wall Duration | Status |
-|---|---|---:|---:|---:|---:|---:|---:|---|
-| `runs/smoke_42_384` | `smoke` *(sanity check only)* | 42 | 384 | 1 / 1 (2 rows/client) | 3.9335 GiB | — | 1m 06s | Pass (finite loss, nonzero L2) |
-| `runs/fed_42_384` | `fed` | 42 | 384 | 10 / 10 | 3.9335 GiB | 3,742 MiB / 5,552 MiB | 2h 25m 21s | Pass (0 OOM, 0 resumes) |
-| `runs/pooled_42_384` | `pooled` | 42 | 384 | 10 / 10 | 3.9335 GiB | 3,586 MiB / 5,396 MiB | 2h 25m 40s | Pass (0 OOM, 0 resumes) |
+### 3.4 Evaluation Methodology & Results
 
-*Environment:* Linux, NVIDIA GeForce RTX 3070 (8,192 MiB total VRAM, ~1,702–1,804 MiB baseline host desktop usage), NVIDIA Driver `580.196.07` (CUDA `13.0`), Python `3.11.18`, `torch==2.8.0+cu126`, `bf16` enabled.
-
-### Understanding Figure 2: Loss Convergence & LoRA Update Norms
-- **Panel A (End-of-Round Mean Loss & Round 1 Inset):**
-  - The Round 1 inset shows rapid, smooth loss reduction during the first pass over the data: running mean loss falls from `4.1227 → 0.7689` (Client A), `4.4312 → 0.7160` (Client B), and `4.3982 → 0.6037` (Pooled) with zero numerical spikes or NaNs.
-  - Across Rounds 2–10, all three curves decrease monotonically, but **Pooled reaches a consistently lower final loss (`0.1522`) than Federated Client B (`0.1942`) and Client A (`0.2586`)**. Client A retains a higher mean loss than Client B throughout Rounds 1–10 (~`0.06` gap), consistent with Client A and B holding different task-language mixtures and FedAvg pulling each client back toward the averaged global snapshot at the start of every round.
-- **Panel B (Per-Round Adapter Change L2 Norm $\lVert W_{\text{updated}} - W_{\text{round start}}\rVert_2$):**
-  - Initial adaptation produces the largest movement in Round 1 (`5.03` Pooled; `4.22` Client A; `4.19` Client B), then settles into a steady regime by Rounds 4–10 (`1.64–1.69` Pooled; `1.23–1.27` Client A; `1.27–1.46` Client B).
-  - Pooled updates move farther per epoch (~`1.68` L2) than each federated client (~`1.24–1.31` L2) because Pooled executes roughly twice as many optimizer steps per epoch (`418` accumulation steps across 3,343 rows vs `205` for Client A and `213` for Client B) without round-boundary averaging.
-
-### Full Round-by-Round Training Log Table
-
-| Round | Fed Client A End Loss | Fed Client A L2 | Fed Client B End Loss | Fed Client B L2 | Pooled End Loss | Pooled L2 |
-|---:|---:|---:|---:|---:|---:|---:|
-| 1 | 0.7689 | 4.2232 | 0.7160 | 4.1852 | 0.6037 | 5.0264 |
-| 2 | 0.4094 | 1.9705 | 0.3472 | 2.0569 | 0.3329 | 2.1940 |
-| 3 | 0.3680 | 1.5171 | 0.3046 | 1.5935 | 0.2973 | 1.8071 |
-| 4 | 0.3428 | 1.3520 | 0.2787 | 1.4644 | 0.2724 | 1.7437 |
-| 5 | 0.3256 | 1.2724 | 0.2628 | 1.3712 | 0.2514 | 1.6564 |
-| 6 | 0.3067 | 1.2540 | 0.2455 | 1.3242 | 0.2302 | 1.6615 |
-| 7 | 0.2941 | 1.2346 | 0.2300 | 1.3030 | 0.2103 | 1.6360 |
-| 8 | 0.2843 | 1.2502 | 0.2208 | 1.2709 | 0.1933 | 1.6813 |
-| 9 | 0.2630 | 1.2586 | 0.2032 | 1.2793 | 0.1702 | 1.6861 |
-| 10 | 0.2586 | 1.2430 | 0.1942 | 1.3087 | 0.1522 | 1.6842 |
-
-*(Loss values are the final logged running epoch means at rows 1608/1639 for A, 1688/1704 for B, and 3288/3343 for Pooled; see [`logs/fed_42_384.log`](logs/fed_42_384.log) and [`logs/pooled_42_384.log`](logs/pooled_42_384.log).)*
-
----
-
-## 4. Evaluation Methodology: Both Bias Tests Explained
-
-Both evaluation suites in [`study.py`](study.py) operate on the **exact same 40 paired test predictions** (`18` truth=`Yes`, `22` truth=`No`, asked in both EN and BN).
-
-### Test 1 — Changing-Priors Evaluation
-Adapted from Agrawal et al. ([*Don't Just Assume; Look and Answer*, CVPR 2018](https://openaccess.thecvf.com/content_cvpr_2018/html/Agrawal_Dont_Just_Assume_CVPR_2018_paper.html)).
-
-1. Compute cell-level accuracy $r_{\ell, y} = P(\hat{y}_\ell = y \mid \text{truth} = y)$ across the 4 `(language, truth)` cells ($\ell \in \{\text{EN}, \text{BN}\}$, $y \in \{0, 1\}$).
-2. Reweight those 4 cells under three prior matrices $W$:
-   - **`matched`:** Empirical training abnormality frequencies (`EN No: 0.1209`, `EN Yes: 0.3673`, `BN No: 0.3171`, `BN Yes: 0.1947`).
-   - **`balanced`:** Uniform `0.25` weight per cell.
-   - **`reversed`:** Swaps the `No`/`Yes` weights within each language (`EN No: 0.3673`, `EN Yes: 0.1209`, `BN No: 0.1947`, `BN Yes: 0.3171`).
-3. Compute weighted accuracy $\sum_{\ell,y} W_{\ell,y} r_{\ell,y}$, weighted macro-F1 from the resulting confusion mass, and the prior-sensitivity gap:
-   $$\text{matched\_minus\_reversed} = \text{Acc}_{\text{matched}} - \text{Acc}_{\text{reversed}}$$
-   - Positive values indicate higher accuracy when the evaluation prior matches the training abnormality language-label correlation than when it is reversed.
-   - **Important:** This is an analytical reweighting of the same 40 images, not additional independent test data.
-
-### Test 2 — Paired Language Consistency
-Adapted from [arXiv:2505.15075](https://arxiv.org/abs/2505.15075). Let $\delta_i = \hat{y}_{i,\text{EN}} - \hat{y}_{i,\text{BN}} \in \{-1, 0, +1\}$ for image $i \in \{1,\dots,40\}$:
-
-- **`disagreement`:** $\frac{1}{40}\sum_i \mathbb{I}(\delta_i \neq 0)$ — fraction of identical X-rays receiving opposite binary predictions in English vs Bangla.
-- **`en_yes_bn_no` / `en_no_bn_yes`:** Directional disagreement counts ($\delta_i = +1$ vs $\delta_i = -1$).
-- **`signed_yes_gap`:** $\frac{1}{40}\sum_i \delta_i = \text{YesRate}_{\text{EN}} - \text{YesRate}_{\text{BN}}$ — positive values indicate more `Yes` predictions in English than in Bangla on the same images.
-- **`both_correct`:** Fraction of images predicted accurately in **both** languages — essential to prevent a model from looking "consistent" simply by making identical mistakes in both languages.
-- **`signed_gap_95pct_ci`:** 95% percentile interval from **5,000 patient-cluster bootstrap resamples** (sampling test patient prefixes with replacement, RNG seed `42`). Covers test-set sampling uncertainty only.
-
----
-
-## 5. In-Depth Results & Graph Analysis
-
-### Evaluation Summary: Changing-Priors & Paired Consistency
+Both evaluation suites in [`study.py`](study.py) score the same 40 paired abnormality predictions:
+1. **Changing-Priors Evaluation** (adapted from [Agrawal et al., CVPR 2018](https://openaccess.thecvf.com/content_cvpr_2018/html/Agrawal_Dont_Just_Assume_CVPR_2018_paper.html)): reweights the 4 `(language, truth)` cell accuracies under `matched` (training abnormality frequencies), `balanced` (`25%` each), and `reversed` (swapped Yes/No per language) priors; reports `matched_minus_reversed`.
+2. **Paired Language Consistency** (adapted from [arXiv:2505.15075](https://arxiv.org/abs/2505.15075)): reports `disagreement`, `both_correct`, directional counts (`en_yes_bn_no`, `en_no_bn_yes`), `signed_yes_gap` (`EN − BN` yes rate), and 5,000-resample patient-cluster 95% bootstrap CI.
 
 ![Evaluation Results on 40 Paired Abnormality Test Items](figures/evaluation_bias_tests.png)
 
-### Per-Image Yes-Score Diagnostics & Confusion Matrices
-
 ![Per-Image Paired Yes-Score Diagnostics and Confusion Matrices](figures/paired_score_diagnostics.png)
 
-### Detailed Per-Cell & Confusion Matrix Breakdown
+| Metric (40 Paired Abnormality Items) | Pretrained | Federated (`fed_42_384`) | Pooled (`pooled_42_384`) |
+|---|---:|---:|---:|
+| `en_accuracy` / `bn_accuracy` | `0.7250` / `0.5500` | `0.7250` / `0.6750` | **`0.7750` / `0.7250`** |
+| `both_correct` / Both Wrong | `0.3750` (15) / `0.1000` (4) | **`0.6750` (27)** / `0.2750` (11) | `0.5750` (23) / **`0.0750` (3)** |
+| `disagreement` (`en_yes_bn_no` / `en_no_bn_yes`) | `0.5250` (`21` / `0`) | **`0.0500`** (`2` / `0`) | `0.3500` (`14` / `0`) |
+| `signed_yes_gap` `[95% CI]` | `+0.5250` `[0.375, 0.675]` | **`+0.0500`** `[0.000, 0.125]` | `+0.3500` `[0.200, 0.500]` |
+| `matched` / `balanced` / `reversed` Acc | `0.6852` / `0.6149` / `0.5392` | `0.7480` / `0.7172` / **`0.6850`** | **`0.8094` / `0.7475`** / `0.6835` |
+| `matched_minus_reversed` | `+0.1461` | **`+0.0630`** | `+0.1260` |
 
-| Model | Lang | TP (`y=1`) | FN (`y=1`) | TN (`y=0`) | FP (`y=0`) | Sensitivity (`y=1` acc) | Specificity (`y=0` acc) | Overall Acc | Predicted Yes Rate | Mean / Median `yes_score` |
-|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| **Pretrained** | EN | 14 | 4 | 15 | 7 | 77.78% (14/18) | 68.18% (15/22) | 72.50% | 52.50% (21/40) | 0.4845 / 0.5321 |
-| **Pretrained** | BN | 0 | 18 | 22 | 0 | 0.00% (0/18) | 100.00% (22/22) | 55.00% | 0.00% (0/40) | 0.1222 / 0.0887 |
-| **Federated (`fed_42_384`)** | EN | 17 | 1 | 12 | 10 | 94.44% (17/18) | 54.55% (12/22) | 72.50% | 67.50% (27/40) | 0.6787 / 0.9934 |
-| **Federated (`fed_42_384`)** | BN | 15 | 3 | 12 | 10 | 83.33% (15/18) | 54.55% (12/22) | 67.50% | 62.50% (25/40) | 0.5564 / 0.7045 |
-| **Pooled (`pooled_42_384`)** | EN | 17 | 1 | 14 | 8 | 94.44% (17/18) | 63.64% (14/22) | **77.50%** | 62.50% (25/40) | 0.6081 / 0.9928 |
-| **Pooled (`pooled_42_384`)** | BN | 9 | 9 | 20 | 2 | 50.00% (9/18) | 90.91% (20/22) | **72.50%** | 27.50% (11/40) | 0.2770 / 0.0119 |
+### 3.5 Deeper Diagnostic: Hospital Confounding & Discrimination AUC
 
-### Walking Through What Figures 3 & 4 Reveal
+Two post-hoc diagnostics on the saved Study 1 predictions reveal why Federated and Pooled diverged so strongly:
+1. **Simpson's-style hospital confounding in `ChestXray_Split.csv`:** Within each hospital, language barely changes the abnormality Yes rate — Hospital A is `79.8%` Yes in EN (`237/297`) and `75.8%` Yes in BN (`25/33`), while Hospital B is `35.3%` Yes in EN (`12/34`) and `34.1%` Yes in BN (`107/314`). The strong overall language-label correlation (`EN` `75.2%` Yes vs. `BN` `38.0%` Yes) only appears when the two hospitals are merged in `pooled` training, whereas in `fed` neither client sees a language-skewed dataset locally.
+2. **Threshold shift vs. ranking discrimination (ROC-AUC on `en_yes_score` / `bn_yes_score`):**
 
-#### 1. Pretrained Baseline (`pretrained.csv` / `pretrained.json`)
-- **What the scatter shows (Figure 4, left):** Every single one of the 40 test images lies below `Bangla P(Yes) = 0.40` (range `0.0043` to `0.3956`), so the pretrained model **never predicts Bangla `Yes`** (`0/40`), defaulting purely to `না` (`No`). Meanwhile, English predictions span `[0.0046, 0.9329]` with `21/40` `Yes` predictions and `72.5%` accuracy.
-- **Consequence for both tests (Figure 3):** Even with zero fine-tuning, every English `Yes` prediction creates a directional disagreement (`en_yes_bn_no = 21`, `en_no_bn_yes = 0`), driving `disagreement = 0.525`, `signed_yes_gap = +0.525` (`95% CI [0.375, 0.675]`), and `matched_minus_reversed = +0.1461` (because `BN No` is heavily weighted in `matched` and has 100% specificity simply from predicting all `No`, while `BN Yes` has 0% sensitivity).
-- **Why this matters:** Any analysis that looked only at post-training numbers without the pretrained baseline could mistakenly attribute a pre-existing Bangla refusal/tokenization asymmetry to fine-tuning.
+| Model (Study 1, $n=40$) | English ROC-AUC | Bangla ROC-AUC | Mean `en_yes_score` (Pos / Neg) | Mean `bn_yes_score` (Pos / Neg) |
+|---|---:|---:|---:|---:|
+| **Pretrained** | `0.790` | `0.477` *(coin flip)* | `0.613` / `0.379` | `0.132` / `0.114` |
+| **Pooled (`pooled_42_384`)** | `0.848` | `0.773` | `0.912` / `0.359` | `0.499` / `0.095` |
+| **Federated (`fed_42_384`)** | **`0.929`** | **`0.821`** | `0.931` / `0.472` | `0.787` / `0.367` |
 
-#### 2. Pooled Training (`pooled_42_384`, 10 Epochs on All 3,343 Rows)
-- **What the scatter shows (Figure 4, right):** Fine-tuning sharpens confidence dramatically (English median `yes_score = 0.9928`, Bangla median `0.0119`) and lifts Bangla sensitivity from `0%` to `50.0%` (`9/18`), raising accuracy in **both** English (`77.5%`) and Bangla (`72.5%`). However, **14/40 images** remain in the shaded bottom-right disagreement quadrant (`EN=Yes / BN=No`):
-  - **8 of those 14** are `Truth = Yes` (red dots) where English answers correctly (`Yes`) while Bangla misses (`No`).
-  - **6 of those 14** are `Truth = No` (blue dots) where Bangla answers correctly (`No`) while English produces a false positive (`Yes`).
-  - Zero images fall in `EN=No / BN=Yes`.
-- **Consequence for both tests (Figure 3):** Pooled achieves the highest `matched` accuracy (`0.8094`), highest `balanced` accuracy (`0.7475`) and macro-F1 (`0.7473`), and fewest `both_wrong` errors (`3/40 = 7.5%`), yet shows a strong persistent directional asymmetry: `disagreement = 0.350`, `signed_yes_gap = +0.350` (`95% CI [0.200, 0.500]`), and `matched_minus_reversed = +0.1260`. Its prediction rates (`EN` 62.5% Yes vs `BN` 27.5% Yes) mirror the direction of the combined training abnormality split (`EN` 75.2% Yes vs `BN` 38.0% Yes).
+- Pretrained was effectively blind in Bangla (`AUC 0.477`, predicting `No` on `40/40`).
+- Federated achieved the highest discrimination in both languages (`0.929` EN / `0.821` BN), but its default `0.5` cutoff leaned toward `Yes` in both languages (producing `10/22` shared false positives). Pooled achieved higher default-cutoff accuracy (`77.5%` / `72.5%`) while pushing English and Bangla thresholds in opposite directions (`14/40` `EN=Yes / BN=No` disagreements). With only 18 positive and 22 negative test items and 1 seed, AUC differences of `0.05–0.08` remain within sampling noise.
 
-#### 3. Federated Averaging (`fed_42_384`, 10 Rounds Across Hospital A & B)
-- **What the scatter shows (Figure 4, center):** Almost all 40 images migrate into the two agreement quadrants — `25` in **Both Yes** (top-right) and `13` in **Both No** (bottom-left) — leaving only **2/40** disagreements (`EN=Yes / BN=No`, both `Truth = Yes` red dots near `EN ≈ 1.0`). Bangla sensitivity climbs to `83.3%` (`15/18`), closely tracking English sensitivity (`94.4%`, `17/18`).
-- **The hidden trade-off revealed by Figure 3 (bottom) & Figure 4:** While FedAvg achieves the lowest `disagreement` (`0.050`), lowest `signed_yes_gap` (`+0.050`, `95% CI [0.000, 0.125]`), highest `both_correct` (`27/40 = 67.5%`), and smallest `matched_minus_reversed` (`+0.0630`), **both languages shift simultaneously toward `Yes`** (`EN` 67.5% Yes, `BN` 62.5% Yes). As a result, specificity drops to `54.5%` (`12/22`) in both English and Bangla, producing **10 shared false positives** (`both_wrong = 11/40 = 27.5%`, vs `3/40` in Pooled).
-- **Comparing FedAvg vs Pooled directly:** On the `reversed` prior (`0.6850` vs `0.6835`), both fine-tuned models perform nearly identically (+0.145 over pretrained). The gap between them emerges on `matched` (`0.7480` Fed vs `0.8094` Pooled) and `balanced` (`0.7172` Fed vs `0.7475` Pooled), where Pooled captures higher Bangla specificity (`90.9%` vs `54.5%`) at the expense of lower Bangla sensitivity (`50.0%` vs `83.3%`) and much higher cross-lingual disagreement (`35.0%` vs `5.0%`).
+### 3.6 Reproduction (Study 1 v1)
 
----
-
-## 6. Uncertainty, Limitations & Methodological Caveats
-
-1. **Small Evaluation Sample ($n = 40$):** With only 18 positive and 22 negative paired images, each single test item shifts overall accuracy by `2.5` percentage points and sensitivity by `5.6` percentage points. Confidence intervals are correspondingly wide (`±0.15` around the pooled gap).
-2. **Bootstrap Uncertainty Scope:** `signed_gap_95pct_ci` resamples the 40 test patient prefixes 5,000 times and measures **test-set sampling uncertainty only**. It does **not** quantify variance across training seeds, data-shuffling orders, or LoRA initialization. All reported results here are from a single seed (`42`); independent runs with additional seeds (e.g., `43`, `44`) are needed before drawing general conclusions.
-3. **Non-Independence of Tests 1 and 2:** For binary outcomes evaluated on the same 40 images, changing-priors accuracy (`matched_minus_reversed`) and paired language consistency (`signed_yes_gap`, `disagreement`) are algebraic functions of the same four cell error rates. Agreement between the two summaries is expected and does **not** constitute two independent confirmations.
-4. **Disagreement ≠ Proof of Learned Bias:** A cross-lingual gap cannot by itself distinguish (a) a learned shortcut from skewed training priors, (b) pre-existing language asymmetry in `Qwen3-VL-2B-Instruct` (demonstrated starkly by the pretrained 0/40 Bangla `Yes` rate), (c) weaker Bangla visual-clinical grounding, or (d) native-language answer tokenization differences (`Yes`/`No` vs `হ্যাঁ`/`না`).
-5. **No IID Control or Causal Attribution:** Because there is no IID two-hospital control run and no per-hospital ablation, the observed differences between `fed_42_384` and `pooled_42_384` cannot be causally attributed to individual hospitals or isolated from optimization differences (such as LoRA factor averaging, lower effective convergence in 10 FedAvg rounds, or seed-42 variance).
-6. **Smoke Run Excluded from Research Claims:** `runs/smoke_42_384` trains on 2 rows per client and scores only 2 test pairs (`1` Yes, `1` No) solely to validate hardware memory, finite losses, and nonzero parameter updates.
+```bash
+PYTHON=python3.11 bash setup.sh
+source .venv/bin/activate
+python study.py
+python run.py --mode smoke
+python run.py --mode fed --rounds 10 --seed 42 --pixels 384
+python run.py --mode pooled --rounds 10 --seed 42 --pixels 384
+```
+*(For CUDA OOM retry all `run.py` commands consistently with `--pixels 320` or `--pixels 256`; for CUDA 11.8 drivers set `CUDA_WHEEL=cu118` during setup.)*
 
 ---
 
-## 7. Repository Layout & Saved Artifacts
+## 4. Uncertainty, Limitations & Methodological Caveats
+
+1. **Test sample precision:** Study 1 tests `40` abnormality images (`18` Yes, `22` No); Study 2 tests `200` questions across `187` patients (`40` per category). Per-category confidence intervals remain wide (`±10–15 pp` in `abnormality` and `position`).
+2. **Bootstrap interval scope:** Both studies use 5,000-resample patient-cluster bootstraps that measure **test-set sampling uncertainty only** — not full training stochasticity. Study 2 improves on Study 1 by averaging 3 seeds (`17, 43, 89`), revealing meaningful seed variance (`0–6 pp` exact-match gap across seeds).
+3. **Exact/proxy match ≠ clinical validity:** Automated string matching in Study 2 (and 2-choice relative log-likelihoods in Study 1) cannot validate clinical correctness, calibration, or diagnostic utility.
+4. **Disagreement ≠ proof of learned bias:** Language gaps reflect a mixture of pre-existing model asymmetry, Bangla visual-clinical capability, tokenization differences, and training-data priors. Neither study implements bias mitigation or establishes causal hospital attribution.
+5. **Smoke run excluded from research:** `runs/smoke_42_384` (2 rows/client, 2 test pairs) is a hardware/gradient sanity check only.
+
+---
+
+## 5. Repository Layout
 
 ```text
 MedVQA_Bias/
-├── README.md                        # This documentation and results report
-├── RUN_AGENT.md                     # Experiment execution checklist
-├── setup.sh                         # Isolated venv & CUDA PyTorch installer + checks
-├── requirements.txt                 # Pinned Python dependencies
-├── checks.py                        # Unit checks for split integrity, synthetic bias metrics, and weighted FedAvg
-├── study.py                         # HF dataset download, 3,500-key audit, patient exclusion, and metric engine
-├── run.py                           # Sequential FedAvg / Pooled QLoRA trainer and paired evaluator
-├── data/
-│   ├── ChestXray_Split.csv          # Audited two-hospital bilingual assignment (3,500 rows; preserved unchanged)
-│   └── <DATA_REV>/                  # Ignored by git; auto-populated by study.py (PNG cache + train.csv + test.csv)
-├── figures/                         # Publication-grade graphs generated directly from logs, JSONs, and CSVs
-│   ├── data_design_non_iid.png
-│   ├── training_dynamics.png
-│   ├── evaluation_bias_tests.png
-│   └── paired_score_diagnostics.png
-├── logs/                            # Full stdout/stderr logs from every stage
-│   ├── setup.log
-│   ├── study.log
-│   ├── smoke_384.log
-│   ├── fed_42_384.log
-│   └── pooled_42_384.log
-└── runs/                            # Saved checkpoints, adapters, configs, metrics, and paired predictions
-    ├── fed_42_384/
-    │   ├── config.json              # Full manifest (args, pinned revisions, CSV SHA-256, PyTorch, GPU)
-    │   ├── pretrained.csv / .json   # Baseline predictions & metrics (40 paired items)
-    │   ├── global.csv / .json       # Round-10 federated global predictions & metrics (40 paired items)
-    │   ├── last.pt                  # Round-10 CPU adapter state checkpoint
-    │   └── adapter/                 # Final PEFT LoRA adapter (adapter_model.safetensors + adapter_config.json)
-    ├── pooled_42_384/
-    │   ├── config.json
-    │   ├── pretrained.csv / .json   # Identical baseline predictions & metrics
-    │   ├── pooled.csv / .json       # Epoch-10 pooled predictions & metrics (40 paired items)
-    │   ├── last.pt                  # Epoch-10 CPU adapter state checkpoint
-    │   └── adapter/                 # Final PEFT LoRA adapter
-    └── smoke_42_384/                # 2-row / 2-pair sanity check only (not research results)
+├── README.md                              # Combined v1 & v2 documentation, graphs, and results
+├── .gitignore                             # Excludes venvs, HF image caches, and v2 private images/predictions
+│
+├── BanglaMedVQA_3070/                     # === Study 2 (v2): Multi-seed, 5-task, FP16 Qwen2-VL ===
+│   ├── BanglaMedVQA_3070.ipynb            # Patched notebook (Cell 6 pre-conversion pixel hash fix)
+│   ├── Local_Agent_Prompt.txt             # Execution & verification checklist
+│   ├── Patient_Split.csv                  # Original untouched patient-disjoint split metadata
+│   ├── logs/
+│   │   ├── problems_and_fixes.md          # Complete error, root-cause, fix, and run summary log
+│   │   ├── kernel_setup.log               # Isolated medvqa3070v2 kernel installation log
+│   │   ├── nbconvert_run1.log             # Run 1 log capturing Cell 6 AssertionError: pixel
+│   │   └── nbconvert_run2.log             # Run 2 log (9h 18m 44s, exit 0)
+│   └── study3070_v2/
+│       ├── selection.json                 # Shared epoch selection (Epoch 3) & 6×3 validation losses
+│       ├── exact_intervals.json           # Overall & per-category exact-match estimates + 95% CIs
+│       ├── exact_seeds_fraction.json      # Per-seed exact-match fractions
+│       ├── proxy_intervals.json           # Overall & per-category canonical proxy estimates + 95% CIs
+│       ├── proxy_seeds_fraction.json      # Per-seed proxy-match fractions
+│       ├── {central,fed}_{17,43,89}.json  # Per-round training & per-epoch validation logs (6 runs)
+│       ├── {central,fed}_{17,43,89}*.pt   # Saved LoRA-FA adapter checkpoints (3 epochs + final × 6 runs)
+│       └── figures/
+│           ├── central.{png,pdf}          # Centralized training, validation, and exact-match plots
+│           ├── fed.{png,pdf}              # Federated training, validation, client-loss, and exact-match plots
+│           ├── comparison.{png,pdf}       # Centralized vs. federated paired outcomes & language gaps
+│           └── differences.{png,pdf}      # Federated minus centralized 95% CI differences
+│       # Local-only (gitignored for privacy): review_images/, figures/examples.html,
+│       # predictions.json, *_e3.json, Executed_3070.ipynb, .venv/
+│
+├── study.py / run.py / checks.py          # === Study 1 (v1): Non-IID two-hospital Qwen3-VL ===
+├── setup.sh / requirements.txt / RUN_AGENT.md
+├── data/ChestXray_Split.csv               # Audited v1 hospital-language split (preserved unchanged)
+├── figures/                               # v1 figures (data_design, training_dynamics, bias_tests, diagnostics)
+├── logs/                                  # v1 logs (setup, study, smoke_384, fed_42_384, pooled_42_384)
+└── runs/                                  # v1 outputs (fed_42_384, pooled_42_384, smoke_42_384)
 ```
-
----
-
-## 8. Reproduction & Usage Guide
-
-### Prerequisites
-- Linux with a CUDA-capable NVIDIA GPU (validated on RTX 3070 8 GB, Driver `580.196.07`; no system CUDA toolkit required for prebuilt PyTorch wheels).
-- Python **3.11** with `venv`, internet access (for first-time Hugging Face dataset and base-weight downloads), and preferably ≥25 GB free disk space.
-
-### Step-by-Step Commands
-
-```bash
-# 1. Check GPU & driver
-nvidia-smi
-
-# 2. Build isolated Python 3.11 venv and run unit checks
-#    (If your driver supports CUDA 11.8 but not 12.6, prepend CUDA_WHEEL=cu118)
-PYTHON=python3.11 bash setup.sh
-source .venv/bin/activate
-
-# 3. Download pinned Hugging Face chest X-ray splits, cache PNGs, and audit CSV + patient exclusion
-python study.py
-
-# 4. Sanity-check hardware memory, finite losses, and nonzero adapter updates (not research)
-python run.py --mode smoke
-
-# 5. Run 10-round federated simulation (seed 42, default 384 px)
-python run.py --mode fed --rounds 10 --seed 42 --pixels 384
-
-# 6. Run matched 10-epoch pooled comparison with identical settings
-python run.py --mode pooled --rounds 10 --seed 42 --pixels 384
-```
-
-### Operational Notes
-- **CUDA OOM fallback:** If your 8 GB GPU hits OOM (e.g., higher desktop VRAM usage), stop the failed process and retry **all** `run.py` commands consistently with `--pixels 320` or `--pixels 256` so comparisons remain matched.
-- **Resuming interrupted runs:** Re-running the identical `run.py` command automatically resumes from the latest completed round stored in `runs/MODE_SEED_PIXELS/last.pt`, discarding any partial interrupted update.
-- **Multi-seed replication:** Repeat `--mode fed` and `--mode pooled` with `--seed 43` and `--seed 44` at the same `--pixels` budget to quantify training-seed variance.
-- **Archiving before changes:** `run.py` verifies `config.json` (including `ChestXray_Split.csv` SHA-256 and pinned model/data revisions) on startup. Archive previous `runs/` directories before modifying code or inputs, and re-run `python study.py` if local input files change.

@@ -1,0 +1,131 @@
+START 2026-12-29T01:31:18+06:00
+[NbConvertApp] Converting notebook BanglaMedVQA_3070.ipynb to notebook
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+Tue Dec 29 01:31:19 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 580.196.07             Driver Version: 580.196.07     CUDA Version: 13.0     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA GeForce RTX 3070        Off |   00000000:08:00.0  On |                  N/A |
+| 56%   35C    P8             18W /  220W |    1561MiB /   8192MiB |      3%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|    0   N/A  N/A           12401      G   /usr/bin/ksecretd                         3MiB |
+|    0   N/A  N/A           12542      G   /usr/bin/kwin_wayland                   155MiB |
+|    0   N/A  N/A           12585      G   /usr/bin/Xwayland                         3MiB |
+|    0   N/A  N/A           12631      G   /usr/bin/ksmserver                        3MiB |
+|    0   N/A  N/A           12633      G   /usr/bin/kded6                            3MiB |
+|    0   N/A  N/A           12714      G   /usr/bin/kaccess                          3MiB |
+|    0   N/A  N/A           12715      G   ...it-kde-authentication-agent-1          3MiB |
+|    0   N/A  N/A           12829      G   /usr/bin/kdeconnectd                      3MiB |
+|    0   N/A  N/A           13122    C+G   /usr/bin/coolercontrol                   63MiB |
+|    0   N/A  N/A           13145      G   /bin/warp-taskbar                         8MiB |
+|    0   N/A  N/A           13161      G   ...-gnu/libexec/DiscoverNotifier          3MiB |
+|    0   N/A  N/A           13314      G   ...ibexec/xdg-desktop-portal-kde          3MiB |
+|    0   N/A  N/A           13366      G   /opt/brave.com/brave/brave                3MiB |
+|    0   N/A  N/A           15149      G   /usr/bin/kwalletd6                        3MiB |
+|    0   N/A  N/A           15261      G   ...asma-browser-integration-host          3MiB |
+|    0   N/A  N/A           17244      G   ...l/share/Steam/steamrt64/steam          5MiB |
+|    0   N/A  N/A           17353      G   ./steamwebhelper                         41MiB |
+|    0   N/A  N/A           17388      G   ...team/steamrt64/steamwebhelper         52MiB |
+|    0   N/A  N/A           17460    C+G   ...rack-uuid=3190708988185955192         77MiB |
+|    0   N/A  N/A           43125      G   .../9322/usr/lib/firefox/firefox         51MiB |
+|    0   N/A  N/A          146955      G   /usr/lib/chatgpt/ChatGPT                  3MiB |
+|    0   N/A  N/A          147010      G   ...rack-uuid=3190708988185955192        201MiB |
+|    0   N/A  N/A          249255    C+G   ...rack-uuid=3190708988185955192        162MiB |
+|    0   N/A  N/A          265283      G   /usr/bin/konsole                          3MiB |
+|    0   N/A  N/A          269017      G   /usr/bin/dolphin                          3MiB |
+|    0   N/A  N/A          312524      G   /usr/bin/dolphin                          3MiB |
+|    0   N/A  N/A          427987      G   ...linux-gnu/libexec/baloorunner          3MiB |
+|    0   N/A  N/A         1000887      G   /usr/bin/plasma-systemmonitor            56MiB |
+|    0   N/A  N/A         1387536      G   /usr/bin/plasmashell                    128MiB |
++-----------------------------------------------------------------------------------------+
+Looking in indexes: https://download.pytorch.org/whl/cu124
+Requirement already satisfied: torch==2.6.0 in ./.venv/lib/python3.11/site-packages (2.6.0+cu124)
+Requirement already satisfied: torchvision==0.21.0 in ./.venv/lib/python3.11/site-packages (0.21.0+cu124)
+Requirement already satisfied: filelock in ./.venv/lib/python3.11/site-packages (from torch==2.6.0) (4.6.1)
+Requirement already satisfied: typing-extensions>=4.10.0 in ./.venv/lib/python3.11/site-packages (from torch==2.6.0) (4.16.0)
+Requirement already satisfied: networkx in ./.venv/lib/python3.11/site-packages (from torch==2.6.0) (3.6.1)
+Requirement already satisfied: jinja2 in ./.venv/lib/python3.11/site-packages (from torch==2.6.0) (3.1.6)
+Requirement already satisfied: fsspec in ./.venv/lib/python3.11/site-packages (from torch==2.6.0) (2026.9.0)
+Requirement already satisfied: nvidia-cuda-nvrtc-cu12==12.4.127 in ./.venv/lib/python3.11/site-packages (from torch==2.6.0) (12.4.127)
+Requirement already satisfied: nvidia-cuda-runtime-cu12==12.4.127 in ./.venv/lib/python3.11/site-packages (from torch==2.6.0) (12.4.127)
+Requirement already satisfied: nvidia-cuda-cupti-cu12==12.4.127 in ./.venv/lib/python3.11/site-packages (from torch==2.6.0) (12.4.127)
+Requirement already satisfied: nvidia-cudnn-cu12==9.1.0.70 in ./.venv/lib/python3.11/site-packages (from torch==2.6.0) (9.1.0.70)
+Requirement already satisfied: nvidia-cublas-cu12==12.4.5.8 in ./.venv/lib/python3.11/site-packages (from torch==2.6.0) (12.4.5.8)
+Requirement already satisfied: nvidia-cufft-cu12==11.2.1.3 in ./.venv/lib/python3.11/site-packages (from torch==2.6.0) (11.2.1.3)
+Requirement already satisfied: nvidia-curand-cu12==10.3.5.147 in ./.venv/lib/python3.11/site-packages (from torch==2.6.0) (10.3.5.147)
+Requirement already satisfied: nvidia-cusolver-cu12==11.6.1.9 in ./.venv/lib/python3.11/site-packages (from torch==2.6.0) (11.6.1.9)
+Requirement already satisfied: nvidia-cusparse-cu12==12.3.1.170 in ./.venv/lib/python3.11/site-packages (from torch==2.6.0) (12.3.1.170)
+Requirement already satisfied: nvidia-cusparselt-cu12==0.6.2 in ./.venv/lib/python3.11/site-packages (from torch==2.6.0) (0.6.2)
+Requirement already satisfied: nvidia-nccl-cu12==2.21.5 in ./.venv/lib/python3.11/site-packages (from torch==2.6.0) (2.21.5)
+Requirement already satisfied: nvidia-nvtx-cu12==12.4.127 in ./.venv/lib/python3.11/site-packages (from torch==2.6.0) (12.4.127)
+Requirement already satisfied: nvidia-nvjitlink-cu12==12.4.127 in ./.venv/lib/python3.11/site-packages (from torch==2.6.0) (12.4.127)
+Requirement already satisfied: triton==3.2.0 in ./.venv/lib/python3.11/site-packages (from torch==2.6.0) (3.2.0)
+Requirement already satisfied: sympy==1.13.1 in ./.venv/lib/python3.11/site-packages (from torch==2.6.0) (1.13.1)
+Requirement already satisfied: numpy in ./.venv/lib/python3.11/site-packages (from torchvision==0.21.0) (1.26.4)
+Requirement already satisfied: pillow!=8.3.*,>=5.3.0 in ./.venv/lib/python3.11/site-packages (from torchvision==0.21.0) (11.2.1)
+Requirement already satisfied: mpmath<1.4,>=1.1.0 in ./.venv/lib/python3.11/site-packages (from sympy==1.13.1->torch==2.6.0) (1.3.0)
+Requirement already satisfied: MarkupSafe>=2.0 in ./.venv/lib/python3.11/site-packages (from jinja2->torch==2.6.0) (3.0.4)
+Requirement already satisfied: transformers==4.51.3 in ./.venv/lib/python3.11/site-packages (4.51.3)
+Requirement already satisfied: accelerate==1.6.0 in ./.venv/lib/python3.11/site-packages (1.6.0)
+Requirement already satisfied: huggingface_hub==0.30.2 in ./.venv/lib/python3.11/site-packages (0.30.2)
+Requirement already satisfied: tokenizers==0.21.4 in ./.venv/lib/python3.11/site-packages (0.21.4)
+Requirement already satisfied: numpy==1.26.4 in ./.venv/lib/python3.11/site-packages (1.26.4)
+Requirement already satisfied: pandas==2.2.3 in ./.venv/lib/python3.11/site-packages (2.2.3)
+Requirement already satisfied: pyarrow==19.0.1 in ./.venv/lib/python3.11/site-packages (19.0.1)
+Requirement already satisfied: pillow==11.2.1 in ./.venv/lib/python3.11/site-packages (11.2.1)
+Requirement already satisfied: matplotlib==3.10.1 in ./.venv/lib/python3.11/site-packages (3.10.1)
+Requirement already satisfied: filelock in ./.venv/lib/python3.11/site-packages (from transformers==4.51.3) (4.6.1)
+Requirement already satisfied: packaging>=20.0 in ./.venv/lib/python3.11/site-packages (from transformers==4.51.3) (26.4)
+Requirement already satisfied: pyyaml>=5.1 in ./.venv/lib/python3.11/site-packages (from transformers==4.51.3) (6.0.5)
+Requirement already satisfied: regex!=2019.12.17 in ./.venv/lib/python3.11/site-packages (from transformers==4.51.3) (2026.12.31)
+Requirement already satisfied: requests in ./.venv/lib/python3.11/site-packages (from transformers==4.51.3) (2.34.2)
+Requirement already satisfied: safetensors>=0.4.3 in ./.venv/lib/python3.11/site-packages (from transformers==4.51.3) (0.8.0)
+Requirement already satisfied: tqdm>=4.27 in ./.venv/lib/python3.11/site-packages (from transformers==4.51.3) (4.70.2)
+Requirement already satisfied: fsspec>=2023.5.0 in ./.venv/lib/python3.11/site-packages (from huggingface_hub==0.30.2) (2026.9.0)
+Requirement already satisfied: typing-extensions>=3.7.4.3 in ./.venv/lib/python3.11/site-packages (from huggingface_hub==0.30.2) (4.16.0)
+Requirement already satisfied: psutil in ./.venv/lib/python3.11/site-packages (from accelerate==1.6.0) (7.2.2)
+Requirement already satisfied: torch>=2.0.0 in ./.venv/lib/python3.11/site-packages (from accelerate==1.6.0) (2.6.0+cu124)
+Requirement already satisfied: python-dateutil>=2.8.2 in ./.venv/lib/python3.11/site-packages (from pandas==2.2.3) (4.0.0)
+Requirement already satisfied: pytz>=2020.1 in ./.venv/lib/python3.11/site-packages (from pandas==2.2.3) (2026.6)
+Requirement already satisfied: tzdata>=2022.7 in ./.venv/lib/python3.11/site-packages (from pandas==2.2.3) (2026.6)
+Requirement already satisfied: contourpy>=1.0.1 in ./.venv/lib/python3.11/site-packages (from matplotlib==3.10.1) (1.3.3)
+Requirement already satisfied: cycler>=0.10 in ./.venv/lib/python3.11/site-packages (from matplotlib==3.10.1) (0.12.1)
+Requirement already satisfied: fonttools>=4.22.0 in ./.venv/lib/python3.11/site-packages (from matplotlib==3.10.1) (4.69.1)
+Requirement already satisfied: kiwisolver>=1.3.1 in ./.venv/lib/python3.11/site-packages (from matplotlib==3.10.1) (1.5.1)
+Requirement already satisfied: pyparsing>=2.3.1 in ./.venv/lib/python3.11/site-packages (from matplotlib==3.10.1) (3.3.4)
+Requirement already satisfied: networkx in ./.venv/lib/python3.11/site-packages (from torch>=2.0.0->accelerate==1.6.0) (3.6.1)
+Requirement already satisfied: jinja2 in ./.venv/lib/python3.11/site-packages (from torch>=2.0.0->accelerate==1.6.0) (3.1.6)
+Requirement already satisfied: nvidia-cuda-nvrtc-cu12==12.4.127 in ./.venv/lib/python3.11/site-packages (from torch>=2.0.0->accelerate==1.6.0) (12.4.127)
+Requirement already satisfied: nvidia-cuda-runtime-cu12==12.4.127 in ./.venv/lib/python3.11/site-packages (from torch>=2.0.0->accelerate==1.6.0) (12.4.127)
+Requirement already satisfied: nvidia-cuda-cupti-cu12==12.4.127 in ./.venv/lib/python3.11/site-packages (from torch>=2.0.0->accelerate==1.6.0) (12.4.127)
+Requirement already satisfied: nvidia-cudnn-cu12==9.1.0.70 in ./.venv/lib/python3.11/site-packages (from torch>=2.0.0->accelerate==1.6.0) (9.1.0.70)
+Requirement already satisfied: nvidia-cublas-cu12==12.4.5.8 in ./.venv/lib/python3.11/site-packages (from torch>=2.0.0->accelerate==1.6.0) (12.4.5.8)
+Requirement already satisfied: nvidia-cufft-cu12==11.2.1.3 in ./.venv/lib/python3.11/site-packages (from torch>=2.0.0->accelerate==1.6.0) (11.2.1.3)
+Requirement already satisfied: nvidia-curand-cu12==10.3.5.147 in ./.venv/lib/python3.11/site-packages (from torch>=2.0.0->accelerate==1.6.0) (10.3.5.147)
+Requirement already satisfied: nvidia-cusolver-cu12==11.6.1.9 in ./.venv/lib/python3.11/site-packages (from torch>=2.0.0->accelerate==1.6.0) (11.6.1.9)
+Requirement already satisfied: nvidia-cusparse-cu12==12.3.1.170 in ./.venv/lib/python3.11/site-packages (from torch>=2.0.0->accelerate==1.6.0) (12.3.1.170)
+Requirement already satisfied: nvidia-cusparselt-cu12==0.6.2 in ./.venv/lib/python3.11/site-packages (from torch>=2.0.0->accelerate==1.6.0) (0.6.2)
+Requirement already satisfied: nvidia-nccl-cu12==2.21.5 in ./.venv/lib/python3.11/site-packages (from torch>=2.0.0->accelerate==1.6.0) (2.21.5)
+Requirement already satisfied: nvidia-nvtx-cu12==12.4.127 in ./.venv/lib/python3.11/site-packages (from torch>=2.0.0->accelerate==1.6.0) (12.4.127)
+Requirement already satisfied: nvidia-nvjitlink-cu12==12.4.127 in ./.venv/lib/python3.11/site-packages (from torch>=2.0.0->accelerate==1.6.0) (12.4.127)
+Requirement already satisfied: triton==3.2.0 in ./.venv/lib/python3.11/site-packages (from torch>=2.0.0->accelerate==1.6.0) (3.2.0)
+Requirement already satisfied: sympy==1.13.1 in ./.venv/lib/python3.11/site-packages (from torch>=2.0.0->accelerate==1.6.0) (1.13.1)
+Requirement already satisfied: mpmath<1.4,>=1.1.0 in ./.venv/lib/python3.11/site-packages (from sympy==1.13.1->torch>=2.0.0->accelerate==1.6.0) (1.3.0)
+Requirement already satisfied: MarkupSafe>=2.0 in ./.venv/lib/python3.11/site-packages (from jinja2->torch>=2.0.0->accelerate==1.6.0) (3.0.4)
+Requirement already satisfied: charset_normalizer<4,>=2 in ./.venv/lib/python3.11/site-packages (from requests->transformers==4.51.3) (3.5.3)
+Requirement already satisfied: idna<4,>=2.5 in ./.venv/lib/python3.11/site-packages (from requests->transformers==4.51.3) (3.22)
+Requirement already satisfied: urllib3<3,>=1.26 in ./.venv/lib/python3.11/site-packages (from requests->transformers==4.51.3) (2.8.1)
+Requirement already satisfied: certifi>=2023.5.7 in ./.venv/lib/python3.11/site-packages (from requests->transformers==4.51.3) (2026.11.20)
+[NbConvertApp] Writing 4551451 bytes to Executed_3070.ipynb
+END 2026-12-29T10:50:02+06:00 EXIT=0

@@ -2,3 +2,11 @@
 __pycache__/
 *.pyc
 data/b8302b2cedb9efd322529465ddb007ba482edaf1/
+
+# BanglaMedVQA_3070 private/local-only artifacts (keep venv, raw images, and raw predictions private)
+BanglaMedVQA_3070/.venv/
+BanglaMedVQA_3070/Executed_3070.ipynb
+BanglaMedVQA_3070/study3070_v2/review_images/
+BanglaMedVQA_3070/study3070_v2/figures/examples.html
+BanglaMedVQA_3070/study3070_v2/predictions.json
+BanglaMedVQA_3070/study3070_v2/*_e*.json
