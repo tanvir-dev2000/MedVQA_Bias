@@ -1,0 +1,142 @@
+{
+  "train": [
+    {
+      "loss": 2.0010677371841976,
+      "central_steps": 63,
+      "central_nonzero_steps": 63,
+      "central_delta_l2": 4.204035758972168,
+      "round": 1,
+      "rows": 251,
+      "seconds": 26.290219400000296,
+      "uids": "d3551bb4cf296851ff2179d93971aa31663ec6631b37d2883e9d821acf94ff9b",
+      "offload": false
+    },
+    {
+      "loss": 1.3074319265278211,
+      "central_steps": 63,
+      "central_nonzero_steps": 63,
+      "central_delta_l2": 3.695913553237915,
+      "round": 2,
+      "rows": 251,
+      "seconds": 26.123935914999947,
+      "uids": "7d61846e8f0f7b872dce5e968972ee7b59b7f4726119fe5e30c79be159afc9f5",
+      "offload": false
+    },
+    {
+      "loss": 1.0597080127651473,
+      "central_steps": 63,
+      "central_nonzero_steps": 63,
+      "central_delta_l2": 3.1158299446105957,
+      "round": 3,
+      "rows": 251,
+      "seconds": 26.07375928900001,
+      "uids": "59ea4eb4a96cfc7741240e4d63761fdce2c020b505f7d698f2387c026de2b995",
+      "offload": false
+    },
+    {
+      "loss": 0.9632180269020962,
+      "central_steps": 63,
+      "central_nonzero_steps": 63,
+      "central_delta_l2": 2.298516035079956,
+      "round": 4,
+      "rows": 251,
+      "seconds": 25.59692513200025,
+      "uids": "c1aa34f972cecf2cbde9304cfd08e9e4ae30ac2a712497ae6e2bcbaa5bb94bb6",
+      "offload": false
+    },
+    {
+      "loss": 0.769905817520571,
+      "central_steps": 63,
+      "central_nonzero_steps": 63,
+      "central_delta_l2": 2.1442389488220215,
+      "round": 5,
+      "rows": 251,
+      "seconds": 26.290688591000162,
+      "uids": "390407f4787c6020efba339ae37e6528a1b5aac43fb6d699076bc8bef5f0fb75",
+      "offload": false
+    },
+    {
+      "loss": 0.7168616754006579,
+      "central_steps": 63,
+      "central_nonzero_steps": 63,
+      "central_delta_l2": 1.6973057985305786,
+      "round": 6,
+      "rows": 251,
+      "seconds": 26.066219849999925,
+      "uids": "a4ce623df8cd0c467df933bd5f939df48737453a98c4897b5176aef2b80ed76f",
+      "offload": false
+    },
+    {
+      "loss": 0.774360546730904,
+      "central_steps": 63,
+      "central_nonzero_steps": 63,
+      "central_delta_l2": 1.6275999546051025,
+      "round": 7,
+      "rows": 251,
+      "seconds": 25.69332512899973,
+      "uids": "58d2f1ddd16373c79ea7575c74a77774fcf7cf1c041133fddb4a09fdb0fc9617",
+      "offload": false
+    },
+    {
+      "loss": 0.7256392362227003,
+      "central_steps": 63,
+      "central_nonzero_steps": 63,
+      "central_delta_l2": 1.6739485263824463,
+      "round": 8,
+      "rows": 251,
+      "seconds": 25.718204458999935,
+      "uids": "90f20600f30838988b41663d083e1b471121b27d80d91572d0ed769fd6c34eb4",
+      "offload": false
+    },
+    {
+      "loss": 0.7791794473194031,
+      "central_steps": 63,
+      "central_nonzero_steps": 63,
+      "central_delta_l2": 1.7746447324752808,
+      "round": 9,
+      "rows": 251,
+      "seconds": 25.61926946800031,
+      "uids": "7a47d95647c190628b0e17cac53c928b1d676eed635b0852485d9ec2d79e9ea2",
+      "offload": false
+    },
+    {
+      "loss": 0.5775663479566574,
+      "central_steps": 63,
+      "central_nonzero_steps": 63,
+      "central_delta_l2": 1.4432661533355713,
+      "round": 10,
+      "rows": 250,
+      "seconds": 25.70199176899996,
+      "uids": "64310464bb27a1d4a48635830eb9ddb437754c7e9156af158c8f6f6958f8121c",
+      "offload": false
+    },
+    {
+      "loss": 0.6784887201786042,
+      "central_steps": 63,
+      "central_nonzero_steps": 63,
+      "central_delta_l2": 1.5386974811553955,
+      "round": 11,
+      "rows": 250,
+      "seconds": 25.523982738000086,
+      "uids": "5f0f330b338fa378a83752b3f1abdf8baf539e31cc73d6460514d9f9148aba25",
+      "offload": false
+    },
+    {
+      "loss": 0.6230249368548393,
+      "central_steps": 63,
+      "central_nonzero_steps": 63,
+      "central_delta_l2": 1.477997899055481,
+      "round": 12,
+      "rows": 250,
+      "seconds": 25.213602277000064,
+      "uids": "8dea2b817351a155592723d62a5f953b69b4c2d1c74815d547a08805d6d0f8cb",
+      "offload": false
+    }
+  ],
+  "validation": {
+    "en": 0.5643384311219933,
+    "bn": 0.6090756971319345
+  },
+  "validation_id": "3a501e50b7dd8f09ef3fe283a8756b3a6bc9cd601ae0a5a721aaab373377d28f",
+  "peak_GiB": 3.133056640625
+}

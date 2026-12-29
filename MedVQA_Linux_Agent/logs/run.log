@@ -1,0 +1,545 @@
+START 2026-12-30T00:59:51+06:00
+Output directory /home/tanvi/repos/MedVQA_Bias/MedVQA_Linux_Agent/medvqa_3070_a959235c56e0
+Reading pinned BanglaMedVQA chest X-ray shards. The first run downloads about 1.5 GB.
+split        test  train
+category                
+abnormality    40    710
+condition      40    707
+modality       40    707
+organ          40    695
+position       40    681
+       patient  image_id  pixel
+split                          
+test       187       191    191
+train     1152      1305   1305
+{'fit': {'rows': 3009, 'patients': 1004, 'images': 1130, 'categories': {'abnormality': 612, 'condition': 607, 'modality': 602, 'organ': 594, 'position': 594}, 'identical_questions': 0, 'no_bengali_script': 0, 'repeated_pairs': 0, 'repeated_en': 0, 'repeated_bn': 2}, 'val': {'rows': 334, 'patients': 112, 'images': 123, 'categories': {'condition': 68, 'modality': 68, 'organ': 68, 'abnormality': 66, 'position': 64}, 'identical_questions': 0, 'no_bengali_script': 0, 'repeated_pairs': 0, 'repeated_en': 0, 'repeated_bn': 0}, 'test': {'rows': 200, 'patients': 187, 'images': 191, 'categories': {'modality': 40, 'abnormality': 40, 'organ': 40, 'condition': 40, 'position': 40}, 'identical_questions': 0, 'no_bengali_script': 0, 'repeated_pairs': 0, 'repeated_en': 0, 'repeated_bn': 0}}
+Verified split and schedule: 3009 fit, 334 validation, 200 test. 756 updates per path.
+Downloading or checking Qwen2-VL weights (about 4.4 GB).
+Starting central on GPU 0
+split        test  train
+category                
+abnormality    40    710
+condition      40    707
+modality       40    707
+organ          40    695
+position       40    681
+       patient  image_id  pixel
+split                          
+test       187       191    191
+train     1152      1305   1305
+Verified split and schedule: 3009 fit, 334 validation, 200 test. 756 updates per path.
+Max prompt and target 225 34
+NVIDIA GeForce RTX 3070 6.35 of 7.65 GiB free before model load
+central NVIDIA GeForce RTX 3070
+central {'stage': 'model_on_cpu', 'pid': 48742, 'time_utc': '2026-12-29T19:00:49Z', 'offload': False, 'allocator_retries': 0, 'allocator_ooms': 0, 'rss_MiB': 5162.51, 'allocated_MiB': 0.0, 'reserved_MiB': 0.0, 'peak_MiB': 0.0, 'peak_rss_MiB': 5162.51, 'cached_images': 1, 'feature_cache': 0, 'peak_reserved_MiB': 0.0, 'free_MiB': 6501.75}
+frozen.npy 100 / 1253
+frozen.npy 200 / 1253
+frozen.npy 300 / 1253
+frozen.npy 400 / 1253
+frozen.npy 500 / 1253
+frozen.npy 600 / 1253
+frozen.npy 700 / 1253
+frozen.npy 800 / 1253
+frozen.npy 900 / 1253
+frozen.npy 1000 / 1253
+frozen.npy 1100 / 1253
+frozen.npy 1200 / 1253
+frozen.npy 1253 / 1253
+test_features.npy 100 / 191
+test_features.npy 191 / 191
+central {'stage': 'vision_finished', 'pid': 48742, 'time_utc': '2026-12-29T19:01:53Z', 'offload': False, 'allocator_retries': 0, 'allocator_ooms': 0, 'rss_MiB': 5229.93, 'allocated_MiB': 1301.9, 'reserved_MiB': 1454.0, 'peak_MiB': 1319.83, 'peak_rss_MiB': 5229.93, 'cached_images': 2, 'feature_cache': 1253, 'peak_reserved_MiB': 1454.0, 'free_MiB': 4989.0}
+central bn reference and optimized loss 1.3937064409255981 1.3937064409255981
+central en reference and optimized loss 0.7141126990318298 0.7141126990318298
+central {'stage': 'training_ready', 'pid': 48742, 'time_utc': '2026-12-29T19:01:54Z', 'offload': False, 'allocator_retries': 0, 'allocator_ooms': 0, 'rss_MiB': 4817.3, 'allocated_MiB': 2979.23, 'reserved_MiB': 3236.0, 'peak_MiB': 3029.22, 'peak_rss_MiB': 4817.3, 'cached_images': 0, 'feature_cache': 1253, 'peak_reserved_MiB': 3236.0, 'free_MiB': 3207.0}
+/home/tanvi/repos/MedVQA_Bias/MedVQA_Linux_Agent/.medvqa3070-py311-v2/lib/python3.11/site-packages/torch/autograd/graph.py:823: UserWarning: Flash Attention defaults to a non-deterministic algorithm. To explicitly enable determinism call torch.use_deterministic_algorithms(True, warn_only=False). (Triggered internally at /pytorch/aten/src/ATen/native/transformers/cuda/attention_backward.cu:102.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+central 1/12 bn+en | step 10/63 | loss 2.5739 | local ETA 24s | live 2.94 GiB | peak 3.10 GiB
+central 1/12 bn+en | step 20/63 | loss 2.2589 | local ETA 19s | live 2.94 GiB | peak 3.10 GiB
+central 1/12 bn+en | step 30/63 | loss 2.2027 | local ETA 14s | live 2.94 GiB | peak 3.10 GiB
+central 1/12 bn+en | step 40/63 | loss 2.3282 | local ETA 10s | live 2.94 GiB | peak 3.10 GiB
+central 1/12 bn+en | step 50/63 | loss 1.4383 | local ETA 5s | live 2.94 GiB | peak 3.10 GiB
+central 1/12 bn+en | step 60/63 | loss 3.2524 | local ETA 1s | live 2.94 GiB | peak 3.12 GiB
+central 1/12 bn+en | step 63/63 | loss 1.5336 | local ETA 0s | live 2.94 GiB | peak 3.12 GiB
+central {'stage': 'round_1', 'pid': 48742, 'time_utc': '2026-12-29T19:02:20Z', 'offload': False, 'allocator_retries': 0, 'allocator_ooms': 0, 'rss_MiB': 4922.29, 'allocated_MiB': 3011.23, 'reserved_MiB': 3384.0, 'peak_MiB': 3196.0, 'peak_rss_MiB': 4922.29, 'cached_images': 0, 'feature_cache': 1253, 'peak_reserved_MiB': 3384.0, 'free_MiB': 3009.88}
+central {'loss': 2.0010677371841976, 'central_steps': 63, 'central_nonzero_steps': 63, 'central_delta_l2': 4.204035758972168, 'round': 1, 'rows': 251, 'seconds': 26.290219400000296, 'uids': 'd3551bb4cf296851ff2179d93971aa31663ec6631b37d2883e9d821acf94ff9b', 'offload': False} training minutes remaining (rough) 4.8
+central 2/12 bn+en | step 10/63 | loss 2.3359 | local ETA 22s | live 2.94 GiB | peak 3.12 GiB
+central 2/12 bn+en | step 20/63 | loss 1.4885 | local ETA 18s | live 2.94 GiB | peak 3.12 GiB
+central 2/12 bn+en | step 30/63 | loss 1.2825 | local ETA 14s | live 2.94 GiB | peak 3.12 GiB
+central 2/12 bn+en | step 40/63 | loss 1.9527 | local ETA 9s | live 2.94 GiB | peak 3.13 GiB
+central 2/12 bn+en | step 50/63 | loss 0.9541 | local ETA 5s | live 2.94 GiB | peak 3.13 GiB
+central 2/12 bn+en | step 60/63 | loss 1.1022 | local ETA 1s | live 2.94 GiB | peak 3.13 GiB
+central 2/12 bn+en | step 63/63 | loss 0.8355 | local ETA 0s | live 2.94 GiB | peak 3.13 GiB
+central {'stage': 'round_2', 'pid': 48742, 'time_utc': '2026-12-29T19:02:46Z', 'offload': False, 'allocator_retries': 0, 'allocator_ooms': 0, 'rss_MiB': 4983.33, 'allocated_MiB': 3011.23, 'reserved_MiB': 3404.0, 'peak_MiB': 3208.25, 'peak_rss_MiB': 4983.33, 'cached_images': 0, 'feature_cache': 1253, 'peak_reserved_MiB': 3404.0, 'free_MiB': 2993.0}
+central {'loss': 1.3074319265278211, 'central_steps': 63, 'central_nonzero_steps': 63, 'central_delta_l2': 3.695913553237915, 'round': 2, 'rows': 251, 'seconds': 26.123935914999947, 'uids': '7d61846e8f0f7b872dce5e968972ee7b59b7f4726119fe5e30c79be159afc9f5', 'offload': False} training minutes remaining (rough) 4.4
+central 3/12 bn+en | step 10/63 | loss 0.5100 | local ETA 22s | live 2.94 GiB | peak 3.13 GiB
+central 3/12 bn+en | step 20/63 | loss 0.9379 | local ETA 18s | live 2.94 GiB | peak 3.13 GiB
+central 3/12 bn+en | step 30/63 | loss 1.7210 | local ETA 14s | live 2.94 GiB | peak 3.13 GiB
+central 3/12 bn+en | step 40/63 | loss 1.0011 | local ETA 10s | live 2.94 GiB | peak 3.13 GiB
+central 3/12 bn+en | step 50/63 | loss 1.3412 | local ETA 5s | live 2.94 GiB | peak 3.13 GiB
+central 3/12 bn+en | step 60/63 | loss 1.0967 | local ETA 1s | live 2.94 GiB | peak 3.13 GiB
+central 3/12 bn+en | step 63/63 | loss 0.4248 | local ETA 0s | live 2.94 GiB | peak 3.13 GiB
+central {'stage': 'round_3', 'pid': 48742, 'time_utc': '2026-12-29T19:03:12Z', 'offload': False, 'allocator_retries': 0, 'allocator_ooms': 0, 'rss_MiB': 5031.29, 'allocated_MiB': 3011.23, 'reserved_MiB': 3404.0, 'peak_MiB': 3208.25, 'peak_rss_MiB': 5031.29, 'cached_images': 0, 'feature_cache': 1253, 'peak_reserved_MiB': 3404.0, 'free_MiB': 2984.62}
+central {'loss': 1.0597080127651473, 'central_steps': 63, 'central_nonzero_steps': 63, 'central_delta_l2': 3.1158299446105957, 'round': 3, 'rows': 251, 'seconds': 26.07375928900001, 'uids': '59ea4eb4a96cfc7741240e4d63761fdce2c020b505f7d698f2387c026de2b995', 'offload': False} training minutes remaining (rough) 3.9
+central 4/12 bn+en | step 10/63 | loss 1.3190 | local ETA 21s | live 2.94 GiB | peak 3.13 GiB
+central 4/12 bn+en | step 20/63 | loss 0.9154 | local ETA 17s | live 2.94 GiB | peak 3.13 GiB
+central 4/12 bn+en | step 30/63 | loss 0.2140 | local ETA 13s | live 2.94 GiB | peak 3.13 GiB
+central 4/12 bn+en | step 40/63 | loss 1.8365 | local ETA 9s | live 2.94 GiB | peak 3.13 GiB
+central 4/12 bn+en | step 50/63 | loss 0.5785 | local ETA 5s | live 2.94 GiB | peak 3.13 GiB
+central 4/12 bn+en | step 60/63 | loss 2.0500 | local ETA 1s | live 2.94 GiB | peak 3.13 GiB
+central 4/12 bn+en | step 63/63 | loss 0.2589 | local ETA 0s | live 2.94 GiB | peak 3.13 GiB
+central {'stage': 'round_4', 'pid': 48742, 'time_utc': '2026-12-29T19:03:38Z', 'offload': False, 'allocator_retries': 0, 'allocator_ooms': 0, 'rss_MiB': 5061.14, 'allocated_MiB': 3011.23, 'reserved_MiB': 3406.0, 'peak_MiB': 3208.25, 'peak_rss_MiB': 5061.14, 'cached_images': 0, 'feature_cache': 1253, 'peak_reserved_MiB': 3406.0, 'free_MiB': 2954.44}
+central {'loss': 0.9632180269020962, 'central_steps': 63, 'central_nonzero_steps': 63, 'central_delta_l2': 2.298516035079956, 'round': 4, 'rows': 251, 'seconds': 25.59692513200025, 'uids': 'c1aa34f972cecf2cbde9304cfd08e9e4ae30ac2a712497ae6e2bcbaa5bb94bb6', 'offload': False} training minutes remaining (rough) 3.5
+central 5/12 bn+en | step 10/63 | loss 0.5139 | local ETA 23s | live 2.94 GiB | peak 3.13 GiB
+central 5/12 bn+en | step 20/63 | loss 0.6127 | local ETA 18s | live 2.94 GiB | peak 3.13 GiB
+central 5/12 bn+en | step 30/63 | loss 0.8943 | local ETA 14s | live 2.94 GiB | peak 3.13 GiB
+central 5/12 bn+en | step 40/63 | loss 0.6431 | local ETA 10s | live 2.94 GiB | peak 3.13 GiB
+central 5/12 bn+en | step 50/63 | loss 1.4707 | local ETA 5s | live 2.94 GiB | peak 3.13 GiB
+central 5/12 bn+en | step 60/63 | loss 0.9489 | local ETA 1s | live 2.94 GiB | peak 3.13 GiB
+central 5/12 bn+en | step 63/63 | loss 0.1421 | local ETA 0s | live 2.94 GiB | peak 3.13 GiB
+central {'stage': 'round_5', 'pid': 48742, 'time_utc': '2026-12-29T19:04:04Z', 'offload': False, 'allocator_retries': 0, 'allocator_ooms': 0, 'rss_MiB': 5089.96, 'allocated_MiB': 3011.23, 'reserved_MiB': 3406.0, 'peak_MiB': 3208.25, 'peak_rss_MiB': 5089.96, 'cached_images': 0, 'feature_cache': 1253, 'peak_reserved_MiB': 3406.0, 'free_MiB': 2981.38}
+central {'loss': 0.769905817520571, 'central_steps': 63, 'central_nonzero_steps': 63, 'central_delta_l2': 2.1442389488220215, 'round': 5, 'rows': 251, 'seconds': 26.290688591000162, 'uids': '390407f4787c6020efba339ae37e6528a1b5aac43fb6d699076bc8bef5f0fb75', 'offload': False} training minutes remaining (rough) 3.0
+central 6/12 bn+en | step 10/63 | loss 0.2129 | local ETA 23s | live 2.94 GiB | peak 3.13 GiB
+central 6/12 bn+en | step 20/63 | loss 1.1928 | local ETA 18s | live 2.94 GiB | peak 3.13 GiB
+central 6/12 bn+en | step 30/63 | loss 0.1916 | local ETA 14s | live 2.94 GiB | peak 3.13 GiB
+central 6/12 bn+en | step 40/63 | loss 0.9759 | local ETA 10s | live 2.94 GiB | peak 3.13 GiB
+central 6/12 bn+en | step 50/63 | loss 0.7631 | local ETA 5s | live 2.94 GiB | peak 3.13 GiB
+central 6/12 bn+en | step 60/63 | loss 0.2913 | local ETA 1s | live 2.94 GiB | peak 3.13 GiB
+central 6/12 bn+en | step 63/63 | loss 0.1237 | local ETA 0s | live 2.94 GiB | peak 3.13 GiB
+central {'stage': 'round_6', 'pid': 48742, 'time_utc': '2026-12-29T19:04:31Z', 'offload': False, 'allocator_retries': 0, 'allocator_ooms': 0, 'rss_MiB': 5111.59, 'allocated_MiB': 3011.23, 'reserved_MiB': 3406.0, 'peak_MiB': 3208.25, 'peak_rss_MiB': 5111.59, 'cached_images': 0, 'feature_cache': 1253, 'peak_reserved_MiB': 3406.0, 'free_MiB': 2867.44}
+central {'loss': 0.7168616754006579, 'central_steps': 63, 'central_nonzero_steps': 63, 'central_delta_l2': 1.6973057985305786, 'round': 6, 'rows': 251, 'seconds': 26.066219849999925, 'uids': 'a4ce623df8cd0c467df933bd5f939df48737453a98c4897b5176aef2b80ed76f', 'offload': False} training minutes remaining (rough) 2.6
+central 7/12 bn+en | step 10/63 | loss 1.1629 | local ETA 21s | live 2.94 GiB | peak 3.13 GiB
+central 7/12 bn+en | step 20/63 | loss 1.4131 | local ETA 18s | live 2.94 GiB | peak 3.13 GiB
+central 7/12 bn+en | step 30/63 | loss 0.3823 | local ETA 13s | live 2.94 GiB | peak 3.13 GiB
+central 7/12 bn+en | step 40/63 | loss 0.5260 | local ETA 9s | live 2.94 GiB | peak 3.13 GiB
+central 7/12 bn+en | step 50/63 | loss 1.1091 | local ETA 5s | live 2.94 GiB | peak 3.13 GiB
+central 7/12 bn+en | step 60/63 | loss 0.1582 | local ETA 1s | live 2.94 GiB | peak 3.13 GiB
+central 7/12 bn+en | step 63/63 | loss 0.2942 | local ETA 0s | live 2.94 GiB | peak 3.13 GiB
+central {'stage': 'round_7', 'pid': 48742, 'time_utc': '2026-12-29T19:04:56Z', 'offload': False, 'allocator_retries': 0, 'allocator_ooms': 0, 'rss_MiB': 5130.6, 'allocated_MiB': 3011.23, 'reserved_MiB': 3406.0, 'peak_MiB': 3208.25, 'peak_rss_MiB': 5130.6, 'cached_images': 0, 'feature_cache': 1253, 'peak_reserved_MiB': 3406.0, 'free_MiB': 2869.69}
+central {'loss': 0.774360546730904, 'central_steps': 63, 'central_nonzero_steps': 63, 'central_delta_l2': 1.6275999546051025, 'round': 7, 'rows': 251, 'seconds': 25.69332512899973, 'uids': '58d2f1ddd16373c79ea7575c74a77774fcf7cf1c041133fddb4a09fdb0fc9617', 'offload': False} training minutes remaining (rough) 2.2
+central 8/12 bn+en | step 10/63 | loss 0.6226 | local ETA 21s | live 2.94 GiB | peak 3.13 GiB
+central 8/12 bn+en | step 20/63 | loss 1.0332 | local ETA 18s | live 2.94 GiB | peak 3.13 GiB
+central 8/12 bn+en | step 30/63 | loss 0.0349 | local ETA 13s | live 2.94 GiB | peak 3.13 GiB
+central 8/12 bn+en | step 40/63 | loss 0.6071 | local ETA 9s | live 2.94 GiB | peak 3.13 GiB
+central 8/12 bn+en | step 50/63 | loss 0.3916 | local ETA 5s | live 2.94 GiB | peak 3.13 GiB
+central 8/12 bn+en | step 60/63 | loss 1.2184 | local ETA 1s | live 2.94 GiB | peak 3.13 GiB
+central 8/12 bn+en | step 63/63 | loss 1.6614 | local ETA 0s | live 2.94 GiB | peak 3.13 GiB
+central {'stage': 'round_8', 'pid': 48742, 'time_utc': '2026-12-29T19:05:22Z', 'offload': False, 'allocator_retries': 0, 'allocator_ooms': 0, 'rss_MiB': 5144.92, 'allocated_MiB': 3011.23, 'reserved_MiB': 3406.0, 'peak_MiB': 3208.25, 'peak_rss_MiB': 5144.92, 'cached_images': 0, 'feature_cache': 1253, 'peak_reserved_MiB': 3406.0, 'free_MiB': 2869.69}
+central {'loss': 0.7256392362227003, 'central_steps': 63, 'central_nonzero_steps': 63, 'central_delta_l2': 1.6739485263824463, 'round': 8, 'rows': 251, 'seconds': 25.718204458999935, 'uids': '90f20600f30838988b41663d083e1b471121b27d80d91572d0ed769fd6c34eb4', 'offload': False} training minutes remaining (rough) 1.7
+central 9/12 bn+en | step 10/63 | loss 1.0247 | local ETA 21s | live 2.94 GiB | peak 3.13 GiB
+central 9/12 bn+en | step 20/63 | loss 0.2128 | local ETA 17s | live 2.94 GiB | peak 3.13 GiB
+central 9/12 bn+en | step 30/63 | loss 0.6890 | local ETA 13s | live 2.94 GiB | peak 3.13 GiB
+central 9/12 bn+en | step 40/63 | loss 1.1972 | local ETA 9s | live 2.94 GiB | peak 3.13 GiB
+central 9/12 bn+en | step 50/63 | loss 0.8360 | local ETA 5s | live 2.94 GiB | peak 3.13 GiB
+central 9/12 bn+en | step 60/63 | loss 1.2698 | local ETA 1s | live 2.94 GiB | peak 3.13 GiB
+central 9/12 bn+en | step 63/63 | loss 0.9854 | local ETA 0s | live 2.94 GiB | peak 3.13 GiB
+central {'stage': 'round_9', 'pid': 48742, 'time_utc': '2026-12-29T19:05:48Z', 'offload': False, 'allocator_retries': 0, 'allocator_ooms': 0, 'rss_MiB': 5156.86, 'allocated_MiB': 3011.23, 'reserved_MiB': 3406.0, 'peak_MiB': 3208.25, 'peak_rss_MiB': 5156.86, 'cached_images': 0, 'feature_cache': 1253, 'peak_reserved_MiB': 3406.0, 'free_MiB': 2869.94}
+central {'loss': 0.7791794473194031, 'central_steps': 63, 'central_nonzero_steps': 63, 'central_delta_l2': 1.7746447324752808, 'round': 9, 'rows': 251, 'seconds': 25.61926946800031, 'uids': '7a47d95647c190628b0e17cac53c928b1d676eed635b0852485d9ec2d79e9ea2', 'offload': False} training minutes remaining (rough) 1.3
+central 10/12 bn+en | step 10/63 | loss 1.1737 | local ETA 22s | live 2.94 GiB | peak 3.13 GiB
+central 10/12 bn+en | step 20/63 | loss 1.0790 | local ETA 18s | live 2.94 GiB | peak 3.13 GiB
+central 10/12 bn+en | step 30/63 | loss 0.5566 | local ETA 14s | live 2.94 GiB | peak 3.13 GiB
+central 10/12 bn+en | step 40/63 | loss 0.0909 | local ETA 9s | live 2.94 GiB | peak 3.13 GiB
+central 10/12 bn+en | step 50/63 | loss 0.7654 | local ETA 5s | live 2.94 GiB | peak 3.13 GiB
+central 10/12 bn+en | step 60/63 | loss 0.5477 | local ETA 1s | live 2.94 GiB | peak 3.13 GiB
+central 10/12 bn+en | step 63/63 | loss 0.6460 | local ETA 0s | live 2.94 GiB | peak 3.13 GiB
+central {'stage': 'round_10', 'pid': 48742, 'time_utc': '2026-12-29T19:06:13Z', 'offload': False, 'allocator_retries': 0, 'allocator_ooms': 0, 'rss_MiB': 5167.36, 'allocated_MiB': 3011.23, 'reserved_MiB': 3406.0, 'peak_MiB': 3208.25, 'peak_rss_MiB': 5167.36, 'cached_images': 0, 'feature_cache': 1253, 'peak_reserved_MiB': 3406.0, 'free_MiB': 2870.44}
+central {'loss': 0.5775663479566574, 'central_steps': 63, 'central_nonzero_steps': 63, 'central_delta_l2': 1.4432661533355713, 'round': 10, 'rows': 250, 'seconds': 25.70199176899996, 'uids': '64310464bb27a1d4a48635830eb9ddb437754c7e9156af158c8f6f6958f8121c', 'offload': False} training minutes remaining (rough) 0.9
+central 11/12 bn+en | step 10/63 | loss 0.5425 | local ETA 21s | live 2.94 GiB | peak 3.13 GiB
+central 11/12 bn+en | step 20/63 | loss 0.4127 | local ETA 17s | live 2.94 GiB | peak 3.13 GiB
+central 11/12 bn+en | step 30/63 | loss 0.1834 | local ETA 13s | live 2.94 GiB | peak 3.13 GiB
+central 11/12 bn+en | step 40/63 | loss 0.2358 | local ETA 9s | live 2.94 GiB | peak 3.13 GiB
+central 11/12 bn+en | step 50/63 | loss 0.4211 | local ETA 5s | live 2.94 GiB | peak 3.13 GiB
+central 11/12 bn+en | step 60/63 | loss 0.1353 | local ETA 1s | live 2.94 GiB | peak 3.13 GiB
+central 11/12 bn+en | step 63/63 | loss 0.5320 | local ETA 0s | live 2.94 GiB | peak 3.13 GiB
+central {'stage': 'round_11', 'pid': 48742, 'time_utc': '2026-12-29T19:06:39Z', 'offload': False, 'allocator_retries': 0, 'allocator_ooms': 0, 'rss_MiB': 5174.8, 'allocated_MiB': 3011.23, 'reserved_MiB': 3406.0, 'peak_MiB': 3208.25, 'peak_rss_MiB': 5174.8, 'cached_images': 0, 'feature_cache': 1253, 'peak_reserved_MiB': 3406.0, 'free_MiB': 2870.44}
+central {'loss': 0.6784887201786042, 'central_steps': 63, 'central_nonzero_steps': 63, 'central_delta_l2': 1.5386974811553955, 'round': 11, 'rows': 250, 'seconds': 25.523982738000086, 'uids': '5f0f330b338fa378a83752b3f1abdf8baf539e31cc73d6460514d9f9148aba25', 'offload': False} training minutes remaining (rough) 0.4
+central 12/12 bn+en | step 10/63 | loss 0.3037 | local ETA 22s | live 2.94 GiB | peak 3.13 GiB
+central 12/12 bn+en | step 20/63 | loss 0.5196 | local ETA 18s | live 2.94 GiB | peak 3.13 GiB
+central 12/12 bn+en | step 30/63 | loss 0.6608 | local ETA 13s | live 2.94 GiB | peak 3.13 GiB
+central 12/12 bn+en | step 40/63 | loss 0.4667 | local ETA 9s | live 2.94 GiB | peak 3.13 GiB
+central 12/12 bn+en | step 50/63 | loss 0.1833 | local ETA 5s | live 2.94 GiB | peak 3.13 GiB
+central 12/12 bn+en | step 60/63 | loss 0.0448 | local ETA 1s | live 2.94 GiB | peak 3.13 GiB
+central 12/12 bn+en | step 63/63 | loss 0.5972 | local ETA 0s | live 2.94 GiB | peak 3.13 GiB
+central {'stage': 'round_12', 'pid': 48742, 'time_utc': '2026-12-29T19:07:04Z', 'offload': False, 'allocator_retries': 0, 'allocator_ooms': 0, 'rss_MiB': 5181.24, 'allocated_MiB': 3011.23, 'reserved_MiB': 3406.0, 'peak_MiB': 3208.25, 'peak_rss_MiB': 5181.24, 'cached_images': 0, 'feature_cache': 1253, 'peak_reserved_MiB': 3406.0, 'free_MiB': 2870.44}
+central {'loss': 0.6230249368548393, 'central_steps': 63, 'central_nonzero_steps': 63, 'central_delta_l2': 1.477997899055481, 'round': 12, 'rows': 250, 'seconds': 25.213602277000064, 'uids': '8dea2b817351a155592723d62a5f953b69b4c2d1c74815d547a08805d6d0f8cb', 'offload': False} training minutes remaining (rough) 0.0
+central validation en 100 / 334 ETA seconds 8
+central validation en 200 / 334 ETA seconds 5
+central validation en 300 / 334 ETA seconds 1
+central validation bn 100 / 334 ETA seconds 8
+central validation bn 200 / 334 ETA seconds 5
+central validation bn 300 / 334 ETA seconds 1
+central {'stage': 'validated', 'pid': 48742, 'time_utc': '2026-12-29T19:07:27Z', 'offload': False, 'allocator_retries': 0, 'allocator_ooms': 0, 'rss_MiB': 5211.19, 'allocated_MiB': 3011.23, 'reserved_MiB': 3406.0, 'peak_MiB': 3208.25, 'peak_rss_MiB': 5211.19, 'cached_images': 0, 'feature_cache': 1253, 'peak_reserved_MiB': 3406.0, 'free_MiB': 2869.94}
+central {'stage': 'generation_ready', 'pid': 48742, 'time_utc': '2026-12-29T19:07:27Z', 'offload': False, 'allocator_retries': 0, 'allocator_ooms': 0, 'rss_MiB': 4844.09, 'allocated_MiB': 3011.23, 'reserved_MiB': 3198.0, 'peak_MiB': 3208.25, 'peak_rss_MiB': 4844.09, 'cached_images': 0, 'feature_cache': 1253, 'peak_reserved_MiB': 3406.0, 'free_MiB': 3077.94}
+central en test predictions 20 / 200 ETA seconds 29
+central en test predictions 40 / 200 ETA seconds 26
+central en test predictions 60 / 200 ETA seconds 21
+central en test predictions 80 / 200 ETA seconds 18
+central en test predictions 100 / 200 ETA seconds 15
+central en test predictions 120 / 200 ETA seconds 12
+central en test predictions 140 / 200 ETA seconds 9
+central en test predictions 160 / 200 ETA seconds 6
+central en test predictions 180 / 200 ETA seconds 3
+central en test predictions 200 / 200 ETA seconds 0
+central bn test predictions 20 / 200 ETA seconds 29
+central bn test predictions 40 / 200 ETA seconds 26
+central bn test predictions 60 / 200 ETA seconds 22
+central bn test predictions 80 / 200 ETA seconds 18
+central bn test predictions 100 / 200 ETA seconds 15
+central bn test predictions 120 / 200 ETA seconds 12
+central bn test predictions 140 / 200 ETA seconds 9
+central bn test predictions 160 / 200 ETA seconds 6
+central bn test predictions 180 / 200 ETA seconds 3
+central bn test predictions 200 / 200 ETA seconds 0
+central {'stage': 'central_evaluated', 'pid': 48742, 'time_utc': '2026-12-29T19:08:28Z', 'offload': False, 'allocator_retries': 0, 'allocator_ooms': 0, 'rss_MiB': 4912.95, 'allocated_MiB': 3011.23, 'reserved_MiB': 3522.0, 'peak_MiB': 3208.25, 'peak_rss_MiB': 4912.95, 'cached_images': 0, 'feature_cache': 1253, 'peak_reserved_MiB': 3522.0, 'free_MiB': 2753.94}
+pretrained en test predictions 20 / 200 ETA seconds 37
+pretrained en test predictions 40 / 200 ETA seconds 30
+pretrained en test predictions 60 / 200 ETA seconds 29
+pretrained en test predictions 80 / 200 ETA seconds 24
+pretrained en test predictions 100 / 200 ETA seconds 25
+pretrained en test predictions 120 / 200 ETA seconds 21
+pretrained en test predictions 140 / 200 ETA seconds 15
+pretrained en test predictions 160 / 200 ETA seconds 9
+pretrained en test predictions 180 / 200 ETA seconds 5
+pretrained en test predictions 200 / 200 ETA seconds 0
+pretrained bn test predictions 20 / 200 ETA seconds 90
+pretrained bn test predictions 40 / 200 ETA seconds 104
+pretrained bn test predictions 60 / 200 ETA seconds 102
+pretrained bn test predictions 80 / 200 ETA seconds 86
+pretrained bn test predictions 100 / 200 ETA seconds 77
+pretrained bn test predictions 120 / 200 ETA seconds 65
+pretrained bn test predictions 140 / 200 ETA seconds 49
+pretrained bn test predictions 160 / 200 ETA seconds 32
+pretrained bn test predictions 180 / 200 ETA seconds 15
+pretrained bn test predictions 200 / 200 ETA seconds 0
+central {'stage': 'pretrained_evaluated', 'pid': 48742, 'time_utc': '2026-12-29T19:11:47Z', 'offload': False, 'allocator_retries': 0, 'allocator_ooms': 0, 'rss_MiB': 4911.35, 'allocated_MiB': 3011.23, 'reserved_MiB': 3522.0, 'peak_MiB': 3208.25, 'peak_rss_MiB': 4911.35, 'cached_images': 0, 'feature_cache': 1253, 'peak_reserved_MiB': 3522.0, 'free_MiB': 2714.56}
+central {'stage': 'finished', 'pid': 48742, 'time_utc': '2026-12-29T19:11:47Z', 'offload': False, 'allocator_retries': 0, 'allocator_ooms': 0, 'rss_MiB': 4911.35, 'allocated_MiB': 3011.23, 'reserved_MiB': 3522.0, 'peak_MiB': 3208.25, 'peak_rss_MiB': 4911.35, 'cached_images': 0, 'feature_cache': 1253, 'peak_reserved_MiB': 3522.0, 'free_MiB': 2714.56}
+Starting fed on GPU 0
+split        test  train
+category                
+abnormality    40    710
+condition      40    707
+modality       40    707
+organ          40    695
+position       40    681
+       patient  image_id  pixel
+split                          
+test       187       191    191
+train     1152      1305   1305
+Verified split and schedule: 3009 fit, 334 validation, 200 test. 756 updates per path.
+Max prompt and target 225 34
+NVIDIA GeForce RTX 3070 6.19 of 7.65 GiB free before model load
+fed NVIDIA GeForce RTX 3070
+fed {'stage': 'model_on_cpu', 'pid': 57981, 'time_utc': '2026-12-29T19:11:56Z', 'offload': False, 'allocator_retries': 0, 'allocator_ooms': 0, 'rss_MiB': 5161.49, 'allocated_MiB': 0.0, 'reserved_MiB': 0.0, 'peak_MiB': 0.0, 'peak_rss_MiB': 5161.49, 'cached_images': 1, 'feature_cache': 1253, 'peak_reserved_MiB': 0.0, 'free_MiB': 6337.06}
+fed bn reference and optimized loss 1.3937064409255981 1.3937064409255981
+fed en reference and optimized loss 0.7141126990318298 0.7141126990318298
+fed {'stage': 'training_ready', 'pid': 57981, 'time_utc': '2026-12-29T19:11:57Z', 'offload': False, 'allocator_retries': 0, 'allocator_ooms': 0, 'rss_MiB': 4768.91, 'allocated_MiB': 2979.23, 'reserved_MiB': 3236.0, 'peak_MiB': 3029.22, 'peak_rss_MiB': 4768.91, 'cached_images': 0, 'feature_cache': 1253, 'peak_reserved_MiB': 3236.0, 'free_MiB': 3035.06}
+/home/tanvi/repos/MedVQA_Bias/MedVQA_Linux_Agent/.medvqa3070-py311-v2/lib/python3.11/site-packages/torch/autograd/graph.py:823: UserWarning: Flash Attention defaults to a non-deterministic algorithm. To explicitly enable determinism call torch.use_deterministic_algorithms(True, warn_only=False). (Triggered internally at /pytorch/aten/src/ATen/native/transformers/cuda/attention_backward.cu:102.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+fed 1/12 bn | step 10/63 | loss 2.8501 | local ETA 11s | live 2.94 GiB | peak 3.10 GiB
+fed 1/12 bn | step 20/63 | loss 2.8621 | local ETA 9s | live 2.94 GiB | peak 3.10 GiB
+fed 1/12 bn | step 30/63 | loss 2.6294 | local ETA 7s | live 2.94 GiB | peak 3.10 GiB
+fed 1/12 bn | step 40/63 | loss 2.9411 | local ETA 5s | live 2.94 GiB | peak 3.10 GiB
+fed 1/12 bn | step 50/63 | loss 1.5319 | local ETA 3s | live 2.94 GiB | peak 3.10 GiB
+fed 1/12 bn | step 60/63 | loss 3.5729 | local ETA 1s | live 2.94 GiB | peak 3.12 GiB
+fed 1/12 bn | step 63/63 | loss 1.7243 | local ETA 0s | live 2.94 GiB | peak 3.12 GiB
+fed 1/12 en | step 10/63 | loss 2.2890 | local ETA 11s | live 2.94 GiB | peak 3.12 GiB
+fed 1/12 en | step 20/63 | loss 1.6110 | local ETA 9s | live 2.94 GiB | peak 3.12 GiB
+fed 1/12 en | step 30/63 | loss 1.6852 | local ETA 7s | live 2.94 GiB | peak 3.12 GiB
+fed 1/12 en | step 40/63 | loss 1.5401 | local ETA 5s | live 2.94 GiB | peak 3.12 GiB
+fed 1/12 en | step 50/63 | loss 1.1472 | local ETA 3s | live 2.94 GiB | peak 3.12 GiB
+fed 1/12 en | step 60/63 | loss 2.8773 | local ETA 1s | live 2.94 GiB | peak 3.12 GiB
+fed 1/12 en | step 63/63 | loss 1.2049 | local ETA 0s | live 2.94 GiB | peak 3.12 GiB
+fed {'stage': 'round_1', 'pid': 57981, 'time_utc': '2026-12-29T19:12:23Z', 'offload': False, 'allocator_retries': 0, 'allocator_ooms': 0, 'rss_MiB': 4877.86, 'allocated_MiB': 3011.23, 'reserved_MiB': 3384.0, 'peak_MiB': 3196.0, 'peak_rss_MiB': 4877.86, 'cached_images': 0, 'feature_cache': 1253, 'peak_reserved_MiB': 3384.0, 'free_MiB': 2854.56}
+fed {'loss': 1.9566816514231768, 'hospital_A_bn_steps': 63, 'hospital_A_bn_nonzero_steps': 63, 'hospital_A_bn_delta_l2': 4.3232574462890625, 'hospital_B_en_steps': 63, 'hospital_B_en_nonzero_steps': 63, 'hospital_B_en_delta_l2': 3.8582332134246826, 'global_delta_l2': 3.431445837020874, 'bn': 2.43007554048561, 'en': 1.4832877623607439, 'round': 1, 'rows': 251, 'seconds': 26.616343118999794, 'uids': 'd3551bb4cf296851ff2179d93971aa31663ec6631b37d2883e9d821acf94ff9b', 'offload': False} training minutes remaining (rough) 4.9
+fed 2/12 bn | step 10/63 | loss 2.5403 | local ETA 11s | live 2.94 GiB | peak 3.12 GiB
+fed 2/12 bn | step 20/63 | loss 1.6969 | local ETA 9s | live 2.94 GiB | peak 3.12 GiB
+fed 2/12 bn | step 30/63 | loss 1.6684 | local ETA 7s | live 2.94 GiB | peak 3.12 GiB
+fed 2/12 bn | step 40/63 | loss 2.2769 | local ETA 5s | live 2.94 GiB | peak 3.13 GiB
+fed 2/12 bn | step 50/63 | loss 1.4294 | local ETA 3s | live 2.94 GiB | peak 3.13 GiB
+fed 2/12 bn | step 60/63 | loss 1.1938 | local ETA 1s | live 2.94 GiB | peak 3.13 GiB
+fed 2/12 bn | step 63/63 | loss 1.1215 | local ETA 0s | live 2.94 GiB | peak 3.13 GiB
+fed 2/12 en | step 10/63 | loss 2.2101 | local ETA 11s | live 2.94 GiB | peak 3.13 GiB
+fed 2/12 en | step 20/63 | loss 1.3372 | local ETA 9s | live 2.94 GiB | peak 3.13 GiB
+fed 2/12 en | step 30/63 | loss 0.9355 | local ETA 7s | live 2.94 GiB | peak 3.13 GiB
+fed 2/12 en | step 40/63 | loss 1.6300 | local ETA 5s | live 2.94 GiB | peak 3.13 GiB
+fed 2/12 en | step 50/63 | loss 0.5300 | local ETA 3s | live 2.94 GiB | peak 3.13 GiB
+fed 2/12 en | step 60/63 | loss 0.9654 | local ETA 1s | live 2.94 GiB | peak 3.13 GiB
+fed 2/12 en | step 63/63 | loss 0.5074 | local ETA 0s | live 2.94 GiB | peak 3.13 GiB
+fed {'stage': 'round_2', 'pid': 57981, 'time_utc': '2026-12-29T19:12:50Z', 'offload': False, 'allocator_retries': 0, 'allocator_ooms': 0, 'rss_MiB': 4942.22, 'allocated_MiB': 3011.23, 'reserved_MiB': 3404.0, 'peak_MiB': 3208.25, 'peak_rss_MiB': 4942.22, 'cached_images': 0, 'feature_cache': 1253, 'peak_reserved_MiB': 3404.0, 'free_MiB': 2834.56}
+fed {'loss': 1.3371228915286728, 'hospital_A_bn_steps': 63, 'hospital_A_bn_nonzero_steps': 63, 'hospital_A_bn_delta_l2': 3.826157569885254, 'hospital_B_en_steps': 63, 'hospital_B_en_nonzero_steps': 63, 'hospital_B_en_delta_l2': 3.4650301933288574, 'global_delta_l2': 2.9547581672668457, 'bn': 1.6330797919239182, 'en': 1.0411659911334277, 'round': 2, 'rows': 251, 'seconds': 26.112563937999766, 'uids': '7d61846e8f0f7b872dce5e968972ee7b59b7f4726119fe5e30c79be159afc9f5', 'offload': False} training minutes remaining (rough) 4.4
+fed 3/12 bn | step 10/63 | loss 0.7174 | local ETA 11s | live 2.94 GiB | peak 3.13 GiB
+fed 3/12 bn | step 20/63 | loss 1.2697 | local ETA 9s | live 2.94 GiB | peak 3.13 GiB
+fed 3/12 bn | step 30/63 | loss 1.7954 | local ETA 7s | live 2.94 GiB | peak 3.13 GiB
+fed 3/12 bn | step 40/63 | loss 1.3517 | local ETA 5s | live 2.94 GiB | peak 3.13 GiB
+fed 3/12 bn | step 50/63 | loss 1.5771 | local ETA 3s | live 2.94 GiB | peak 3.13 GiB
+fed 3/12 bn | step 60/63 | loss 1.2345 | local ETA 1s | live 2.94 GiB | peak 3.13 GiB
+fed 3/12 bn | step 63/63 | loss 0.5409 | local ETA 0s | live 2.94 GiB | peak 3.13 GiB
+fed 3/12 en | step 10/63 | loss 0.4848 | local ETA 11s | live 2.94 GiB | peak 3.13 GiB
+fed 3/12 en | step 20/63 | loss 0.6893 | local ETA 9s | live 2.94 GiB | peak 3.13 GiB
+fed 3/12 en | step 30/63 | loss 1.6420 | local ETA 7s | live 2.94 GiB | peak 3.13 GiB
+fed 3/12 en | step 40/63 | loss 0.7348 | local ETA 5s | live 2.94 GiB | peak 3.13 GiB
+fed 3/12 en | step 50/63 | loss 1.1613 | local ETA 3s | live 2.94 GiB | peak 3.13 GiB
+fed 3/12 en | step 60/63 | loss 1.0088 | local ETA 1s | live 2.94 GiB | peak 3.13 GiB
+fed 3/12 en | step 63/63 | loss 0.3523 | local ETA 0s | live 2.94 GiB | peak 3.13 GiB
+fed {'stage': 'round_3', 'pid': 57981, 'time_utc': '2026-12-29T19:13:16Z', 'offload': False, 'allocator_retries': 0, 'allocator_ooms': 0, 'rss_MiB': 4990.18, 'allocated_MiB': 3011.23, 'reserved_MiB': 3404.0, 'peak_MiB': 3208.25, 'peak_rss_MiB': 4990.18, 'cached_images': 0, 'feature_cache': 1253, 'peak_reserved_MiB': 3404.0, 'free_MiB': 2834.06}
+fed {'loss': 1.1114864195010576, 'hospital_A_bn_steps': 63, 'hospital_A_bn_nonzero_steps': 63, 'hospital_A_bn_delta_l2': 3.3930141925811768, 'hospital_B_en_steps': 63, 'hospital_B_en_nonzero_steps': 63, 'hospital_B_en_delta_l2': 2.964153289794922, 'global_delta_l2': 2.580707311630249, 'bn': 1.2961885442296823, 'en': 0.9267842947724331, 'round': 3, 'rows': 251, 'seconds': 26.337719158000255, 'uids': '59ea4eb4a96cfc7741240e4d63761fdce2c020b505f7d698f2387c026de2b995', 'offload': False} training minutes remaining (rough) 4.0
+fed 4/12 bn | step 10/63 | loss 1.5261 | local ETA 11s | live 2.94 GiB | peak 3.13 GiB
+fed 4/12 bn | step 20/63 | loss 1.1644 | local ETA 9s | live 2.94 GiB | peak 3.13 GiB
+fed 4/12 bn | step 30/63 | loss 0.3065 | local ETA 7s | live 2.94 GiB | peak 3.13 GiB
+fed 4/12 bn | step 40/63 | loss 2.0498 | local ETA 5s | live 2.94 GiB | peak 3.13 GiB
+fed 4/12 bn | step 50/63 | loss 0.8311 | local ETA 3s | live 2.94 GiB | peak 3.13 GiB
+fed 4/12 bn | step 60/63 | loss 2.3106 | local ETA 1s | live 2.94 GiB | peak 3.13 GiB
+fed 4/12 bn | step 63/63 | loss 0.4021 | local ETA 0s | live 2.94 GiB | peak 3.13 GiB
+fed 4/12 en | step 10/63 | loss 1.2150 | local ETA 10s | live 2.94 GiB | peak 3.13 GiB
+fed 4/12 en | step 20/63 | loss 0.8508 | local ETA 9s | live 2.94 GiB | peak 3.13 GiB
+fed 4/12 en | step 30/63 | loss 0.1883 | local ETA 7s | live 2.94 GiB | peak 3.13 GiB
+fed 4/12 en | step 40/63 | loss 1.7469 | local ETA 5s | live 2.94 GiB | peak 3.13 GiB
+fed 4/12 en | step 50/63 | loss 0.4379 | local ETA 3s | live 2.94 GiB | peak 3.13 GiB
+fed 4/12 en | step 60/63 | loss 1.8766 | local ETA 1s | live 2.94 GiB | peak 3.13 GiB
+fed 4/12 en | step 63/63 | loss 0.1969 | local ETA 0s | live 2.94 GiB | peak 3.13 GiB
+fed {'stage': 'round_4', 'pid': 57981, 'time_utc': '2026-12-29T19:13:41Z', 'offload': False, 'allocator_retries': 0, 'allocator_ooms': 0, 'rss_MiB': 5020.04, 'allocated_MiB': 3011.23, 'reserved_MiB': 3406.0, 'peak_MiB': 3208.25, 'peak_rss_MiB': 5020.04, 'cached_images': 0, 'feature_cache': 1253, 'peak_reserved_MiB': 3406.0, 'free_MiB': 2832.31}
+fed {'loss': 1.0162947794118251, 'hospital_A_bn_steps': 63, 'hospital_A_bn_nonzero_steps': 63, 'hospital_A_bn_delta_l2': 2.638242721557617, 'hospital_B_en_steps': 63, 'hospital_B_en_nonzero_steps': 63, 'hospital_B_en_delta_l2': 2.3959109783172607, 'global_delta_l2': 2.033538818359375, 'bn': 1.1585610987418202, 'en': 0.87402846008183, 'round': 4, 'rows': 251, 'seconds': 25.43048070099985, 'uids': 'c1aa34f972cecf2cbde9304cfd08e9e4ae30ac2a712497ae6e2bcbaa5bb94bb6', 'offload': False} training minutes remaining (rough) 3.5
+fed 5/12 bn | step 10/63 | loss 0.7050 | local ETA 11s | live 2.94 GiB | peak 3.13 GiB
+fed 5/12 bn | step 20/63 | loss 0.5651 | local ETA 9s | live 2.94 GiB | peak 3.13 GiB
+fed 5/12 bn | step 30/63 | loss 0.8802 | local ETA 7s | live 2.94 GiB | peak 3.13 GiB
+fed 5/12 bn | step 40/63 | loss 0.8562 | local ETA 5s | live 2.94 GiB | peak 3.13 GiB
+fed 5/12 bn | step 50/63 | loss 1.6431 | local ETA 3s | live 2.94 GiB | peak 3.13 GiB
+fed 5/12 bn | step 60/63 | loss 1.0982 | local ETA 1s | live 2.94 GiB | peak 3.13 GiB
+fed 5/12 bn | step 63/63 | loss 0.1825 | local ETA 0s | live 2.94 GiB | peak 3.13 GiB
+fed 5/12 en | step 10/63 | loss 0.4686 | local ETA 11s | live 2.94 GiB | peak 3.13 GiB
+fed 5/12 en | step 20/63 | loss 0.7074 | local ETA 9s | live 2.94 GiB | peak 3.13 GiB
+fed 5/12 en | step 30/63 | loss 0.9982 | local ETA 7s | live 2.94 GiB | peak 3.13 GiB
+fed 5/12 en | step 40/63 | loss 0.5171 | local ETA 5s | live 2.94 GiB | peak 3.13 GiB
+fed 5/12 en | step 50/63 | loss 1.3268 | local ETA 3s | live 2.94 GiB | peak 3.13 GiB
+fed 5/12 en | step 60/63 | loss 0.8335 | local ETA 1s | live 2.94 GiB | peak 3.13 GiB
+fed 5/12 en | step 63/63 | loss 0.1281 | local ETA 0s | live 2.94 GiB | peak 3.13 GiB
+fed {'stage': 'round_5', 'pid': 57981, 'time_utc': '2026-12-29T19:14:07Z', 'offload': False, 'allocator_retries': 0, 'allocator_ooms': 0, 'rss_MiB': 5048.86, 'allocated_MiB': 3011.23, 'reserved_MiB': 3406.0, 'peak_MiB': 3208.25, 'peak_rss_MiB': 5048.86, 'cached_images': 0, 'feature_cache': 1253, 'peak_reserved_MiB': 3406.0, 'free_MiB': 2836.38}
+fed {'loss': 0.8050002837145471, 'hospital_A_bn_steps': 63, 'hospital_A_bn_nonzero_steps': 63, 'hospital_A_bn_delta_l2': 2.3616137504577637, 'hospital_B_en_steps': 63, 'hospital_B_en_nonzero_steps': 63, 'hospital_B_en_delta_l2': 2.244811534881592, 'global_delta_l2': 1.8880189657211304, 'bn': 0.8942572999879184, 'en': 0.7157432674411759, 'round': 5, 'rows': 251, 'seconds': 25.822823051999876, 'uids': '390407f4787c6020efba339ae37e6528a1b5aac43fb6d699076bc8bef5f0fb75', 'offload': False} training minutes remaining (rough) 3.0
+fed 6/12 bn | step 10/63 | loss 0.2796 | local ETA 11s | live 2.94 GiB | peak 3.13 GiB
+fed 6/12 bn | step 20/63 | loss 1.3790 | local ETA 9s | live 2.94 GiB | peak 3.13 GiB
+fed 6/12 bn | step 30/63 | loss 0.2267 | local ETA 7s | live 2.94 GiB | peak 3.13 GiB
+fed 6/12 bn | step 40/63 | loss 1.0019 | local ETA 5s | live 2.94 GiB | peak 3.13 GiB
+fed 6/12 bn | step 50/63 | loss 0.8551 | local ETA 3s | live 2.94 GiB | peak 3.13 GiB
+fed 6/12 bn | step 60/63 | loss 0.4704 | local ETA 1s | live 2.94 GiB | peak 3.13 GiB
+fed 6/12 bn | step 63/63 | loss 0.1502 | local ETA 0s | live 2.94 GiB | peak 3.13 GiB
+fed 6/12 en | step 10/63 | loss 0.2098 | local ETA 11s | live 2.94 GiB | peak 3.13 GiB
+fed 6/12 en | step 20/63 | loss 1.0686 | local ETA 9s | live 2.94 GiB | peak 3.13 GiB
+fed 6/12 en | step 30/63 | loss 0.2062 | local ETA 7s | live 2.94 GiB | peak 3.13 GiB
+fed 6/12 en | step 40/63 | loss 0.9535 | local ETA 5s | live 2.94 GiB | peak 3.13 GiB
+fed 6/12 en | step 50/63 | loss 0.7076 | local ETA 3s | live 2.94 GiB | peak 3.13 GiB
+fed 6/12 en | step 60/63 | loss 0.1901 | local ETA 1s | live 2.94 GiB | peak 3.13 GiB
+fed 6/12 en | step 63/63 | loss 0.1310 | local ETA 0s | live 2.94 GiB | peak 3.13 GiB
+fed {'stage': 'round_6', 'pid': 57981, 'time_utc': '2026-12-29T19:14:33Z', 'offload': False, 'allocator_retries': 0, 'allocator_ooms': 0, 'rss_MiB': 5070.49, 'allocated_MiB': 3011.23, 'reserved_MiB': 3406.0, 'peak_MiB': 3208.25, 'peak_rss_MiB': 5070.49, 'cached_images': 0, 'feature_cache': 1253, 'peak_reserved_MiB': 3406.0, 'free_MiB': 2836.38}
+fed {'loss': 0.7516653110900248, 'hospital_A_bn_steps': 63, 'hospital_A_bn_nonzero_steps': 63, 'hospital_A_bn_delta_l2': 2.0707335472106934, 'hospital_B_en_steps': 63, 'hospital_B_en_nonzero_steps': 63, 'hospital_B_en_delta_l2': 1.6572121381759644, 'global_delta_l2': 1.4769351482391357, 'bn': 0.8514420743957459, 'en': 0.6518885477843037, 'round': 6, 'rows': 251, 'seconds': 25.91275997999992, 'uids': 'a4ce623df8cd0c467df933bd5f939df48737453a98c4897b5176aef2b80ed76f', 'offload': False} training minutes remaining (rough) 2.6
+fed 7/12 bn | step 10/63 | loss 1.2514 | local ETA 11s | live 2.94 GiB | peak 3.13 GiB
+fed 7/12 bn | step 20/63 | loss 1.4640 | local ETA 9s | live 2.94 GiB | peak 3.13 GiB
+fed 7/12 bn | step 30/63 | loss 0.5470 | local ETA 7s | live 2.94 GiB | peak 3.13 GiB
+fed 7/12 bn | step 40/63 | loss 0.5357 | local ETA 5s | live 2.94 GiB | peak 3.13 GiB
+fed 7/12 bn | step 50/63 | loss 1.3524 | local ETA 3s | live 2.94 GiB | peak 3.13 GiB
+fed 7/12 bn | step 60/63 | loss 0.1843 | local ETA 1s | live 2.94 GiB | peak 3.13 GiB
+fed 7/12 bn | step 63/63 | loss 0.3326 | local ETA 0s | live 2.94 GiB | peak 3.13 GiB
+fed 7/12 en | step 10/63 | loss 1.1741 | local ETA 11s | live 2.94 GiB | peak 3.13 GiB
+fed 7/12 en | step 20/63 | loss 1.3886 | local ETA 9s | live 2.94 GiB | peak 3.13 GiB
+fed 7/12 en | step 30/63 | loss 0.2281 | local ETA 7s | live 2.94 GiB | peak 3.13 GiB
+fed 7/12 en | step 40/63 | loss 0.5303 | local ETA 5s | live 2.94 GiB | peak 3.13 GiB
+fed 7/12 en | step 50/63 | loss 0.9123 | local ETA 3s | live 2.94 GiB | peak 3.13 GiB
+fed 7/12 en | step 60/63 | loss 0.1370 | local ETA 1s | live 2.94 GiB | peak 3.13 GiB
+fed 7/12 en | step 63/63 | loss 0.3009 | local ETA 0s | live 2.94 GiB | peak 3.13 GiB
+fed {'stage': 'round_7', 'pid': 57981, 'time_utc': '2026-12-29T19:15:00Z', 'offload': False, 'allocator_retries': 0, 'allocator_ooms': 0, 'rss_MiB': 5089.5, 'allocated_MiB': 3011.23, 'reserved_MiB': 3406.0, 'peak_MiB': 3208.25, 'peak_rss_MiB': 5089.5, 'cached_images': 0, 'feature_cache': 1253, 'peak_reserved_MiB': 3406.0, 'free_MiB': 2836.38}
+fed {'loss': 0.8006942919288499, 'hospital_A_bn_steps': 63, 'hospital_A_bn_nonzero_steps': 63, 'hospital_A_bn_delta_l2': 1.744519829750061, 'hospital_B_en_steps': 63, 'hospital_B_en_nonzero_steps': 63, 'hospital_B_en_delta_l2': 1.644275188446045, 'global_delta_l2': 1.3843085765838623, 'bn': 0.8849346097484528, 'en': 0.7164539741092469, 'round': 7, 'rows': 251, 'seconds': 26.377928994000285, 'uids': '58d2f1ddd16373c79ea7575c74a77774fcf7cf1c041133fddb4a09fdb0fc9617', 'offload': False} training minutes remaining (rough) 2.2
+fed 8/12 bn | step 10/63 | loss 0.6921 | local ETA 11s | live 2.94 GiB | peak 3.13 GiB
+fed 8/12 bn | step 20/63 | loss 1.6455 | local ETA 9s | live 2.94 GiB | peak 3.13 GiB
+fed 8/12 bn | step 30/63 | loss 0.0505 | local ETA 7s | live 2.94 GiB | peak 3.13 GiB
+fed 8/12 bn | step 40/63 | loss 0.6372 | local ETA 5s | live 2.94 GiB | peak 3.13 GiB
+fed 8/12 bn | step 50/63 | loss 0.3872 | local ETA 3s | live 2.94 GiB | peak 3.13 GiB
+fed 8/12 bn | step 60/63 | loss 1.5009 | local ETA 1s | live 2.94 GiB | peak 3.13 GiB
+fed 8/12 bn | step 63/63 | loss 1.7023 | local ETA 0s | live 2.94 GiB | peak 3.13 GiB
+fed 8/12 en | step 10/63 | loss 0.5881 | local ETA 12s | live 2.94 GiB | peak 3.13 GiB
+fed 8/12 en | step 20/63 | loss 0.6444 | local ETA 9s | live 2.94 GiB | peak 3.13 GiB
+fed 8/12 en | step 30/63 | loss 0.0347 | local ETA 7s | live 2.94 GiB | peak 3.13 GiB
+fed 8/12 en | step 40/63 | loss 0.6211 | local ETA 5s | live 2.94 GiB | peak 3.13 GiB
+fed 8/12 en | step 50/63 | loss 0.4265 | local ETA 3s | live 2.94 GiB | peak 3.13 GiB
+fed 8/12 en | step 60/63 | loss 1.0636 | local ETA 1s | live 2.94 GiB | peak 3.13 GiB
+fed 8/12 en | step 63/63 | loss 1.5953 | local ETA 0s | live 2.94 GiB | peak 3.13 GiB
+fed {'stage': 'round_8', 'pid': 57981, 'time_utc': '2026-12-29T19:15:26Z', 'offload': False, 'allocator_retries': 0, 'allocator_ooms': 0, 'rss_MiB': 5103.82, 'allocated_MiB': 3011.23, 'reserved_MiB': 3406.0, 'peak_MiB': 3208.25, 'peak_rss_MiB': 5103.82, 'cached_images': 0, 'feature_cache': 1253, 'peak_reserved_MiB': 3406.0, 'free_MiB': 2836.38}
+fed {'loss': 0.7513945650947521, 'hospital_A_bn_steps': 63, 'hospital_A_bn_nonzero_steps': 63, 'hospital_A_bn_delta_l2': 1.8611857891082764, 'hospital_B_en_steps': 63, 'hospital_B_en_nonzero_steps': 63, 'hospital_B_en_delta_l2': 1.7122894525527954, 'global_delta_l2': 1.4446548223495483, 'bn': 0.8119713871839986, 'en': 0.6908177430055056, 'round': 8, 'rows': 251, 'seconds': 26.136037149999993, 'uids': '90f20600f30838988b41663d083e1b471121b27d80d91572d0ed769fd6c34eb4', 'offload': False} training minutes remaining (rough) 1.7
+fed 9/12 bn | step 10/63 | loss 1.2975 | local ETA 11s | live 2.94 GiB | peak 3.13 GiB
+fed 9/12 bn | step 20/63 | loss 0.1550 | local ETA 9s | live 2.94 GiB | peak 3.13 GiB
+fed 9/12 bn | step 30/63 | loss 0.7227 | local ETA 7s | live 2.94 GiB | peak 3.13 GiB
+fed 9/12 bn | step 40/63 | loss 1.2386 | local ETA 5s | live 2.94 GiB | peak 3.13 GiB
+fed 9/12 bn | step 50/63 | loss 0.9582 | local ETA 3s | live 2.94 GiB | peak 3.13 GiB
+fed 9/12 bn | step 60/63 | loss 1.3561 | local ETA 1s | live 2.94 GiB | peak 3.13 GiB
+fed 9/12 bn | step 63/63 | loss 1.0832 | local ETA 0s | live 2.94 GiB | peak 3.13 GiB
+fed 9/12 en | step 10/63 | loss 0.8991 | local ETA 12s | live 2.94 GiB | peak 3.13 GiB
+fed 9/12 en | step 20/63 | loss 0.3024 | local ETA 9s | live 2.94 GiB | peak 3.13 GiB
+fed 9/12 en | step 30/63 | loss 0.6688 | local ETA 7s | live 2.94 GiB | peak 3.13 GiB
+fed 9/12 en | step 40/63 | loss 1.1939 | local ETA 5s | live 2.94 GiB | peak 3.13 GiB
+fed 9/12 en | step 50/63 | loss 0.7797 | local ETA 3s | live 2.94 GiB | peak 3.13 GiB
+fed 9/12 en | step 60/63 | loss 1.2549 | local ETA 1s | live 2.94 GiB | peak 3.13 GiB
+fed 9/12 en | step 63/63 | loss 0.9623 | local ETA 0s | live 2.94 GiB | peak 3.13 GiB
+fed {'stage': 'round_9', 'pid': 57981, 'time_utc': '2026-12-29T19:15:53Z', 'offload': False, 'allocator_retries': 0, 'allocator_ooms': 0, 'rss_MiB': 5115.77, 'allocated_MiB': 3011.23, 'reserved_MiB': 3406.0, 'peak_MiB': 3208.25, 'peak_rss_MiB': 5115.77, 'cached_images': 0, 'feature_cache': 1253, 'peak_reserved_MiB': 3406.0, 'free_MiB': 2834.62}
+fed {'loss': 0.8041471035416383, 'hospital_A_bn_steps': 63, 'hospital_A_bn_nonzero_steps': 63, 'hospital_A_bn_delta_l2': 1.8562945127487183, 'hospital_B_en_steps': 63, 'hospital_B_en_nonzero_steps': 63, 'hospital_B_en_delta_l2': 1.8263081312179565, 'global_delta_l2': 1.4961307048797607, 'bn': 0.8778403118787059, 'en': 0.7304538952045707, 'round': 9, 'rows': 251, 'seconds': 26.792237817000114, 'uids': '7a47d95647c190628b0e17cac53c928b1d676eed635b0852485d9ec2d79e9ea2', 'offload': False} training minutes remaining (rough) 1.3
+fed 10/12 bn | step 10/63 | loss 1.2323 | local ETA 12s | live 2.94 GiB | peak 3.13 GiB
+fed 10/12 bn | step 20/63 | loss 1.2059 | local ETA 9s | live 2.94 GiB | peak 3.13 GiB
+fed 10/12 bn | step 30/63 | loss 0.6179 | local ETA 7s | live 2.94 GiB | peak 3.13 GiB
+fed 10/12 bn | step 40/63 | loss 0.0770 | local ETA 5s | live 2.94 GiB | peak 3.13 GiB
+fed 10/12 bn | step 50/63 | loss 0.9246 | local ETA 3s | live 2.94 GiB | peak 3.13 GiB
+fed 10/12 bn | step 60/63 | loss 0.5926 | local ETA 1s | live 2.94 GiB | peak 3.13 GiB
+fed 10/12 bn | step 63/63 | loss 0.6866 | local ETA 0s | live 2.94 GiB | peak 3.13 GiB
+fed 10/12 en | step 10/63 | loss 1.1685 | local ETA 11s | live 2.94 GiB | peak 3.13 GiB
+fed 10/12 en | step 20/63 | loss 1.0471 | local ETA 9s | live 2.94 GiB | peak 3.13 GiB
+fed 10/12 en | step 30/63 | loss 0.5407 | local ETA 7s | live 2.94 GiB | peak 3.13 GiB
+fed 10/12 en | step 40/63 | loss 0.1118 | local ETA 5s | live 2.94 GiB | peak 3.13 GiB
+fed 10/12 en | step 50/63 | loss 0.7500 | local ETA 3s | live 2.94 GiB | peak 3.13 GiB
+fed 10/12 en | step 60/63 | loss 0.5352 | local ETA 1s | live 2.94 GiB | peak 3.13 GiB
+fed 10/12 en | step 63/63 | loss 0.6476 | local ETA 0s | live 2.94 GiB | peak 3.13 GiB
+fed {'stage': 'round_10', 'pid': 57981, 'time_utc': '2026-12-29T19:16:19Z', 'offload': False, 'allocator_retries': 0, 'allocator_ooms': 0, 'rss_MiB': 5126.27, 'allocated_MiB': 3011.23, 'reserved_MiB': 3406.0, 'peak_MiB': 3208.25, 'peak_rss_MiB': 5126.27, 'cached_images': 0, 'feature_cache': 1253, 'peak_reserved_MiB': 3406.0, 'free_MiB': 2836.38}
+fed {'loss': 0.6000824128389358, 'hospital_A_bn_steps': 63, 'hospital_A_bn_nonzero_steps': 63, 'hospital_A_bn_delta_l2': 1.5946357250213623, 'hospital_B_en_steps': 63, 'hospital_B_en_nonzero_steps': 63, 'hospital_B_en_delta_l2': 1.5508592128753662, 'global_delta_l2': 1.2291377782821655, 'bn': 0.6544963013529778, 'en': 0.545668524324894, 'round': 10, 'rows': 250, 'seconds': 26.598133715999666, 'uids': '64310464bb27a1d4a48635830eb9ddb437754c7e9156af158c8f6f6958f8121c', 'offload': False} training minutes remaining (rough) 0.9
+fed 11/12 bn | step 10/63 | loss 0.6232 | local ETA 11s | live 2.94 GiB | peak 3.13 GiB
+fed 11/12 bn | step 20/63 | loss 0.3879 | local ETA 9s | live 2.94 GiB | peak 3.13 GiB
+fed 11/12 bn | step 30/63 | loss 0.1719 | local ETA 7s | live 2.94 GiB | peak 3.13 GiB
+fed 11/12 bn | step 40/63 | loss 0.2157 | local ETA 5s | live 2.94 GiB | peak 3.13 GiB
+fed 11/12 bn | step 50/63 | loss 0.5006 | local ETA 3s | live 2.94 GiB | peak 3.13 GiB
+fed 11/12 bn | step 60/63 | loss 0.0884 | local ETA 1s | live 2.94 GiB | peak 3.13 GiB
+fed 11/12 bn | step 63/63 | loss 0.4831 | local ETA 0s | live 2.94 GiB | peak 3.13 GiB
+fed 11/12 en | step 10/63 | loss 0.5248 | local ETA 11s | live 2.94 GiB | peak 3.13 GiB
+fed 11/12 en | step 20/63 | loss 0.4635 | local ETA 9s | live 2.94 GiB | peak 3.13 GiB
+fed 11/12 en | step 30/63 | loss 0.2025 | local ETA 7s | live 2.94 GiB | peak 3.13 GiB
+fed 11/12 en | step 40/63 | loss 0.2688 | local ETA 5s | live 2.94 GiB | peak 3.13 GiB
+fed 11/12 en | step 50/63 | loss 0.3764 | local ETA 3s | live 2.94 GiB | peak 3.13 GiB
+fed 11/12 en | step 60/63 | loss 0.1813 | local ETA 1s | live 2.94 GiB | peak 3.13 GiB
+fed 11/12 en | step 63/63 | loss 0.6312 | local ETA 0s | live 2.94 GiB | peak 3.13 GiB
+fed {'stage': 'round_11', 'pid': 57981, 'time_utc': '2026-12-29T19:16:46Z', 'offload': False, 'allocator_retries': 0, 'allocator_ooms': 0, 'rss_MiB': 5133.7, 'allocated_MiB': 3011.23, 'reserved_MiB': 3406.0, 'peak_MiB': 3208.25, 'peak_rss_MiB': 5133.7, 'cached_images': 0, 'feature_cache': 1253, 'peak_reserved_MiB': 3406.0, 'free_MiB': 2836.38}
+fed {'loss': 0.7022963059544564, 'hospital_A_bn_steps': 63, 'hospital_A_bn_nonzero_steps': 63, 'hospital_A_bn_delta_l2': 1.650665044784546, 'hospital_B_en_steps': 63, 'hospital_B_en_nonzero_steps': 63, 'hospital_B_en_delta_l2': 1.5348412990570068, 'global_delta_l2': 1.2752561569213867, 'bn': 0.749627832531929, 'en': 0.6549647793769836, 'round': 11, 'rows': 250, 'seconds': 26.57326878799995, 'uids': '5f0f330b338fa378a83752b3f1abdf8baf539e31cc73d6460514d9f9148aba25', 'offload': False} training minutes remaining (rough) 0.4
+fed 12/12 bn | step 10/63 | loss 0.3566 | local ETA 11s | live 2.94 GiB | peak 3.13 GiB
+fed 12/12 bn | step 20/63 | loss 0.5990 | local ETA 9s | live 2.94 GiB | peak 3.13 GiB
+fed 12/12 bn | step 30/63 | loss 0.7743 | local ETA 7s | live 2.94 GiB | peak 3.13 GiB
+fed 12/12 bn | step 40/63 | loss 0.5112 | local ETA 5s | live 2.94 GiB | peak 3.13 GiB
+fed 12/12 bn | step 50/63 | loss 0.2108 | local ETA 3s | live 2.94 GiB | peak 3.13 GiB
+fed 12/12 bn | step 60/63 | loss 0.0649 | local ETA 1s | live 2.94 GiB | peak 3.13 GiB
+fed 12/12 bn | step 63/63 | loss 0.7297 | local ETA 0s | live 2.94 GiB | peak 3.13 GiB
+fed 12/12 en | step 10/63 | loss 0.2905 | local ETA 11s | live 2.94 GiB | peak 3.13 GiB
+fed 12/12 en | step 20/63 | loss 0.4403 | local ETA 9s | live 2.94 GiB | peak 3.13 GiB
+fed 12/12 en | step 30/63 | loss 0.5815 | local ETA 7s | live 2.94 GiB | peak 3.13 GiB
+fed 12/12 en | step 40/63 | loss 0.4551 | local ETA 5s | live 2.94 GiB | peak 3.13 GiB
+fed 12/12 en | step 50/63 | loss 0.1792 | local ETA 3s | live 2.94 GiB | peak 3.13 GiB
+fed 12/12 en | step 60/63 | loss 0.0328 | local ETA 1s | live 2.94 GiB | peak 3.13 GiB
+fed 12/12 en | step 63/63 | loss 0.5158 | local ETA 0s | live 2.94 GiB | peak 3.13 GiB
+fed {'stage': 'round_12', 'pid': 57981, 'time_utc': '2026-12-29T19:17:12Z', 'offload': False, 'allocator_retries': 0, 'allocator_ooms': 0, 'rss_MiB': 5140.14, 'allocated_MiB': 3011.23, 'reserved_MiB': 3406.0, 'peak_MiB': 3208.25, 'peak_rss_MiB': 5140.14, 'cached_images': 0, 'feature_cache': 1253, 'peak_reserved_MiB': 3406.0, 'free_MiB': 2836.38}
+fed {'loss': 0.6415871365070343, 'hospital_A_bn_steps': 63, 'hospital_A_bn_nonzero_steps': 63, 'hospital_A_bn_delta_l2': 1.5649269819259644, 'hospital_B_en_steps': 63, 'hospital_B_en_nonzero_steps': 63, 'hospital_B_en_delta_l2': 1.5170422792434692, 'global_delta_l2': 1.2538200616836548, 'bn': 0.6774052168130875, 'en': 0.6057690562009811, 'round': 12, 'rows': 250, 'seconds': 26.117939116999878, 'uids': '8dea2b817351a155592723d62a5f953b69b4c2d1c74815d547a08805d6d0f8cb', 'offload': False} training minutes remaining (rough) 0.0
+fed validation en 100 / 334 ETA seconds 8
+fed validation en 200 / 334 ETA seconds 5
+fed validation en 300 / 334 ETA seconds 1
+fed validation bn 100 / 334 ETA seconds 8
+fed validation bn 200 / 334 ETA seconds 5
+fed validation bn 300 / 334 ETA seconds 1
+fed {'stage': 'validated', 'pid': 57981, 'time_utc': '2026-12-29T19:17:35Z', 'offload': False, 'allocator_retries': 0, 'allocator_ooms': 0, 'rss_MiB': 5170.1, 'allocated_MiB': 3011.23, 'reserved_MiB': 3406.0, 'peak_MiB': 3208.25, 'peak_rss_MiB': 5170.1, 'cached_images': 0, 'feature_cache': 1253, 'peak_reserved_MiB': 3406.0, 'free_MiB': 2835.88}
+fed {'stage': 'generation_ready', 'pid': 57981, 'time_utc': '2026-12-29T19:17:35Z', 'offload': False, 'allocator_retries': 0, 'allocator_ooms': 0, 'rss_MiB': 4803.0, 'allocated_MiB': 3011.23, 'reserved_MiB': 3198.0, 'peak_MiB': 3208.25, 'peak_rss_MiB': 4803.0, 'cached_images': 0, 'feature_cache': 1253, 'peak_reserved_MiB': 3406.0, 'free_MiB': 3043.88}
+fed en test predictions 20 / 200 ETA seconds 32
+fed en test predictions 40 / 200 ETA seconds 27
+fed en test predictions 60 / 200 ETA seconds 23
+fed en test predictions 80 / 200 ETA seconds 19
+fed en test predictions 100 / 200 ETA seconds 15
+fed en test predictions 120 / 200 ETA seconds 12
+fed en test predictions 140 / 200 ETA seconds 9
+fed en test predictions 160 / 200 ETA seconds 6
+fed en test predictions 180 / 200 ETA seconds 3
+fed en test predictions 200 / 200 ETA seconds 0
+fed bn test predictions 20 / 200 ETA seconds 32
+fed bn test predictions 40 / 200 ETA seconds 28
+fed bn test predictions 60 / 200 ETA seconds 24
+fed bn test predictions 80 / 200 ETA seconds 20
+fed bn test predictions 100 / 200 ETA seconds 16
+fed bn test predictions 120 / 200 ETA seconds 13
+fed bn test predictions 140 / 200 ETA seconds 10
+fed bn test predictions 160 / 200 ETA seconds 6
+fed bn test predictions 180 / 200 ETA seconds 3
+fed bn test predictions 200 / 200 ETA seconds 0
+fed {'stage': 'fed_evaluated', 'pid': 57981, 'time_utc': '2026-12-29T19:18:39Z', 'offload': False, 'allocator_retries': 0, 'allocator_ooms': 0, 'rss_MiB': 4871.87, 'allocated_MiB': 3011.23, 'reserved_MiB': 3522.0, 'peak_MiB': 3208.25, 'peak_rss_MiB': 4871.87, 'cached_images': 0, 'feature_cache': 1253, 'peak_reserved_MiB': 3522.0, 'free_MiB': 2672.06}
+fed {'stage': 'finished', 'pid': 57981, 'time_utc': '2026-12-29T19:18:39Z', 'offload': False, 'allocator_retries': 0, 'allocator_ooms': 0, 'rss_MiB': 4871.87, 'allocated_MiB': 3011.23, 'reserved_MiB': 3522.0, 'peak_MiB': 3208.25, 'peak_rss_MiB': 4871.87, 'cached_images': 0, 'feature_cache': 1253, 'peak_reserved_MiB': 3522.0, 'free_MiB': 2672.06}
+exact arm                     central  ...  pretrained
+metric                           ...            
+abs_gap                    2.50  ...       24.50
+agreement                 88.50  ...        8.50
+bn                        62.00  ...        3.50
+bn_only                    3.00  ...        0.00
+both                      59.00  ...        3.50
+different_wrong            3.00  ...       67.00
+discordant_correctness     8.50  ...       24.50
+empty_bn                   0.00  ...        0.00
+empty_en                   0.00  ...        0.00
+en                        64.50  ...       28.00
+en_only                    5.50  ...       24.50
+flip                      11.50  ...       91.50
+gap                        2.50  ...       24.50
+invalid_pair               0.00  ...        0.00
+limit_bn                   0.00  ...       18.00
+limit_en                   0.00  ...        1.50
+mean_accuracy             63.25  ...       15.75
+neither                   32.50  ...       72.00
+same_wrong                29.50  ...        5.00
+
+[19 rows x 6 columns]
+   category  questions  patients               arm  metric  estimate    low  high
+    overall        200       187 fed_minus_central    flip       1.5  -0.51  3.86
+    overall        200       187 fed_minus_central     gap       0.5   0.00  1.53
+    overall        200       187 fed_minus_central abs_gap       0.5  -7.09  7.77
+abnormality         40        40 fed_minus_central    flip       2.5   0.00  7.50
+abnormality         40        40 fed_minus_central     gap       2.5   0.00  7.50
+abnormality         40        40 fed_minus_central abs_gap       2.5 -37.50 40.00
+  condition         40        40 fed_minus_central    flip       0.0   0.00  0.00
+  condition         40        40 fed_minus_central     gap       0.0   0.00  0.00
+  condition         40        40 fed_minus_central abs_gap       0.0   0.00  0.00
+   modality         40        40 fed_minus_central    flip       0.0   0.00  0.00
+   modality         40        40 fed_minus_central     gap       0.0   0.00  0.00
+   modality         40        40 fed_minus_central abs_gap       0.0   0.00  0.00
+      organ         40        40 fed_minus_central    flip       0.0   0.00  0.00
+      organ         40        40 fed_minus_central     gap       0.0   0.00  0.00
+      organ         40        40 fed_minus_central abs_gap       0.0   0.00  0.00
+   position         40        40 fed_minus_central    flip       5.0  -5.00 15.00
+   position         40        40 fed_minus_central     gap       0.0   0.00  0.00
+   position         40        40 fed_minus_central abs_gap       0.0 -10.00 10.00
+proxy arm                     central  ...  pretrained
+metric                           ...            
+abs_gap                     3.0  ...       24.50
+agreement                  90.0  ...        8.50
+bn                         64.0  ...        3.50
+bn_only                     2.5  ...        0.00
+both                       61.5  ...        3.50
+different_wrong             2.0  ...       67.00
+discordant_correctness      8.0  ...       24.50
+empty_bn                    0.0  ...        0.00
+empty_en                    0.0  ...        0.00
+en                         67.0  ...       28.00
+en_only                     5.5  ...       24.50
+flip                       10.0  ...       91.50
+gap                         3.0  ...       24.50
+invalid_pair                0.0  ...        0.00
+limit_bn                    0.0  ...       18.00
+limit_en                    0.0  ...        1.50
+mean_accuracy              65.5  ...       15.75
+neither                    30.5  ...       72.00
+same_wrong                 28.5  ...        5.00
+
+[19 rows x 6 columns]
+   category  questions  patients               arm  metric  estimate    low  high
+    overall        200       187 fed_minus_central    flip       0.5  -1.02  2.07
+    overall        200       187 fed_minus_central     gap       0.5   0.00  1.53
+    overall        200       187 fed_minus_central abs_gap       0.5  -7.54  8.12
+abnormality         40        40 fed_minus_central    flip       2.5   0.00  7.50
+abnormality         40        40 fed_minus_central     gap       2.5   0.00  7.50
+abnormality         40        40 fed_minus_central abs_gap       2.5 -37.50 40.00
+  condition         40        40 fed_minus_central    flip       0.0   0.00  0.00
+  condition         40        40 fed_minus_central     gap       0.0   0.00  0.00
+  condition         40        40 fed_minus_central abs_gap       0.0   0.00  0.00
+   modality         40        40 fed_minus_central    flip       0.0   0.00  0.00
+   modality         40        40 fed_minus_central     gap       0.0   0.00  0.00
+   modality         40        40 fed_minus_central abs_gap       0.0   0.00  0.00
+      organ         40        40 fed_minus_central    flip       0.0   0.00  0.00
+      organ         40        40 fed_minus_central     gap       0.0   0.00  0.00
+      organ         40        40 fed_minus_central abs_gap       0.0   0.00  0.00
+   position         40        40 fed_minus_central    flip       0.0  -7.50  7.50
+   position         40        40 fed_minus_central     gap       0.0   0.00  0.00
+   position         40        40 fed_minus_central abs_gap       0.0   0.00  0.00
+Finished. Keep private: /home/tanvi/repos/MedVQA_Bias/MedVQA_Linux_Agent/medvqa_3070_a959235c56e0
+Exact match and proxy scores measure wording. Clinical equivalence requires independent review.
+END 2026-12-30T01:18:45+06:00 EXIT=0
