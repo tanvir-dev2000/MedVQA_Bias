@@ -1,0 +1,1550 @@
+START 2026-12-31T01:32:59+06:00
+Output directory /home/tanvi/repos/MedVQA_Bias/MedVQA_3070_Linux_31/medvqa_3070_6f1286ea74c0
+Reading pinned BanglaMedVQA chest X-ray shards. The first run downloads about 1.5 GB.
+split        test  train
+category                
+abnormality    40    710
+condition      40    707
+modality       40    707
+organ          40    695
+position       40    681
+       patient  image_id  pixel
+split                          
+test       187       191    191
+train     1152      1305   1305
+{'fit': {'rows': 3009, 'patients': 1004, 'images': 1130, 'categories': {'abnormality': 612, 'condition': 607, 'modality': 602, 'organ': 594, 'position': 594}, 'identical_questions': 0, 'no_bengali_script': 0, 'repeated_pairs': 0, 'repeated_en': 0, 'repeated_bn': 2}, 'val': {'rows': 334, 'patients': 112, 'images': 123, 'categories': {'condition': 68, 'modality': 68, 'organ': 68, 'abnormality': 66, 'position': 64}, 'identical_questions': 0, 'no_bengali_script': 0, 'repeated_pairs': 0, 'repeated_en': 0, 'repeated_bn': 0}, 'test': {'rows': 200, 'patients': 187, 'images': 191, 'categories': {'modality': 40, 'abnormality': 40, 'organ': 40, 'condition': 40, 'position': 40}, 'identical_questions': 0, 'no_bengali_script': 0, 'repeated_pairs': 0, 'repeated_en': 0, 'repeated_bn': 0}}
+Excluded: {'rows': 157, 'patients': 36}
+Verified split and schedule: 3009 fit, 334 validation, 200 test. 756 updates per path.
+Downloading or checking Qwen2-VL weights (about 4.4 GB).
+Starting fed on GPU 0
+split        test  train
+category                
+abnormality    40    710
+condition      40    707
+modality       40    707
+organ          40    695
+position       40    681
+       patient  image_id  pixel
+split                          
+test       187       191    191
+train     1152      1305   1305
+Verified split and schedule: 3009 fit, 334 validation, 200 test. 756 updates per path.
+Max prompt and target 225 34
+NVIDIA GeForce RTX 3070 6.35 of 7.65 GiB free before model load
+fed NVIDIA GeForce RTX 3070
+fed {'stage': 'model_on_cpu', 'pid': 18369, 'time_utc': '2026-12-30T19:33:43Z', 'offload': False, 'allocator_retries': 0, 'allocator_ooms': 0, 'rss_MiB': 5221.16, 'allocated_MiB': 0.0, 'reserved_MiB': 0.0, 'peak_MiB': 0.0, 'peak_rss_MiB': 8602.91, 'cached_images': 1, 'feature_cache': 0, 'peak_reserved_MiB': 0.0, 'free_MiB': 6492.81}
+frozen.npy 100 / 1253
+frozen.npy 200 / 1253
+frozen.npy 300 / 1253
+frozen.npy 400 / 1253
+frozen.npy 500 / 1253
+frozen.npy 600 / 1253
+frozen.npy 700 / 1253
+frozen.npy 800 / 1253
+frozen.npy 900 / 1253
+frozen.npy 1000 / 1253
+frozen.npy 1100 / 1253
+frozen.npy 1200 / 1253
+frozen.npy 1253 / 1253
+test_features.npy 100 / 191
+test_features.npy 191 / 191
+fed {'stage': 'vision_finished', 'pid': 18369, 'time_utc': '2026-12-30T19:34:46Z', 'offload': False, 'allocator_retries': 0, 'allocator_ooms': 0, 'rss_MiB': 5283.59, 'allocated_MiB': 1301.9, 'reserved_MiB': 1454.0, 'peak_MiB': 1319.83, 'peak_rss_MiB': 8602.91, 'cached_images': 2, 'feature_cache': 1253, 'peak_reserved_MiB': 1454.0, 'free_MiB': 4964.38}
+fed bn reference and optimized loss 1.3937064409255981 1.3937064409255981
+fed en reference and optimized loss 0.7141126990318298 0.7141126990318298
+fed {'stage': 'training_ready', 'pid': 18369, 'time_utc': '2026-12-30T19:34:47Z', 'offload': False, 'allocator_retries': 0, 'allocator_ooms': 0, 'rss_MiB': 4875.6, 'allocated_MiB': 2981.17, 'reserved_MiB': 3236.0, 'peak_MiB': 3031.91, 'peak_rss_MiB': 8602.91, 'cached_images': 0, 'feature_cache': 1253, 'peak_reserved_MiB': 3236.0, 'free_MiB': 3177.12}
+Validation 0/12 global bn 32/334 | ETA 332s
+Validation 0/12 global bn 64/334 | ETA 328s
+Validation 0/12 global bn 96/334 | ETA 228s
+Validation 0/12 global bn 128/334 | ETA 177s
+Validation 0/12 global bn 160/334 | ETA 139s
+Validation 0/12 global bn 192/334 | ETA 102s
+Validation 0/12 global bn 224/334 | ETA 79s
+Validation 0/12 global bn 256/334 | ETA 59s
+Validation 0/12 global bn 288/334 | ETA 35s
+Validation 0/12 global bn 320/334 | ETA 11s
+Validation 0/12 global bn 334/334 | ETA 0s
+Round 0 global bn: exact 4.79% | NLL 3.3090
+Validation 0/12 global en 32/334 | ETA 140s
+Validation 0/12 global en 64/334 | ETA 127s
+Validation 0/12 global en 96/334 | ETA 95s
+Validation 0/12 global en 128/334 | ETA 74s
+Validation 0/12 global en 160/334 | ETA 56s
+Validation 0/12 global en 192/334 | ETA 41s
+Validation 0/12 global en 224/334 | ETA 29s
+Validation 0/12 global en 256/334 | ETA 20s
+Validation 0/12 global en 288/334 | ETA 11s
+Validation 0/12 global en 320/334 | ETA 3s
+Validation 0/12 global en 334/334 | ETA 0s
+Round 0 global en: exact 29.04% | NLL 1.8385
+/home/tanvi/repos/MedVQA_Bias/MedVQA_3070_Linux_31/.medvqa3070-py311-v3/lib/python3.11/site-packages/torch/autograd/graph.py:823: UserWarning: Flash Attention defaults to a non-deterministic algorithm. To explicitly enable determinism call torch.use_deterministic_algorithms(True, warn_only=False). (Triggered internally at /pytorch/aten/src/ATen/native/transformers/cuda/attention_backward.cu:102.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+fed 1/12 bn | step 10/63 | loss 2.6591 | local ETA 10s | live 2.95 GiB | peak 3.11 GiB
+fed 1/12 bn | step 20/63 | loss 2.5091 | local ETA 8s | live 2.95 GiB | peak 3.11 GiB
+fed 1/12 bn | step 30/63 | loss 2.2153 | local ETA 6s | live 2.95 GiB | peak 3.11 GiB
+fed 1/12 bn | step 40/63 | loss 2.3057 | local ETA 4s | live 2.95 GiB | peak 3.11 GiB
+fed 1/12 bn | step 50/63 | loss 1.0962 | local ETA 2s | live 2.95 GiB | peak 3.11 GiB
+fed 1/12 bn | step 60/63 | loss 3.2237 | local ETA 1s | live 2.95 GiB | peak 3.13 GiB
+fed 1/12 bn | step 63/63 | loss 1.3290 | local ETA 0s | live 2.95 GiB | peak 3.13 GiB
+Validation 1/12 hospital_A_bn bn 32/334 | ETA 31s
+Validation 1/12 hospital_A_bn bn 64/334 | ETA 28s
+Validation 1/12 hospital_A_bn bn 96/334 | ETA 29s
+Validation 1/12 hospital_A_bn bn 128/334 | ETA 26s
+Validation 1/12 hospital_A_bn bn 160/334 | ETA 22s
+Validation 1/12 hospital_A_bn bn 192/334 | ETA 18s
+Validation 1/12 hospital_A_bn bn 224/334 | ETA 14s
+Validation 1/12 hospital_A_bn bn 256/334 | ETA 10s
+Validation 1/12 hospital_A_bn bn 288/334 | ETA 6s
+Validation 1/12 hospital_A_bn bn 320/334 | ETA 2s
+Validation 1/12 hospital_A_bn bn 334/334 | ETA 0s
+Round 1 hospital_A_bn bn: exact 47.60% | NLL 1.2585
+Validation 1/12 hospital_A_bn en 32/334 | ETA 31s
+Validation 1/12 hospital_A_bn en 64/334 | ETA 27s
+Validation 1/12 hospital_A_bn en 96/334 | ETA 33s
+Validation 1/12 hospital_A_bn en 128/334 | ETA 33s
+Validation 1/12 hospital_A_bn en 160/334 | ETA 27s
+Validation 1/12 hospital_A_bn en 192/334 | ETA 22s
+Validation 1/12 hospital_A_bn en 224/334 | ETA 17s
+Validation 1/12 hospital_A_bn en 256/334 | ETA 12s
+Validation 1/12 hospital_A_bn en 288/334 | ETA 7s
+Validation 1/12 hospital_A_bn en 320/334 | ETA 2s
+Validation 1/12 hospital_A_bn en 334/334 | ETA 0s
+Round 1 hospital_A_bn en: exact 33.83% | NLL 1.2294
+Validation 1/12 half_bn bn 32/334 | ETA 101s
+Validation 1/12 half_bn bn 64/334 | ETA 96s
+Validation 1/12 half_bn bn 96/334 | ETA 80s
+Validation 1/12 half_bn bn 128/334 | ETA 68s
+Validation 1/12 half_bn bn 160/334 | ETA 54s
+Validation 1/12 half_bn bn 192/334 | ETA 41s
+Validation 1/12 half_bn bn 224/334 | ETA 32s
+Validation 1/12 half_bn bn 256/334 | ETA 22s
+Validation 1/12 half_bn bn 288/334 | ETA 14s
+Validation 1/12 half_bn bn 320/334 | ETA 5s
+Validation 1/12 half_bn bn 334/334 | ETA 0s
+Round 1 half_bn bn: exact 28.14% | NLL 1.8943
+fed 1/12 en | step 10/63 | loss 2.2061 | local ETA 10s | live 2.95 GiB | peak 3.13 GiB
+fed 1/12 en | step 20/63 | loss 1.5405 | local ETA 8s | live 2.95 GiB | peak 3.13 GiB
+fed 1/12 en | step 30/63 | loss 1.5505 | local ETA 6s | live 2.95 GiB | peak 3.13 GiB
+fed 1/12 en | step 40/63 | loss 1.1885 | local ETA 4s | live 2.95 GiB | peak 3.13 GiB
+fed 1/12 en | step 50/63 | loss 0.8914 | local ETA 2s | live 2.95 GiB | peak 3.13 GiB
+fed 1/12 en | step 60/63 | loss 2.5896 | local ETA 1s | live 2.95 GiB | peak 3.13 GiB
+fed 1/12 en | step 63/63 | loss 0.8903 | local ETA 0s | live 2.95 GiB | peak 3.13 GiB
+Validation 1/12 hospital_B_en bn 32/334 | ETA 236s
+Validation 1/12 hospital_B_en bn 64/334 | ETA 246s
+Validation 1/12 hospital_B_en bn 96/334 | ETA 168s
+Validation 1/12 hospital_B_en bn 128/334 | ETA 125s
+Validation 1/12 hospital_B_en bn 160/334 | ETA 95s
+Validation 1/12 hospital_B_en bn 192/334 | ETA 70s
+Validation 1/12 hospital_B_en bn 224/334 | ETA 53s
+Validation 1/12 hospital_B_en bn 256/334 | ETA 40s
+Validation 1/12 hospital_B_en bn 288/334 | ETA 24s
+Validation 1/12 hospital_B_en bn 320/334 | ETA 7s
+Validation 1/12 hospital_B_en bn 334/334 | ETA 0s
+Round 1 hospital_B_en bn: exact 11.68% | NLL 2.3287
+Validation 1/12 hospital_B_en en 32/334 | ETA 31s
+Validation 1/12 hospital_B_en en 64/334 | ETA 27s
+Validation 1/12 hospital_B_en en 96/334 | ETA 32s
+Validation 1/12 hospital_B_en en 128/334 | ETA 29s
+Validation 1/12 hospital_B_en en 160/334 | ETA 24s
+Validation 1/12 hospital_B_en en 192/334 | ETA 20s
+Validation 1/12 hospital_B_en en 224/334 | ETA 15s
+Validation 1/12 hospital_B_en en 256/334 | ETA 11s
+Validation 1/12 hospital_B_en en 288/334 | ETA 6s
+Validation 1/12 hospital_B_en en 320/334 | ETA 2s
+Validation 1/12 hospital_B_en en 334/334 | ETA 0s
+Round 1 hospital_B_en en: exact 46.41% | NLL 0.9041
+Validation 1/12 half_en en 32/334 | ETA 93s
+Validation 1/12 half_en en 64/334 | ETA 74s
+Validation 1/12 half_en en 96/334 | ETA 62s
+Validation 1/12 half_en en 128/334 | ETA 52s
+Validation 1/12 half_en en 160/334 | ETA 40s
+Validation 1/12 half_en en 192/334 | ETA 30s
+Validation 1/12 half_en en 224/334 | ETA 22s
+Validation 1/12 half_en en 256/334 | ETA 15s
+Validation 1/12 half_en en 288/334 | ETA 9s
+Validation 1/12 half_en en 320/334 | ETA 3s
+Validation 1/12 half_en en 334/334 | ETA 0s
+Round 1 half_en en: exact 34.73% | NLL 1.2249
+Validation 1/12 global bn 32/334 | ETA 53s
+Validation 1/12 global bn 64/334 | ETA 50s
+Validation 1/12 global bn 96/334 | ETA 48s
+Validation 1/12 global bn 128/334 | ETA 41s
+Validation 1/12 global bn 160/334 | ETA 33s
+Validation 1/12 global bn 192/334 | ETA 26s
+Validation 1/12 global bn 224/334 | ETA 20s
+Validation 1/12 global bn 256/334 | ETA 14s
+Validation 1/12 global bn 288/334 | ETA 9s
+Validation 1/12 global bn 320/334 | ETA 3s
+Validation 1/12 global bn 334/334 | ETA 0s
+Round 1 global bn: exact 40.72% | NLL 1.5720
+Validation 1/12 global en 32/334 | ETA 31s
+Validation 1/12 global en 64/334 | ETA 28s
+Validation 1/12 global en 96/334 | ETA 34s
+Validation 1/12 global en 128/334 | ETA 32s
+Validation 1/12 global en 160/334 | ETA 27s
+Validation 1/12 global en 192/334 | ETA 21s
+Validation 1/12 global en 224/334 | ETA 16s
+Validation 1/12 global en 256/334 | ETA 11s
+Validation 1/12 global en 288/334 | ETA 7s
+Validation 1/12 global en 320/334 | ETA 2s
+Validation 1/12 global en 334/334 | ETA 0s
+Round 1 global en: exact 44.61% | NLL 1.0354
+fed {'stage': 'round_1', 'pid': 18369, 'time_utc': '2026-12-30T19:51:00Z', 'offload': False, 'allocator_retries': 0, 'allocator_ooms': 0, 'rss_MiB': 5031.95, 'allocated_MiB': 3013.17, 'reserved_MiB': 3496.0, 'peak_MiB': 3200.82, 'peak_rss_MiB': 8602.91, 'cached_images': 0, 'feature_cache': 1253, 'peak_reserved_MiB': 3496.0, 'free_MiB': 2857.5}
+fed {'incoming': 'b527dab94f6bf43c3ccbea0f804d18604204064047f4efa0f7b6d859c2d706eb', 'bn': 2.045780243626629, 'hospital_A_bn_steps': 63, 'hospital_A_bn_nonzero_steps': 63, 'en': 1.2865856741054125, 'hospital_B_en_steps': 63, 'hospital_B_en_nonzero_steps': 63, 'loss': 1.6661829588660206, 'hospital_A_bn_delta_l2': 5.42942446856802, 'hospital_B_en_delta_l2': 4.800628624468703, 'global_delta_l2': 4.238833405132557, 'update_cosine': 0.3711185246589246, 'cancellation': 0.17129786786618484, 'rounding_l2': 1.2173002710693093e-07, 'outgoing': 'd61ab91f61e980b8fe5e3cff701a32da48fd77b7eff16781a53b792d60685e5e', 'validation_sha': '49ca52435b19af72a6b37538e7bc3c54f5b1a4fb76c1b38ab85661202ac25838', 'round': 1, 'rows': 251, 'seconds': 643.7799384130001, 'uids': 'd3551bb4cf296851ff2179d93971aa31663ec6631b37d2883e9d821acf94ff9b', 'offload': False} training + validation minutes remaining (rough) 118.0
+fed 2/12 bn | step 10/63 | loss 2.1699 | local ETA 10s | live 2.95 GiB | peak 3.13 GiB
+fed 2/12 bn | step 20/63 | loss 1.1891 | local ETA 8s | live 2.95 GiB | peak 3.13 GiB
+fed 2/12 bn | step 30/63 | loss 1.0582 | local ETA 6s | live 2.95 GiB | peak 3.13 GiB
+fed 2/12 bn | step 40/63 | loss 1.9571 | local ETA 5s | live 2.95 GiB | peak 3.14 GiB
+fed 2/12 bn | step 50/63 | loss 0.7183 | local ETA 3s | live 2.95 GiB | peak 3.14 GiB
+fed 2/12 bn | step 60/63 | loss 0.9149 | local ETA 1s | live 2.95 GiB | peak 3.14 GiB
+fed 2/12 bn | step 63/63 | loss 0.6360 | local ETA 0s | live 2.95 GiB | peak 3.14 GiB
+Validation 2/12 hospital_A_bn bn 32/334 | ETA 31s
+Validation 2/12 hospital_A_bn bn 64/334 | ETA 28s
+Validation 2/12 hospital_A_bn bn 96/334 | ETA 35s
+Validation 2/12 hospital_A_bn bn 128/334 | ETA 35s
+Validation 2/12 hospital_A_bn bn 160/334 | ETA 29s
+Validation 2/12 hospital_A_bn bn 192/334 | ETA 23s
+Validation 2/12 hospital_A_bn bn 224/334 | ETA 17s
+Validation 2/12 hospital_A_bn bn 256/334 | ETA 12s
+Validation 2/12 hospital_A_bn bn 288/334 | ETA 7s
+Validation 2/12 hospital_A_bn bn 320/334 | ETA 2s
+Validation 2/12 hospital_A_bn bn 334/334 | ETA 0s
+Round 2 hospital_A_bn bn: exact 49.70% | NLL 0.8872
+Validation 2/12 hospital_A_bn en 32/334 | ETA 31s
+Validation 2/12 hospital_A_bn en 64/334 | ETA 27s
+Validation 2/12 hospital_A_bn en 96/334 | ETA 31s
+Validation 2/12 hospital_A_bn en 128/334 | ETA 29s
+Validation 2/12 hospital_A_bn en 160/334 | ETA 25s
+Validation 2/12 hospital_A_bn en 192/334 | ETA 20s
+Validation 2/12 hospital_A_bn en 224/334 | ETA 15s
+Validation 2/12 hospital_A_bn en 256/334 | ETA 11s
+Validation 2/12 hospital_A_bn en 288/334 | ETA 6s
+Validation 2/12 hospital_A_bn en 320/334 | ETA 2s
+Validation 2/12 hospital_A_bn en 334/334 | ETA 0s
+Round 2 hospital_A_bn en: exact 45.81% | NLL 0.8768
+Validation 2/12 half_bn bn 32/334 | ETA 31s
+Validation 2/12 half_bn bn 64/334 | ETA 28s
+Validation 2/12 half_bn bn 96/334 | ETA 34s
+Validation 2/12 half_bn bn 128/334 | ETA 32s
+Validation 2/12 half_bn bn 160/334 | ETA 26s
+Validation 2/12 half_bn bn 192/334 | ETA 21s
+Validation 2/12 half_bn bn 224/334 | ETA 16s
+Validation 2/12 half_bn bn 256/334 | ETA 12s
+Validation 2/12 half_bn bn 288/334 | ETA 7s
+Validation 2/12 half_bn bn 320/334 | ETA 2s
+Validation 2/12 half_bn bn 334/334 | ETA 0s
+Round 2 half_bn bn: exact 49.10% | NLL 1.1274
+fed 2/12 en | step 10/63 | loss 1.8411 | local ETA 10s | live 2.95 GiB | peak 3.14 GiB
+fed 2/12 en | step 20/63 | loss 0.9934 | local ETA 8s | live 2.95 GiB | peak 3.14 GiB
+fed 2/12 en | step 30/63 | loss 0.6862 | local ETA 6s | live 2.95 GiB | peak 3.14 GiB
+fed 2/12 en | step 40/63 | loss 1.4441 | local ETA 4s | live 2.95 GiB | peak 3.14 GiB
+fed 2/12 en | step 50/63 | loss 0.3953 | local ETA 3s | live 2.95 GiB | peak 3.14 GiB
+fed 2/12 en | step 60/63 | loss 0.7682 | local ETA 1s | live 2.95 GiB | peak 3.14 GiB
+fed 2/12 en | step 63/63 | loss 0.2837 | local ETA 0s | live 2.95 GiB | peak 3.14 GiB
+Validation 2/12 hospital_B_en bn 32/334 | ETA 45s
+Validation 2/12 hospital_B_en bn 64/334 | ETA 44s
+Validation 2/12 hospital_B_en bn 96/334 | ETA 42s
+Validation 2/12 hospital_B_en bn 128/334 | ETA 37s
+Validation 2/12 hospital_B_en bn 160/334 | ETA 30s
+Validation 2/12 hospital_B_en bn 192/334 | ETA 24s
+Validation 2/12 hospital_B_en bn 224/334 | ETA 18s
+Validation 2/12 hospital_B_en bn 256/334 | ETA 13s
+Validation 2/12 hospital_B_en bn 288/334 | ETA 8s
+Validation 2/12 hospital_B_en bn 320/334 | ETA 3s
+Validation 2/12 hospital_B_en bn 334/334 | ETA 0s
+Round 2 hospital_B_en bn: exact 44.91% | NLL 1.3569
+Validation 2/12 hospital_B_en en 32/334 | ETA 31s
+Validation 2/12 hospital_B_en en 64/334 | ETA 28s
+Validation 2/12 hospital_B_en en 96/334 | ETA 36s
+Validation 2/12 hospital_B_en en 128/334 | ETA 35s
+Validation 2/12 hospital_B_en en 160/334 | ETA 29s
+Validation 2/12 hospital_B_en en 192/334 | ETA 23s
+Validation 2/12 hospital_B_en en 224/334 | ETA 17s
+Validation 2/12 hospital_B_en en 256/334 | ETA 12s
+Validation 2/12 hospital_B_en en 288/334 | ETA 7s
+Validation 2/12 hospital_B_en en 320/334 | ETA 2s
+Validation 2/12 hospital_B_en en 334/334 | ETA 0s
+Round 2 hospital_B_en en: exact 57.19% | NLL 0.6898
+Validation 2/12 half_en en 32/334 | ETA 31s
+Validation 2/12 half_en en 64/334 | ETA 27s
+Validation 2/12 half_en en 96/334 | ETA 32s
+Validation 2/12 half_en en 128/334 | ETA 29s
+Validation 2/12 half_en en 160/334 | ETA 25s
+Validation 2/12 half_en en 192/334 | ETA 20s
+Validation 2/12 half_en en 224/334 | ETA 15s
+Validation 2/12 half_en en 256/334 | ETA 11s
+Validation 2/12 half_en en 288/334 | ETA 6s
+Validation 2/12 half_en en 320/334 | ETA 2s
+Validation 2/12 half_en en 334/334 | ETA 0s
+Round 2 half_en en: exact 48.80% | NLL 0.8196
+Validation 2/12 global bn 32/334 | ETA 31s
+Validation 2/12 global bn 64/334 | ETA 27s
+Validation 2/12 global bn 96/334 | ETA 32s
+Validation 2/12 global bn 128/334 | ETA 31s
+Validation 2/12 global bn 160/334 | ETA 26s
+Validation 2/12 global bn 192/334 | ETA 21s
+Validation 2/12 global bn 224/334 | ETA 16s
+Validation 2/12 global bn 256/334 | ETA 11s
+Validation 2/12 global bn 288/334 | ETA 7s
+Validation 2/12 global bn 320/334 | ETA 2s
+Validation 2/12 global bn 334/334 | ETA 0s
+Round 2 global bn: exact 50.30% | NLL 1.0299
+Validation 2/12 global en 32/334 | ETA 31s
+Validation 2/12 global en 64/334 | ETA 28s
+Validation 2/12 global en 96/334 | ETA 32s
+Validation 2/12 global en 128/334 | ETA 31s
+Validation 2/12 global en 160/334 | ETA 26s
+Validation 2/12 global en 192/334 | ETA 21s
+Validation 2/12 global en 224/334 | ETA 16s
+Validation 2/12 global en 256/334 | ETA 11s
+Validation 2/12 global en 288/334 | ETA 7s
+Validation 2/12 global en 320/334 | ETA 2s
+Validation 2/12 global en 334/334 | ETA 0s
+Round 2 global en: exact 49.70% | NLL 0.7576
+fed {'stage': 'round_2', 'pid': 18369, 'time_utc': '2026-12-30T19:58:22Z', 'offload': False, 'allocator_retries': 0, 'allocator_ooms': 0, 'rss_MiB': 5093.11, 'allocated_MiB': 3013.17, 'reserved_MiB': 3496.0, 'peak_MiB': 3212.65, 'peak_rss_MiB': 8602.91, 'cached_images': 0, 'feature_cache': 1253, 'peak_reserved_MiB': 3496.0, 'free_MiB': 2857.5}
+fed {'incoming': 'd61ab91f61e980b8fe5e3cff701a32da48fd77b7eff16781a53b792d60685e5e', 'bn': 1.1720160575976886, 'hospital_A_bn_steps': 63, 'hospital_A_bn_nonzero_steps': 63, 'en': 0.8234620664224207, 'hospital_B_en_steps': 63, 'hospital_B_en_nonzero_steps': 63, 'loss': 0.9977390620100546, 'hospital_A_bn_delta_l2': 4.336378191901051, 'hospital_B_en_delta_l2': 3.8829980832040705, 'global_delta_l2': 3.3185645342719403, 'update_cosine': 0.30198191111919936, 'cancellation': 0.19250210142912605, 'rounding_l2': 2.0391146958499053e-07, 'outgoing': '98e0ac86b7b9a17a12e821f90cbdd2c9cde030da7dd4c83329042e40b5e29245', 'validation_sha': 'e62c9dd070ae47d282764f3f4e5140027b26215d30b1a3cbbdf075ecdc8234c7', 'round': 2, 'rows': 251, 'seconds': 442.56267685299986, 'uids': '7d61846e8f0f7b872dce5e968972ee7b59b7f4726119fe5e30c79be159afc9f5', 'offload': False} training + validation minutes remaining (rough) 90.5
+fed 3/12 bn | step 10/63 | loss 0.5291 | local ETA 10s | live 2.95 GiB | peak 3.14 GiB
+fed 3/12 bn | step 20/63 | loss 1.0128 | local ETA 8s | live 2.95 GiB | peak 3.14 GiB
+fed 3/12 bn | step 30/63 | loss 1.7501 | local ETA 6s | live 2.95 GiB | peak 3.14 GiB
+fed 3/12 bn | step 40/63 | loss 0.9534 | local ETA 4s | live 2.95 GiB | peak 3.14 GiB
+fed 3/12 bn | step 50/63 | loss 1.0705 | local ETA 3s | live 2.95 GiB | peak 3.14 GiB
+fed 3/12 bn | step 60/63 | loss 0.8401 | local ETA 1s | live 2.95 GiB | peak 3.14 GiB
+fed 3/12 bn | step 63/63 | loss 0.3006 | local ETA 0s | live 2.95 GiB | peak 3.14 GiB
+Validation 3/12 hospital_A_bn bn 32/334 | ETA 31s
+Validation 3/12 hospital_A_bn bn 64/334 | ETA 28s
+Validation 3/12 hospital_A_bn bn 96/334 | ETA 35s
+Validation 3/12 hospital_A_bn bn 128/334 | ETA 34s
+Validation 3/12 hospital_A_bn bn 160/334 | ETA 28s
+Validation 3/12 hospital_A_bn bn 192/334 | ETA 22s
+Validation 3/12 hospital_A_bn bn 224/334 | ETA 17s
+Validation 3/12 hospital_A_bn bn 256/334 | ETA 12s
+Validation 3/12 hospital_A_bn bn 288/334 | ETA 7s
+Validation 3/12 hospital_A_bn bn 320/334 | ETA 2s
+Validation 3/12 hospital_A_bn bn 334/334 | ETA 0s
+Round 3 hospital_A_bn bn: exact 51.50% | NLL 0.7780
+Validation 3/12 hospital_A_bn en 32/334 | ETA 31s
+Validation 3/12 hospital_A_bn en 64/334 | ETA 28s
+Validation 3/12 hospital_A_bn en 96/334 | ETA 34s
+Validation 3/12 hospital_A_bn en 128/334 | ETA 33s
+Validation 3/12 hospital_A_bn en 160/334 | ETA 27s
+Validation 3/12 hospital_A_bn en 192/334 | ETA 22s
+Validation 3/12 hospital_A_bn en 224/334 | ETA 17s
+Validation 3/12 hospital_A_bn en 256/334 | ETA 12s
+Validation 3/12 hospital_A_bn en 288/334 | ETA 7s
+Validation 3/12 hospital_A_bn en 320/334 | ETA 2s
+Validation 3/12 hospital_A_bn en 334/334 | ETA 0s
+Round 3 hospital_A_bn en: exact 50.00% | NLL 0.7122
+Validation 3/12 half_bn bn 32/334 | ETA 31s
+Validation 3/12 half_bn bn 64/334 | ETA 28s
+Validation 3/12 half_bn bn 96/334 | ETA 36s
+Validation 3/12 half_bn bn 128/334 | ETA 35s
+Validation 3/12 half_bn bn 160/334 | ETA 29s
+Validation 3/12 half_bn bn 192/334 | ETA 23s
+Validation 3/12 half_bn bn 224/334 | ETA 17s
+Validation 3/12 half_bn bn 256/334 | ETA 12s
+Validation 3/12 half_bn bn 288/334 | ETA 7s
+Validation 3/12 half_bn bn 320/334 | ETA 2s
+Validation 3/12 half_bn bn 334/334 | ETA 0s
+Round 3 half_bn bn: exact 52.69% | NLL 0.8439
+fed 3/12 en | step 10/63 | loss 0.3457 | local ETA 11s | live 2.95 GiB | peak 3.14 GiB
+fed 3/12 en | step 20/63 | loss 0.6660 | local ETA 9s | live 2.95 GiB | peak 3.14 GiB
+fed 3/12 en | step 30/63 | loss 1.5192 | local ETA 7s | live 2.95 GiB | peak 3.14 GiB
+fed 3/12 en | step 40/63 | loss 0.5767 | local ETA 5s | live 2.95 GiB | peak 3.14 GiB
+fed 3/12 en | step 50/63 | loss 0.9074 | local ETA 3s | live 2.95 GiB | peak 3.14 GiB
+fed 3/12 en | step 60/63 | loss 0.8147 | local ETA 1s | live 2.95 GiB | peak 3.14 GiB
+fed 3/12 en | step 63/63 | loss 0.2779 | local ETA 0s | live 2.95 GiB | peak 3.14 GiB
+Validation 3/12 hospital_B_en bn 32/334 | ETA 36s
+Validation 3/12 hospital_B_en bn 64/334 | ETA 31s
+Validation 3/12 hospital_B_en bn 96/334 | ETA 39s
+Validation 3/12 hospital_B_en bn 128/334 | ETA 39s
+Validation 3/12 hospital_B_en bn 160/334 | ETA 32s
+Validation 3/12 hospital_B_en bn 192/334 | ETA 25s
+Validation 3/12 hospital_B_en bn 224/334 | ETA 19s
+Validation 3/12 hospital_B_en bn 256/334 | ETA 13s
+Validation 3/12 hospital_B_en bn 288/334 | ETA 8s
+Validation 3/12 hospital_B_en bn 320/334 | ETA 2s
+Validation 3/12 hospital_B_en bn 334/334 | ETA 0s
+Round 3 hospital_B_en bn: exact 48.80% | NLL 0.9519
+Validation 3/12 hospital_B_en en 32/334 | ETA 31s
+Validation 3/12 hospital_B_en en 64/334 | ETA 28s
+Validation 3/12 hospital_B_en en 96/334 | ETA 38s
+Validation 3/12 hospital_B_en en 128/334 | ETA 39s
+Validation 3/12 hospital_B_en en 160/334 | ETA 32s
+Validation 3/12 hospital_B_en en 192/334 | ETA 25s
+Validation 3/12 hospital_B_en en 224/334 | ETA 19s
+Validation 3/12 hospital_B_en en 256/334 | ETA 13s
+Validation 3/12 hospital_B_en en 288/334 | ETA 8s
+Validation 3/12 hospital_B_en en 320/334 | ETA 2s
+Validation 3/12 hospital_B_en en 334/334 | ETA 0s
+Round 3 hospital_B_en en: exact 57.49% | NLL 0.6473
+Validation 3/12 half_en en 32/334 | ETA 33s
+Validation 3/12 half_en en 64/334 | ETA 29s
+Validation 3/12 half_en en 96/334 | ETA 38s
+Validation 3/12 half_en en 128/334 | ETA 38s
+Validation 3/12 half_en en 160/334 | ETA 31s
+Validation 3/12 half_en en 192/334 | ETA 25s
+Validation 3/12 half_en en 224/334 | ETA 19s
+Validation 3/12 half_en en 256/334 | ETA 13s
+Validation 3/12 half_en en 288/334 | ETA 7s
+Validation 3/12 half_en en 320/334 | ETA 2s
+Validation 3/12 half_en en 334/334 | ETA 0s
+Round 3 half_en en: exact 54.79% | NLL 0.6855
+Validation 3/12 global bn 32/334 | ETA 31s
+Validation 3/12 global bn 64/334 | ETA 28s
+Validation 3/12 global bn 96/334 | ETA 38s
+Validation 3/12 global bn 128/334 | ETA 38s
+Validation 3/12 global bn 160/334 | ETA 31s
+Validation 3/12 global bn 192/334 | ETA 24s
+Validation 3/12 global bn 224/334 | ETA 18s
+Validation 3/12 global bn 256/334 | ETA 13s
+Validation 3/12 global bn 288/334 | ETA 7s
+Validation 3/12 global bn 320/334 | ETA 2s
+Validation 3/12 global bn 334/334 | ETA 0s
+Round 3 global bn: exact 54.49% | NLL 0.8138
+Validation 3/12 global en 32/334 | ETA 31s
+Validation 3/12 global en 64/334 | ETA 27s
+Validation 3/12 global en 96/334 | ETA 37s
+Validation 3/12 global en 128/334 | ETA 38s
+Validation 3/12 global en 160/334 | ETA 31s
+Validation 3/12 global en 192/334 | ETA 24s
+Validation 3/12 global en 224/334 | ETA 18s
+Validation 3/12 global en 256/334 | ETA 13s
+Validation 3/12 global en 288/334 | ETA 7s
+Validation 3/12 global en 320/334 | ETA 2s
+Validation 3/12 global en 334/334 | ETA 0s
+Round 3 global en: exact 54.49% | NLL 0.6687
+fed {'stage': 'round_3', 'pid': 18369, 'time_utc': '2026-12-30T20:05:56Z', 'offload': False, 'allocator_retries': 0, 'allocator_ooms': 0, 'rss_MiB': 5138.43, 'allocated_MiB': 3013.17, 'reserved_MiB': 3496.0, 'peak_MiB': 3212.65, 'peak_rss_MiB': 8602.91, 'cached_images': 0, 'feature_cache': 1253, 'peak_reserved_MiB': 3496.0, 'free_MiB': 2827.19}
+fed {'incoming': '98e0ac86b7b9a17a12e821f90cbdd2c9cde030da7dd4c83329042e40b5e29245', 'bn': 0.9084382250726936, 'hospital_A_bn_steps': 63, 'hospital_A_bn_nonzero_steps': 63, 'en': 0.7422857156312798, 'hospital_B_en_steps': 63, 'hospital_B_en_nonzero_steps': 63, 'loss': 0.8253619703519867, 'hospital_A_bn_delta_l2': 3.4412717483301263, 'hospital_B_en_delta_l2': 3.0524233382195662, 'global_delta_l2': 2.630646043252705, 'update_cosine': 0.31042552706364857, 'cancellation': 0.18978454998932237, 'rounding_l2': 2.6373412042814197e-07, 'outgoing': '0e68482fc18caee694419089fa2736b30b8fc8c8fb3bad2837b6a1a29bcfe297', 'validation_sha': '98886dde9496e798eecb8c96d44dd3fb820226aae38a3b72dbd02fea7221230a', 'round': 3, 'rows': 251, 'seconds': 453.95480051799996, 'uids': '59ea4eb4a96cfc7741240e4d63761fdce2c020b505f7d698f2387c026de2b995', 'offload': False} training + validation minutes remaining (rough) 77.0
+fed 4/12 bn | step 10/63 | loss 1.3641 | local ETA 10s | live 2.95 GiB | peak 3.14 GiB
+fed 4/12 bn | step 20/63 | loss 0.8246 | local ETA 8s | live 2.95 GiB | peak 3.14 GiB
+fed 4/12 bn | step 30/63 | loss 0.1116 | local ETA 6s | live 2.95 GiB | peak 3.14 GiB
+fed 4/12 bn | step 40/63 | loss 1.5793 | local ETA 4s | live 2.95 GiB | peak 3.14 GiB
+fed 4/12 bn | step 50/63 | loss 0.4337 | local ETA 3s | live 2.95 GiB | peak 3.14 GiB
+fed 4/12 bn | step 60/63 | loss 1.9355 | local ETA 1s | live 2.95 GiB | peak 3.14 GiB
+fed 4/12 bn | step 63/63 | loss 0.1984 | local ETA 0s | live 2.95 GiB | peak 3.14 GiB
+Validation 4/12 hospital_A_bn bn 32/334 | ETA 31s
+Validation 4/12 hospital_A_bn bn 64/334 | ETA 28s
+Validation 4/12 hospital_A_bn bn 96/334 | ETA 37s
+Validation 4/12 hospital_A_bn bn 128/334 | ETA 36s
+Validation 4/12 hospital_A_bn bn 160/334 | ETA 30s
+Validation 4/12 hospital_A_bn bn 192/334 | ETA 24s
+Validation 4/12 hospital_A_bn bn 224/334 | ETA 18s
+Validation 4/12 hospital_A_bn bn 256/334 | ETA 12s
+Validation 4/12 hospital_A_bn bn 288/334 | ETA 7s
+Validation 4/12 hospital_A_bn bn 320/334 | ETA 2s
+Validation 4/12 hospital_A_bn bn 334/334 | ETA 0s
+Round 4 hospital_A_bn bn: exact 59.88% | NLL 0.6806
+Validation 4/12 hospital_A_bn en 32/334 | ETA 32s
+Validation 4/12 hospital_A_bn en 64/334 | ETA 28s
+Validation 4/12 hospital_A_bn en 96/334 | ETA 36s
+Validation 4/12 hospital_A_bn en 128/334 | ETA 36s
+Validation 4/12 hospital_A_bn en 160/334 | ETA 30s
+Validation 4/12 hospital_A_bn en 192/334 | ETA 23s
+Validation 4/12 hospital_A_bn en 224/334 | ETA 18s
+Validation 4/12 hospital_A_bn en 256/334 | ETA 12s
+Validation 4/12 hospital_A_bn en 288/334 | ETA 7s
+Validation 4/12 hospital_A_bn en 320/334 | ETA 2s
+Validation 4/12 hospital_A_bn en 334/334 | ETA 0s
+Round 4 hospital_A_bn en: exact 52.99% | NLL 0.6381
+Validation 4/12 half_bn bn 32/334 | ETA 31s
+Validation 4/12 half_bn bn 64/334 | ETA 28s
+Validation 4/12 half_bn bn 96/334 | ETA 37s
+Validation 4/12 half_bn bn 128/334 | ETA 38s
+Validation 4/12 half_bn bn 160/334 | ETA 31s
+Validation 4/12 half_bn bn 192/334 | ETA 24s
+Validation 4/12 half_bn bn 224/334 | ETA 18s
+Validation 4/12 half_bn bn 256/334 | ETA 13s
+Validation 4/12 half_bn bn 288/334 | ETA 7s
+Validation 4/12 half_bn bn 320/334 | ETA 2s
+Validation 4/12 half_bn bn 334/334 | ETA 0s
+Round 4 half_bn bn: exact 58.68% | NLL 0.7321
+fed 4/12 en | step 10/63 | loss 1.1202 | local ETA 10s | live 2.95 GiB | peak 3.14 GiB
+fed 4/12 en | step 20/63 | loss 0.5809 | local ETA 8s | live 2.95 GiB | peak 3.14 GiB
+fed 4/12 en | step 30/63 | loss 0.0978 | local ETA 6s | live 2.95 GiB | peak 3.14 GiB
+fed 4/12 en | step 40/63 | loss 1.5190 | local ETA 4s | live 2.95 GiB | peak 3.14 GiB
+fed 4/12 en | step 50/63 | loss 0.3458 | local ETA 2s | live 2.95 GiB | peak 3.14 GiB
+fed 4/12 en | step 60/63 | loss 1.6763 | local ETA 1s | live 2.95 GiB | peak 3.14 GiB
+fed 4/12 en | step 63/63 | loss 0.1568 | local ETA 0s | live 2.95 GiB | peak 3.14 GiB
+Validation 4/12 hospital_B_en bn 32/334 | ETA 36s
+Validation 4/12 hospital_B_en bn 64/334 | ETA 30s
+Validation 4/12 hospital_B_en bn 96/334 | ETA 39s
+Validation 4/12 hospital_B_en bn 128/334 | ETA 39s
+Validation 4/12 hospital_B_en bn 160/334 | ETA 31s
+Validation 4/12 hospital_B_en bn 192/334 | ETA 25s
+Validation 4/12 hospital_B_en bn 224/334 | ETA 18s
+Validation 4/12 hospital_B_en bn 256/334 | ETA 13s
+Validation 4/12 hospital_B_en bn 288/334 | ETA 8s
+Validation 4/12 hospital_B_en bn 320/334 | ETA 2s
+Validation 4/12 hospital_B_en bn 334/334 | ETA 0s
+Round 4 hospital_B_en bn: exact 57.78% | NLL 0.7672
+Validation 4/12 hospital_B_en en 32/334 | ETA 31s
+Validation 4/12 hospital_B_en en 64/334 | ETA 28s
+Validation 4/12 hospital_B_en en 96/334 | ETA 37s
+Validation 4/12 hospital_B_en en 128/334 | ETA 38s
+Validation 4/12 hospital_B_en en 160/334 | ETA 31s
+Validation 4/12 hospital_B_en en 192/334 | ETA 24s
+Validation 4/12 hospital_B_en en 224/334 | ETA 18s
+Validation 4/12 hospital_B_en en 256/334 | ETA 13s
+Validation 4/12 hospital_B_en en 288/334 | ETA 7s
+Validation 4/12 hospital_B_en en 320/334 | ETA 2s
+Validation 4/12 hospital_B_en en 334/334 | ETA 0s
+Round 4 hospital_B_en en: exact 59.88% | NLL 0.5804
+Validation 4/12 half_en en 32/334 | ETA 31s
+Validation 4/12 half_en en 64/334 | ETA 27s
+Validation 4/12 half_en en 96/334 | ETA 37s
+Validation 4/12 half_en en 128/334 | ETA 38s
+Validation 4/12 half_en en 160/334 | ETA 31s
+Validation 4/12 half_en en 192/334 | ETA 24s
+Validation 4/12 half_en en 224/334 | ETA 18s
+Validation 4/12 half_en en 256/334 | ETA 13s
+Validation 4/12 half_en en 288/334 | ETA 7s
+Validation 4/12 half_en en 320/334 | ETA 2s
+Validation 4/12 half_en en 334/334 | ETA 0s
+Round 4 half_en en: exact 56.29% | NLL 0.6179
+Validation 4/12 global bn 32/334 | ETA 31s
+Validation 4/12 global bn 64/334 | ETA 28s
+Validation 4/12 global bn 96/334 | ETA 37s
+Validation 4/12 global bn 128/334 | ETA 38s
+Validation 4/12 global bn 160/334 | ETA 31s
+Validation 4/12 global bn 192/334 | ETA 24s
+Validation 4/12 global bn 224/334 | ETA 18s
+Validation 4/12 global bn 256/334 | ETA 13s
+Validation 4/12 global bn 288/334 | ETA 7s
+Validation 4/12 global bn 320/334 | ETA 2s
+Validation 4/12 global bn 334/334 | ETA 0s
+Round 4 global bn: exact 59.58% | NLL 0.7064
+Validation 4/12 global en 32/334 | ETA 31s
+Validation 4/12 global en 64/334 | ETA 28s
+Validation 4/12 global en 96/334 | ETA 37s
+Validation 4/12 global en 128/334 | ETA 38s
+Validation 4/12 global en 160/334 | ETA 31s
+Validation 4/12 global en 192/334 | ETA 24s
+Validation 4/12 global en 224/334 | ETA 18s
+Validation 4/12 global en 256/334 | ETA 13s
+Validation 4/12 global en 288/334 | ETA 7s
+Validation 4/12 global en 320/334 | ETA 2s
+Validation 4/12 global en 334/334 | ETA 0s
+Round 4 global en: exact 57.19% | NLL 0.6032
+fed {'stage': 'round_4', 'pid': 18369, 'time_utc': '2026-12-30T20:13:28Z', 'offload': False, 'allocator_retries': 0, 'allocator_ooms': 0, 'rss_MiB': 5166.34, 'allocated_MiB': 3013.17, 'reserved_MiB': 3496.0, 'peak_MiB': 3212.65, 'peak_rss_MiB': 8602.91, 'cached_images': 0, 'feature_cache': 1253, 'peak_reserved_MiB': 3496.0, 'free_MiB': 2835.19}
+fed {'incoming': '0e68482fc18caee694419089fa2736b30b8fc8c8fb3bad2837b6a1a29bcfe297', 'bn': 0.8669531562651296, 'hospital_A_bn_steps': 63, 'hospital_A_bn_nonzero_steps': 63, 'en': 0.7241556808886775, 'hospital_B_en_steps': 63, 'hospital_B_en_nonzero_steps': 63, 'loss': 0.7955544185769036, 'hospital_A_bn_delta_l2': 2.5438797068656624, 'hospital_B_en_delta_l2': 2.4133432719096493, 'global_delta_l2': 2.0105907791740654, 'update_cosine': 0.3155392196825495, 'cancellation': 0.1888237467133076, 'rounding_l2': 3.0143724277461696e-07, 'outgoing': '604c9a815231b70a951b1308815e459b70783ee5197fe9f64620232c9c5cf742', 'validation_sha': '5344b603225e77ca97fdb0afb75b9e6f20e522c2991d16a813a959163157d30c', 'round': 4, 'rows': 251, 'seconds': 452.0333147030001, 'uids': 'c1aa34f972cecf2cbde9304cfd08e9e4ae30ac2a712497ae6e2bcbaa5bb94bb6', 'offload': False} training + validation minutes remaining (rough) 59.9
+fed 5/12 bn | step 10/63 | loss 0.3812 | local ETA 10s | live 2.95 GiB | peak 3.14 GiB
+fed 5/12 bn | step 20/63 | loss 0.4728 | local ETA 8s | live 2.95 GiB | peak 3.14 GiB
+fed 5/12 bn | step 30/63 | loss 0.6387 | local ETA 6s | live 2.95 GiB | peak 3.14 GiB
+fed 5/12 bn | step 40/63 | loss 0.5947 | local ETA 4s | live 2.95 GiB | peak 3.14 GiB
+fed 5/12 bn | step 50/63 | loss 1.4755 | local ETA 2s | live 2.95 GiB | peak 3.14 GiB
+fed 5/12 bn | step 60/63 | loss 0.9144 | local ETA 1s | live 2.95 GiB | peak 3.14 GiB
+fed 5/12 bn | step 63/63 | loss 0.1213 | local ETA 0s | live 2.95 GiB | peak 3.14 GiB
+Validation 5/12 hospital_A_bn bn 32/334 | ETA 31s
+Validation 5/12 hospital_A_bn bn 64/334 | ETA 27s
+Validation 5/12 hospital_A_bn bn 96/334 | ETA 37s
+Validation 5/12 hospital_A_bn bn 128/334 | ETA 38s
+Validation 5/12 hospital_A_bn bn 160/334 | ETA 31s
+Validation 5/12 hospital_A_bn bn 192/334 | ETA 24s
+Validation 5/12 hospital_A_bn bn 224/334 | ETA 18s
+Validation 5/12 hospital_A_bn bn 256/334 | ETA 13s
+Validation 5/12 hospital_A_bn bn 288/334 | ETA 7s
+Validation 5/12 hospital_A_bn bn 320/334 | ETA 2s
+Validation 5/12 hospital_A_bn bn 334/334 | ETA 0s
+Round 5 hospital_A_bn bn: exact 60.48% | NLL 0.6532
+Validation 5/12 hospital_A_bn en 32/334 | ETA 31s
+Validation 5/12 hospital_A_bn en 64/334 | ETA 28s
+Validation 5/12 hospital_A_bn en 96/334 | ETA 37s
+Validation 5/12 hospital_A_bn en 128/334 | ETA 38s
+Validation 5/12 hospital_A_bn en 160/334 | ETA 31s
+Validation 5/12 hospital_A_bn en 192/334 | ETA 24s
+Validation 5/12 hospital_A_bn en 224/334 | ETA 18s
+Validation 5/12 hospital_A_bn en 256/334 | ETA 13s
+Validation 5/12 hospital_A_bn en 288/334 | ETA 7s
+Validation 5/12 hospital_A_bn en 320/334 | ETA 2s
+Validation 5/12 hospital_A_bn en 334/334 | ETA 0s
+Round 5 hospital_A_bn en: exact 57.19% | NLL 0.5901
+Validation 5/12 half_bn bn 32/334 | ETA 31s
+Validation 5/12 half_bn bn 64/334 | ETA 27s
+Validation 5/12 half_bn bn 96/334 | ETA 37s
+Validation 5/12 half_bn bn 128/334 | ETA 38s
+Validation 5/12 half_bn bn 160/334 | ETA 31s
+Validation 5/12 half_bn bn 192/334 | ETA 24s
+Validation 5/12 half_bn bn 224/334 | ETA 18s
+Validation 5/12 half_bn bn 256/334 | ETA 13s
+Validation 5/12 half_bn bn 288/334 | ETA 7s
+Validation 5/12 half_bn bn 320/334 | ETA 2s
+Validation 5/12 half_bn bn 334/334 | ETA 0s
+Round 5 half_bn bn: exact 59.88% | NLL 0.6722
+fed 5/12 en | step 10/63 | loss 0.3272 | local ETA 10s | live 2.95 GiB | peak 3.14 GiB
+fed 5/12 en | step 20/63 | loss 0.5937 | local ETA 8s | live 2.95 GiB | peak 3.14 GiB
+fed 5/12 en | step 30/63 | loss 0.7302 | local ETA 6s | live 2.95 GiB | peak 3.14 GiB
+fed 5/12 en | step 40/63 | loss 0.4430 | local ETA 5s | live 2.95 GiB | peak 3.14 GiB
+fed 5/12 en | step 50/63 | loss 1.1954 | local ETA 3s | live 2.95 GiB | peak 3.14 GiB
+fed 5/12 en | step 60/63 | loss 0.7387 | local ETA 1s | live 2.95 GiB | peak 3.14 GiB
+fed 5/12 en | step 63/63 | loss 0.0824 | local ETA 0s | live 2.95 GiB | peak 3.14 GiB
+Validation 5/12 hospital_B_en bn 32/334 | ETA 31s
+Validation 5/12 hospital_B_en bn 64/334 | ETA 28s
+Validation 5/12 hospital_B_en bn 96/334 | ETA 37s
+Validation 5/12 hospital_B_en bn 128/334 | ETA 38s
+Validation 5/12 hospital_B_en bn 160/334 | ETA 31s
+Validation 5/12 hospital_B_en bn 192/334 | ETA 24s
+Validation 5/12 hospital_B_en bn 224/334 | ETA 18s
+Validation 5/12 hospital_B_en bn 256/334 | ETA 13s
+Validation 5/12 hospital_B_en bn 288/334 | ETA 7s
+Validation 5/12 hospital_B_en bn 320/334 | ETA 2s
+Validation 5/12 hospital_B_en bn 334/334 | ETA 0s
+Round 5 hospital_B_en bn: exact 59.88% | NLL 0.7016
+Validation 5/12 hospital_B_en en 32/334 | ETA 31s
+Validation 5/12 hospital_B_en en 64/334 | ETA 28s
+Validation 5/12 hospital_B_en en 96/334 | ETA 37s
+Validation 5/12 hospital_B_en en 128/334 | ETA 38s
+Validation 5/12 hospital_B_en en 160/334 | ETA 31s
+Validation 5/12 hospital_B_en en 192/334 | ETA 24s
+Validation 5/12 hospital_B_en en 224/334 | ETA 18s
+Validation 5/12 hospital_B_en en 256/334 | ETA 13s
+Validation 5/12 hospital_B_en en 288/334 | ETA 7s
+Validation 5/12 hospital_B_en en 320/334 | ETA 2s
+Validation 5/12 hospital_B_en en 334/334 | ETA 0s
+Round 5 hospital_B_en en: exact 60.18% | NLL 0.5797
+Validation 5/12 half_en en 32/334 | ETA 31s
+Validation 5/12 half_en en 64/334 | ETA 28s
+Validation 5/12 half_en en 96/334 | ETA 37s
+Validation 5/12 half_en en 128/334 | ETA 38s
+Validation 5/12 half_en en 160/334 | ETA 31s
+Validation 5/12 half_en en 192/334 | ETA 24s
+Validation 5/12 half_en en 224/334 | ETA 18s
+Validation 5/12 half_en en 256/334 | ETA 13s
+Validation 5/12 half_en en 288/334 | ETA 7s
+Validation 5/12 half_en en 320/334 | ETA 2s
+Validation 5/12 half_en en 334/334 | ETA 0s
+Round 5 half_en en: exact 56.89% | NLL 0.5844
+Validation 5/12 global bn 32/334 | ETA 31s
+Validation 5/12 global bn 64/334 | ETA 28s
+Validation 5/12 global bn 96/334 | ETA 37s
+Validation 5/12 global bn 128/334 | ETA 38s
+Validation 5/12 global bn 160/334 | ETA 31s
+Validation 5/12 global bn 192/334 | ETA 24s
+Validation 5/12 global bn 224/334 | ETA 18s
+Validation 5/12 global bn 256/334 | ETA 13s
+Validation 5/12 global bn 288/334 | ETA 7s
+Validation 5/12 global bn 320/334 | ETA 2s
+Validation 5/12 global bn 334/334 | ETA 0s
+Round 5 global bn: exact 60.48% | NLL 0.6697
+Validation 5/12 global en 32/334 | ETA 31s
+Validation 5/12 global en 64/334 | ETA 28s
+Validation 5/12 global en 96/334 | ETA 38s
+Validation 5/12 global en 128/334 | ETA 38s
+Validation 5/12 global en 160/334 | ETA 31s
+Validation 5/12 global en 192/334 | ETA 24s
+Validation 5/12 global en 224/334 | ETA 18s
+Validation 5/12 global en 256/334 | ETA 13s
+Validation 5/12 global en 288/334 | ETA 7s
+Validation 5/12 global en 320/334 | ETA 2s
+Validation 5/12 global en 334/334 | ETA 0s
+Round 5 global en: exact 56.89% | NLL 0.5798
+fed {'stage': 'round_5', 'pid': 18369, 'time_utc': '2026-12-30T20:21:02Z', 'offload': False, 'allocator_retries': 0, 'allocator_ooms': 0, 'rss_MiB': 5194.12, 'allocated_MiB': 3013.17, 'reserved_MiB': 3496.0, 'peak_MiB': 3212.65, 'peak_rss_MiB': 8602.91, 'cached_images': 0, 'feature_cache': 1253, 'peak_reserved_MiB': 3496.0, 'free_MiB': 2846.69}
+fed {'incoming': '604c9a815231b70a951b1308815e459b70783ee5197fe9f64620232c9c5cf742', 'bn': 0.7117944708858354, 'hospital_A_bn_steps': 63, 'hospital_A_bn_nonzero_steps': 63, 'en': 0.6053457280910347, 'hospital_B_en_steps': 63, 'hospital_B_en_nonzero_steps': 63, 'loss': 0.658570099488435, 'hospital_A_bn_delta_l2': 2.3745105765250285, 'hospital_B_en_delta_l2': 2.369823524645393, 'global_delta_l2': 1.9612081078275139, 'update_cosine': 0.3670569932483261, 'cancellation': 0.17324199096726567, 'rounding_l2': 3.3374313222606997e-07, 'outgoing': '10b43ced108b8a7112e822fa75cb933d91852ff221e651f986ab8e76644169b0', 'validation_sha': '5ed42997a9c58b88c184df1b9245be2264f0ed44263ff62d49fc5afd154d6d89', 'round': 5, 'rows': 251, 'seconds': 453.55449863700005, 'uids': '390407f4787c6020efba339ae37e6528a1b5aac43fb6d699076bc8bef5f0fb75', 'offload': False} training + validation minutes remaining (rough) 52.9
+fed 6/12 bn | step 10/63 | loss 0.1697 | local ETA 10s | live 2.95 GiB | peak 3.14 GiB
+fed 6/12 bn | step 20/63 | loss 1.2881 | local ETA 8s | live 2.95 GiB | peak 3.14 GiB
+fed 6/12 bn | step 30/63 | loss 0.1843 | local ETA 6s | live 2.95 GiB | peak 3.14 GiB
+fed 6/12 bn | step 40/63 | loss 0.8495 | local ETA 4s | live 2.95 GiB | peak 3.14 GiB
+fed 6/12 bn | step 50/63 | loss 0.8547 | local ETA 3s | live 2.95 GiB | peak 3.14 GiB
+fed 6/12 bn | step 60/63 | loss 0.2633 | local ETA 1s | live 2.95 GiB | peak 3.14 GiB
+fed 6/12 bn | step 63/63 | loss 0.1224 | local ETA 0s | live 2.95 GiB | peak 3.14 GiB
+Validation 6/12 hospital_A_bn bn 32/334 | ETA 31s
+Validation 6/12 hospital_A_bn bn 64/334 | ETA 28s
+Validation 6/12 hospital_A_bn bn 96/334 | ETA 33s
+Validation 6/12 hospital_A_bn bn 128/334 | ETA 32s
+Validation 6/12 hospital_A_bn bn 160/334 | ETA 27s
+Validation 6/12 hospital_A_bn bn 192/334 | ETA 21s
+Validation 6/12 hospital_A_bn bn 224/334 | ETA 16s
+Validation 6/12 hospital_A_bn bn 256/334 | ETA 12s
+Validation 6/12 hospital_A_bn bn 288/334 | ETA 7s
+Validation 6/12 hospital_A_bn bn 320/334 | ETA 2s
+Validation 6/12 hospital_A_bn bn 334/334 | ETA 0s
+Round 6 hospital_A_bn bn: exact 54.19% | NLL 0.6396
+Validation 6/12 hospital_A_bn en 32/334 | ETA 31s
+Validation 6/12 hospital_A_bn en 64/334 | ETA 27s
+Validation 6/12 hospital_A_bn en 96/334 | ETA 37s
+Validation 6/12 hospital_A_bn en 128/334 | ETA 38s
+Validation 6/12 hospital_A_bn en 160/334 | ETA 31s
+Validation 6/12 hospital_A_bn en 192/334 | ETA 24s
+Validation 6/12 hospital_A_bn en 224/334 | ETA 18s
+Validation 6/12 hospital_A_bn en 256/334 | ETA 13s
+Validation 6/12 hospital_A_bn en 288/334 | ETA 7s
+Validation 6/12 hospital_A_bn en 320/334 | ETA 2s
+Validation 6/12 hospital_A_bn en 334/334 | ETA 0s
+Round 6 hospital_A_bn en: exact 55.39% | NLL 0.5783
+Validation 6/12 half_bn bn 32/334 | ETA 31s
+Validation 6/12 half_bn bn 64/334 | ETA 28s
+Validation 6/12 half_bn bn 96/334 | ETA 38s
+Validation 6/12 half_bn bn 128/334 | ETA 38s
+Validation 6/12 half_bn bn 160/334 | ETA 31s
+Validation 6/12 half_bn bn 192/334 | ETA 24s
+Validation 6/12 half_bn bn 224/334 | ETA 18s
+Validation 6/12 half_bn bn 256/334 | ETA 13s
+Validation 6/12 half_bn bn 288/334 | ETA 7s
+Validation 6/12 half_bn bn 320/334 | ETA 2s
+Validation 6/12 half_bn bn 334/334 | ETA 0s
+Round 6 half_bn bn: exact 60.78% | NLL 0.6454
+fed 6/12 en | step 10/63 | loss 0.1308 | local ETA 10s | live 2.95 GiB | peak 3.14 GiB
+fed 6/12 en | step 20/63 | loss 1.1073 | local ETA 8s | live 2.95 GiB | peak 3.14 GiB
+fed 6/12 en | step 30/63 | loss 0.1983 | local ETA 6s | live 2.95 GiB | peak 3.14 GiB
+fed 6/12 en | step 40/63 | loss 0.8310 | local ETA 4s | live 2.95 GiB | peak 3.14 GiB
+fed 6/12 en | step 50/63 | loss 0.7544 | local ETA 2s | live 2.95 GiB | peak 3.14 GiB
+fed 6/12 en | step 60/63 | loss 0.1552 | local ETA 1s | live 2.95 GiB | peak 3.14 GiB
+fed 6/12 en | step 63/63 | loss 0.1157 | local ETA 0s | live 2.95 GiB | peak 3.14 GiB
+Validation 6/12 hospital_B_en bn 32/334 | ETA 31s
+Validation 6/12 hospital_B_en bn 64/334 | ETA 27s
+Validation 6/12 hospital_B_en bn 96/334 | ETA 37s
+Validation 6/12 hospital_B_en bn 128/334 | ETA 38s
+Validation 6/12 hospital_B_en bn 160/334 | ETA 31s
+Validation 6/12 hospital_B_en bn 192/334 | ETA 24s
+Validation 6/12 hospital_B_en bn 224/334 | ETA 18s
+Validation 6/12 hospital_B_en bn 256/334 | ETA 13s
+Validation 6/12 hospital_B_en bn 288/334 | ETA 7s
+Validation 6/12 hospital_B_en bn 320/334 | ETA 2s
+Validation 6/12 hospital_B_en bn 334/334 | ETA 0s
+Round 6 hospital_B_en bn: exact 61.08% | NLL 0.6514
+Validation 6/12 hospital_B_en en 32/334 | ETA 31s
+Validation 6/12 hospital_B_en en 64/334 | ETA 27s
+Validation 6/12 hospital_B_en en 96/334 | ETA 35s
+Validation 6/12 hospital_B_en en 128/334 | ETA 35s
+Validation 6/12 hospital_B_en en 160/334 | ETA 29s
+Validation 6/12 hospital_B_en en 192/334 | ETA 23s
+Validation 6/12 hospital_B_en en 224/334 | ETA 17s
+Validation 6/12 hospital_B_en en 256/334 | ETA 12s
+Validation 6/12 hospital_B_en en 288/334 | ETA 7s
+Validation 6/12 hospital_B_en en 320/334 | ETA 2s
+Validation 6/12 hospital_B_en en 334/334 | ETA 0s
+Round 6 hospital_B_en en: exact 52.99% | NLL 0.5488
+Validation 6/12 half_en en 32/334 | ETA 31s
+Validation 6/12 half_en en 64/334 | ETA 27s
+Validation 6/12 half_en en 96/334 | ETA 37s
+Validation 6/12 half_en en 128/334 | ETA 38s
+Validation 6/12 half_en en 160/334 | ETA 31s
+Validation 6/12 half_en en 192/334 | ETA 24s
+Validation 6/12 half_en en 224/334 | ETA 18s
+Validation 6/12 half_en en 256/334 | ETA 13s
+Validation 6/12 half_en en 288/334 | ETA 7s
+Validation 6/12 half_en en 320/334 | ETA 2s
+Validation 6/12 half_en en 334/334 | ETA 0s
+Round 6 half_en en: exact 57.19% | NLL 0.5600
+Validation 6/12 global bn 32/334 | ETA 31s
+Validation 6/12 global bn 64/334 | ETA 28s
+Validation 6/12 global bn 96/334 | ETA 37s
+Validation 6/12 global bn 128/334 | ETA 38s
+Validation 6/12 global bn 160/334 | ETA 31s
+Validation 6/12 global bn 192/334 | ETA 24s
+Validation 6/12 global bn 224/334 | ETA 18s
+Validation 6/12 global bn 256/334 | ETA 13s
+Validation 6/12 global bn 288/334 | ETA 7s
+Validation 6/12 global bn 320/334 | ETA 2s
+Validation 6/12 global bn 334/334 | ETA 0s
+Round 6 global bn: exact 58.98% | NLL 0.6332
+Validation 6/12 global en 32/334 | ETA 31s
+Validation 6/12 global en 64/334 | ETA 28s
+Validation 6/12 global en 96/334 | ETA 37s
+Validation 6/12 global en 128/334 | ETA 38s
+Validation 6/12 global en 160/334 | ETA 31s
+Validation 6/12 global en 192/334 | ETA 24s
+Validation 6/12 global en 224/334 | ETA 18s
+Validation 6/12 global en 256/334 | ETA 13s
+Validation 6/12 global en 288/334 | ETA 7s
+Validation 6/12 global en 320/334 | ETA 2s
+Validation 6/12 global en 334/334 | ETA 0s
+Round 6 global en: exact 55.39% | NLL 0.5599
+fed {'stage': 'round_6', 'pid': 18369, 'time_utc': '2026-12-30T20:28:30Z', 'offload': False, 'allocator_retries': 0, 'allocator_ooms': 0, 'rss_MiB': 5213.91, 'allocated_MiB': 3013.17, 'reserved_MiB': 3496.0, 'peak_MiB': 3212.65, 'peak_rss_MiB': 8602.91, 'cached_images': 0, 'feature_cache': 1253, 'peak_reserved_MiB': 3496.0, 'free_MiB': 2846.69}
+fed {'incoming': '10b43ced108b8a7112e822fa75cb933d91852ff221e651f986ab8e76644169b0', 'bn': 0.6831099875419738, 'hospital_A_bn_steps': 63, 'hospital_A_bn_nonzero_steps': 63, 'en': 0.5606548325474043, 'hospital_B_en_steps': 63, 'hospital_B_en_nonzero_steps': 63, 'loss': 0.6218824100446891, 'hospital_A_bn_delta_l2': 2.0393945676631757, 'hospital_B_en_delta_l2': 1.9165072444615712, 'global_delta_l2': 1.588733517547211, 'update_cosine': 0.28964540832414887, 'cancellation': 0.196778083605891, 'rounding_l2': 3.562705284086081e-07, 'outgoing': '309f20468361cb05243b16de8d0c85d57a288b39d2cdc98a9a0697895e0d820e', 'validation_sha': 'eeb6b2c7b6eaa8d222507c70385a3555497c2992e2384223d0ad2ced3a1cc586', 'round': 6, 'rows': 251, 'seconds': 448.32624283999985, 'uids': 'a4ce623df8cd0c467df933bd5f939df48737453a98c4897b5176aef2b80ed76f', 'offload': False} training + validation minutes remaining (rough) 45.1
+fed 7/12 bn | step 10/63 | loss 1.0303 | local ETA 10s | live 2.95 GiB | peak 3.14 GiB
+fed 7/12 bn | step 20/63 | loss 1.4516 | local ETA 8s | live 2.95 GiB | peak 3.14 GiB
+fed 7/12 bn | step 30/63 | loss 0.4941 | local ETA 6s | live 2.95 GiB | peak 3.14 GiB
+fed 7/12 bn | step 40/63 | loss 0.3875 | local ETA 4s | live 2.95 GiB | peak 3.14 GiB
+fed 7/12 bn | step 50/63 | loss 1.0135 | local ETA 3s | live 2.95 GiB | peak 3.14 GiB
+fed 7/12 bn | step 60/63 | loss 0.0991 | local ETA 1s | live 2.95 GiB | peak 3.14 GiB
+fed 7/12 bn | step 63/63 | loss 0.4435 | local ETA 0s | live 2.95 GiB | peak 3.14 GiB
+Validation 7/12 hospital_A_bn bn 32/334 | ETA 31s
+Validation 7/12 hospital_A_bn bn 64/334 | ETA 28s
+Validation 7/12 hospital_A_bn bn 96/334 | ETA 37s
+Validation 7/12 hospital_A_bn bn 128/334 | ETA 38s
+Validation 7/12 hospital_A_bn bn 160/334 | ETA 31s
+Validation 7/12 hospital_A_bn bn 192/334 | ETA 24s
+Validation 7/12 hospital_A_bn bn 224/334 | ETA 18s
+Validation 7/12 hospital_A_bn bn 256/334 | ETA 13s
+Validation 7/12 hospital_A_bn bn 288/334 | ETA 7s
+Validation 7/12 hospital_A_bn bn 320/334 | ETA 2s
+Validation 7/12 hospital_A_bn bn 334/334 | ETA 0s
+Round 7 hospital_A_bn bn: exact 58.68% | NLL 0.5952
+Validation 7/12 hospital_A_bn en 32/334 | ETA 31s
+Validation 7/12 hospital_A_bn en 64/334 | ETA 28s
+Validation 7/12 hospital_A_bn en 96/334 | ETA 37s
+Validation 7/12 hospital_A_bn en 128/334 | ETA 37s
+Validation 7/12 hospital_A_bn en 160/334 | ETA 30s
+Validation 7/12 hospital_A_bn en 192/334 | ETA 24s
+Validation 7/12 hospital_A_bn en 224/334 | ETA 18s
+Validation 7/12 hospital_A_bn en 256/334 | ETA 12s
+Validation 7/12 hospital_A_bn en 288/334 | ETA 7s
+Validation 7/12 hospital_A_bn en 320/334 | ETA 2s
+Validation 7/12 hospital_A_bn en 334/334 | ETA 0s
+Round 7 hospital_A_bn en: exact 55.69% | NLL 0.5500
+Validation 7/12 half_bn bn 32/334 | ETA 31s
+Validation 7/12 half_bn bn 64/334 | ETA 28s
+Validation 7/12 half_bn bn 96/334 | ETA 38s
+Validation 7/12 half_bn bn 128/334 | ETA 38s
+Validation 7/12 half_bn bn 160/334 | ETA 31s
+Validation 7/12 half_bn bn 192/334 | ETA 24s
+Validation 7/12 half_bn bn 224/334 | ETA 18s
+Validation 7/12 half_bn bn 256/334 | ETA 13s
+Validation 7/12 half_bn bn 288/334 | ETA 7s
+Validation 7/12 half_bn bn 320/334 | ETA 2s
+Validation 7/12 half_bn bn 334/334 | ETA 0s
+Round 7 half_bn bn: exact 59.28% | NLL 0.6056
+fed 7/12 en | step 10/63 | loss 0.9335 | local ETA 10s | live 2.95 GiB | peak 3.14 GiB
+fed 7/12 en | step 20/63 | loss 1.2949 | local ETA 8s | live 2.95 GiB | peak 3.14 GiB
+fed 7/12 en | step 30/63 | loss 0.1671 | local ETA 6s | live 2.95 GiB | peak 3.14 GiB
+fed 7/12 en | step 40/63 | loss 0.4704 | local ETA 4s | live 2.95 GiB | peak 3.14 GiB
+fed 7/12 en | step 50/63 | loss 0.8902 | local ETA 3s | live 2.95 GiB | peak 3.14 GiB
+fed 7/12 en | step 60/63 | loss 0.0920 | local ETA 1s | live 2.95 GiB | peak 3.14 GiB
+fed 7/12 en | step 63/63 | loss 0.3007 | local ETA 0s | live 2.95 GiB | peak 3.14 GiB
+Validation 7/12 hospital_B_en bn 32/334 | ETA 31s
+Validation 7/12 hospital_B_en bn 64/334 | ETA 28s
+Validation 7/12 hospital_B_en bn 96/334 | ETA 37s
+Validation 7/12 hospital_B_en bn 128/334 | ETA 38s
+Validation 7/12 hospital_B_en bn 160/334 | ETA 31s
+Validation 7/12 hospital_B_en bn 192/334 | ETA 24s
+Validation 7/12 hospital_B_en bn 224/334 | ETA 18s
+Validation 7/12 hospital_B_en bn 256/334 | ETA 13s
+Validation 7/12 hospital_B_en bn 288/334 | ETA 7s
+Validation 7/12 hospital_B_en bn 320/334 | ETA 2s
+Validation 7/12 hospital_B_en bn 334/334 | ETA 0s
+Round 7 hospital_B_en bn: exact 60.78% | NLL 0.6208
+Validation 7/12 hospital_B_en en 32/334 | ETA 31s
+Validation 7/12 hospital_B_en en 64/334 | ETA 28s
+Validation 7/12 hospital_B_en en 96/334 | ETA 37s
+Validation 7/12 hospital_B_en en 128/334 | ETA 38s
+Validation 7/12 hospital_B_en en 160/334 | ETA 31s
+Validation 7/12 hospital_B_en en 192/334 | ETA 24s
+Validation 7/12 hospital_B_en en 224/334 | ETA 18s
+Validation 7/12 hospital_B_en en 256/334 | ETA 13s
+Validation 7/12 hospital_B_en en 288/334 | ETA 7s
+Validation 7/12 hospital_B_en en 320/334 | ETA 2s
+Validation 7/12 hospital_B_en en 334/334 | ETA 0s
+Round 7 hospital_B_en en: exact 58.98% | NLL 0.5283
+Validation 7/12 half_en en 32/334 | ETA 31s
+Validation 7/12 half_en en 64/334 | ETA 28s
+Validation 7/12 half_en en 96/334 | ETA 37s
+Validation 7/12 half_en en 128/334 | ETA 38s
+Validation 7/12 half_en en 160/334 | ETA 31s
+Validation 7/12 half_en en 192/334 | ETA 24s
+Validation 7/12 half_en en 224/334 | ETA 18s
+Validation 7/12 half_en en 256/334 | ETA 13s
+Validation 7/12 half_en en 288/334 | ETA 7s
+Validation 7/12 half_en en 320/334 | ETA 2s
+Validation 7/12 half_en en 334/334 | ETA 0s
+Round 7 half_en en: exact 57.78% | NLL 0.5396
+Validation 7/12 global bn 32/334 | ETA 31s
+Validation 7/12 global bn 64/334 | ETA 28s
+Validation 7/12 global bn 96/334 | ETA 37s
+Validation 7/12 global bn 128/334 | ETA 38s
+Validation 7/12 global bn 160/334 | ETA 31s
+Validation 7/12 global bn 192/334 | ETA 24s
+Validation 7/12 global bn 224/334 | ETA 18s
+Validation 7/12 global bn 256/334 | ETA 13s
+Validation 7/12 global bn 288/334 | ETA 7s
+Validation 7/12 global bn 320/334 | ETA 2s
+Validation 7/12 global bn 334/334 | ETA 0s
+Round 7 global bn: exact 59.88% | NLL 0.6027
+Validation 7/12 global en 32/334 | ETA 31s
+Validation 7/12 global en 64/334 | ETA 28s
+Validation 7/12 global en 96/334 | ETA 37s
+Validation 7/12 global en 128/334 | ETA 38s
+Validation 7/12 global en 160/334 | ETA 31s
+Validation 7/12 global en 192/334 | ETA 24s
+Validation 7/12 global en 224/334 | ETA 18s
+Validation 7/12 global en 256/334 | ETA 13s
+Validation 7/12 global en 288/334 | ETA 7s
+Validation 7/12 global en 320/334 | ETA 2s
+Validation 7/12 global en 334/334 | ETA 0s
+Round 7 global en: exact 57.78% | NLL 0.5368
+fed {'stage': 'round_7', 'pid': 18369, 'time_utc': '2026-12-30T20:36:04Z', 'offload': False, 'allocator_retries': 0, 'allocator_ooms': 0, 'rss_MiB': 5231.96, 'allocated_MiB': 3013.17, 'reserved_MiB': 3496.0, 'peak_MiB': 3212.65, 'peak_rss_MiB': 8602.91, 'cached_images': 0, 'feature_cache': 1253, 'peak_reserved_MiB': 3496.0, 'free_MiB': 2846.69}
+fed {'incoming': '309f20468361cb05243b16de8d0c85d57a288b39d2cdc98a9a0697895e0d820e', 'bn': 0.7375953451867597, 'hospital_A_bn_steps': 63, 'hospital_A_bn_nonzero_steps': 63, 'en': 0.624716251494875, 'hospital_B_en_steps': 63, 'hospital_B_en_nonzero_steps': 63, 'loss': 0.6811557983408174, 'hospital_A_bn_delta_l2': 2.0920101612787367, 'hospital_B_en_delta_l2': 2.0141364239218973, 'global_delta_l2': 1.6695847281140759, 'update_cosine': 0.3223852007803763, 'cancellation': 0.18678756665228402, 'rounding_l2': 3.7171620726415e-07, 'outgoing': 'c5c364e8248b0b199cdfab56ff2ee8566fda64f0b0395c43da3238120bb3afa5', 'validation_sha': '8f2ee159fa13948c3f876033740e41a62ed3b0ca66019cac22624bf304b46e19', 'round': 7, 'rows': 251, 'seconds': 453.74443051400067, 'uids': '58d2f1ddd16373c79ea7575c74a77774fcf7cf1c041133fddb4a09fdb0fc9617', 'offload': False} training + validation minutes remaining (rough) 37.7
+fed 8/12 bn | step 10/63 | loss 0.6789 | local ETA 10s | live 2.95 GiB | peak 3.14 GiB
+fed 8/12 bn | step 20/63 | loss 1.3873 | local ETA 8s | live 2.95 GiB | peak 3.14 GiB
+fed 8/12 bn | step 30/63 | loss 0.0251 | local ETA 6s | live 2.95 GiB | peak 3.14 GiB
+fed 8/12 bn | step 40/63 | loss 0.4909 | local ETA 5s | live 2.95 GiB | peak 3.14 GiB
+fed 8/12 bn | step 50/63 | loss 0.3592 | local ETA 3s | live 2.95 GiB | peak 3.14 GiB
+fed 8/12 bn | step 60/63 | loss 1.0704 | local ETA 1s | live 2.95 GiB | peak 3.14 GiB
+fed 8/12 bn | step 63/63 | loss 1.5544 | local ETA 0s | live 2.95 GiB | peak 3.14 GiB
+Validation 8/12 hospital_A_bn bn 32/334 | ETA 31s
+Validation 8/12 hospital_A_bn bn 64/334 | ETA 27s
+Validation 8/12 hospital_A_bn bn 96/334 | ETA 37s
+Validation 8/12 hospital_A_bn bn 128/334 | ETA 38s
+Validation 8/12 hospital_A_bn bn 160/334 | ETA 31s
+Validation 8/12 hospital_A_bn bn 192/334 | ETA 24s
+Validation 8/12 hospital_A_bn bn 224/334 | ETA 18s
+Validation 8/12 hospital_A_bn bn 256/334 | ETA 13s
+Validation 8/12 hospital_A_bn bn 288/334 | ETA 7s
+Validation 8/12 hospital_A_bn bn 320/334 | ETA 2s
+Validation 8/12 hospital_A_bn bn 334/334 | ETA 0s
+Round 8 hospital_A_bn bn: exact 57.78% | NLL 0.5830
+Validation 8/12 hospital_A_bn en 32/334 | ETA 31s
+Validation 8/12 hospital_A_bn en 64/334 | ETA 28s
+Validation 8/12 hospital_A_bn en 96/334 | ETA 37s
+Validation 8/12 hospital_A_bn en 128/334 | ETA 38s
+Validation 8/12 hospital_A_bn en 160/334 | ETA 31s
+Validation 8/12 hospital_A_bn en 192/334 | ETA 24s
+Validation 8/12 hospital_A_bn en 224/334 | ETA 18s
+Validation 8/12 hospital_A_bn en 256/334 | ETA 13s
+Validation 8/12 hospital_A_bn en 288/334 | ETA 7s
+Validation 8/12 hospital_A_bn en 320/334 | ETA 2s
+Validation 8/12 hospital_A_bn en 334/334 | ETA 0s
+Round 8 hospital_A_bn en: exact 58.08% | NLL 0.5386
+Validation 8/12 half_bn bn 32/334 | ETA 31s
+Validation 8/12 half_bn bn 64/334 | ETA 27s
+Validation 8/12 half_bn bn 96/334 | ETA 37s
+Validation 8/12 half_bn bn 128/334 | ETA 38s
+Validation 8/12 half_bn bn 160/334 | ETA 31s
+Validation 8/12 half_bn bn 192/334 | ETA 24s
+Validation 8/12 half_bn bn 224/334 | ETA 18s
+Validation 8/12 half_bn bn 256/334 | ETA 13s
+Validation 8/12 half_bn bn 288/334 | ETA 7s
+Validation 8/12 half_bn bn 320/334 | ETA 2s
+Validation 8/12 half_bn bn 334/334 | ETA 0s
+Round 8 half_bn bn: exact 57.78% | NLL 0.5881
+fed 8/12 en | step 10/63 | loss 0.5871 | local ETA 10s | live 2.95 GiB | peak 3.14 GiB
+fed 8/12 en | step 20/63 | loss 0.5232 | local ETA 8s | live 2.95 GiB | peak 3.14 GiB
+fed 8/12 en | step 30/63 | loss 0.0171 | local ETA 6s | live 2.95 GiB | peak 3.14 GiB
+fed 8/12 en | step 40/63 | loss 0.4532 | local ETA 4s | live 2.95 GiB | peak 3.14 GiB
+fed 8/12 en | step 50/63 | loss 0.4231 | local ETA 2s | live 2.95 GiB | peak 3.14 GiB
+fed 8/12 en | step 60/63 | loss 0.8339 | local ETA 1s | live 2.95 GiB | peak 3.14 GiB
+fed 8/12 en | step 63/63 | loss 1.5888 | local ETA 0s | live 2.95 GiB | peak 3.14 GiB
+Validation 8/12 hospital_B_en bn 32/334 | ETA 31s
+Validation 8/12 hospital_B_en bn 64/334 | ETA 28s
+Validation 8/12 hospital_B_en bn 96/334 | ETA 37s
+Validation 8/12 hospital_B_en bn 128/334 | ETA 38s
+Validation 8/12 hospital_B_en bn 160/334 | ETA 31s
+Validation 8/12 hospital_B_en bn 192/334 | ETA 24s
+Validation 8/12 hospital_B_en bn 224/334 | ETA 18s
+Validation 8/12 hospital_B_en bn 256/334 | ETA 13s
+Validation 8/12 hospital_B_en bn 288/334 | ETA 7s
+Validation 8/12 hospital_B_en bn 320/334 | ETA 2s
+Validation 8/12 hospital_B_en bn 334/334 | ETA 0s
+Round 8 hospital_B_en bn: exact 58.08% | NLL 0.6133
+Validation 8/12 hospital_B_en en 32/334 | ETA 31s
+Validation 8/12 hospital_B_en en 64/334 | ETA 27s
+Validation 8/12 hospital_B_en en 96/334 | ETA 37s
+Validation 8/12 hospital_B_en en 128/334 | ETA 38s
+Validation 8/12 hospital_B_en en 160/334 | ETA 31s
+Validation 8/12 hospital_B_en en 192/334 | ETA 24s
+Validation 8/12 hospital_B_en en 224/334 | ETA 18s
+Validation 8/12 hospital_B_en en 256/334 | ETA 13s
+Validation 8/12 hospital_B_en en 288/334 | ETA 7s
+Validation 8/12 hospital_B_en en 320/334 | ETA 2s
+Validation 8/12 hospital_B_en en 334/334 | ETA 0s
+Round 8 hospital_B_en en: exact 60.78% | NLL 0.5266
+Validation 8/12 half_en en 32/334 | ETA 31s
+Validation 8/12 half_en en 64/334 | ETA 28s
+Validation 8/12 half_en en 96/334 | ETA 37s
+Validation 8/12 half_en en 128/334 | ETA 38s
+Validation 8/12 half_en en 160/334 | ETA 31s
+Validation 8/12 half_en en 192/334 | ETA 24s
+Validation 8/12 half_en en 224/334 | ETA 18s
+Validation 8/12 half_en en 256/334 | ETA 13s
+Validation 8/12 half_en en 288/334 | ETA 7s
+Validation 8/12 half_en en 320/334 | ETA 2s
+Validation 8/12 half_en en 334/334 | ETA 0s
+Round 8 half_en en: exact 58.38% | NLL 0.5274
+Validation 8/12 global bn 32/334 | ETA 31s
+Validation 8/12 global bn 64/334 | ETA 28s
+Validation 8/12 global bn 96/334 | ETA 38s
+Validation 8/12 global bn 128/334 | ETA 38s
+Validation 8/12 global bn 160/334 | ETA 31s
+Validation 8/12 global bn 192/334 | ETA 24s
+Validation 8/12 global bn 224/334 | ETA 18s
+Validation 8/12 global bn 256/334 | ETA 13s
+Validation 8/12 global bn 288/334 | ETA 7s
+Validation 8/12 global bn 320/334 | ETA 2s
+Validation 8/12 global bn 334/334 | ETA 0s
+Round 8 global bn: exact 57.49% | NLL 0.5903
+Validation 8/12 global en 32/334 | ETA 31s
+Validation 8/12 global en 64/334 | ETA 28s
+Validation 8/12 global en 96/334 | ETA 37s
+Validation 8/12 global en 128/334 | ETA 38s
+Validation 8/12 global en 160/334 | ETA 31s
+Validation 8/12 global en 192/334 | ETA 24s
+Validation 8/12 global en 224/334 | ETA 18s
+Validation 8/12 global en 256/334 | ETA 13s
+Validation 8/12 global en 288/334 | ETA 7s
+Validation 8/12 global en 320/334 | ETA 2s
+Validation 8/12 global en 334/334 | ETA 0s
+Round 8 global en: exact 58.08% | NLL 0.5296
+fed {'stage': 'round_8', 'pid': 18369, 'time_utc': '2026-12-30T20:43:39Z', 'offload': False, 'allocator_retries': 0, 'allocator_ooms': 0, 'rss_MiB': 5245.81, 'allocated_MiB': 3013.17, 'reserved_MiB': 3496.0, 'peak_MiB': 3212.65, 'peak_rss_MiB': 8602.91, 'cached_images': 0, 'feature_cache': 1253, 'peak_reserved_MiB': 3496.0, 'free_MiB': 2846.69}
+fed {'incoming': 'c5c364e8248b0b199cdfab56ff2ee8566fda64f0b0395c43da3238120bb3afa5', 'bn': 0.668298992562104, 'hospital_A_bn_steps': 63, 'hospital_A_bn_nonzero_steps': 63, 'en': 0.5890732023464256, 'hospital_B_en_steps': 63, 'hospital_B_en_nonzero_steps': 63, 'loss': 0.6286860974542647, 'hospital_A_bn_delta_l2': 2.064635885429291, 'hospital_B_en_delta_l2': 2.028036537704171, 'global_delta_l2': 1.6621728120571904, 'update_cosine': 0.3195032175861904, 'cancellation': 0.1877322985558667, 'rounding_l2': 3.938862538208705e-07, 'outgoing': 'f3cb9ef3f73d5b01007f1bff1648af2b543fe760979849eeb4a71fa4dd3adbe6', 'validation_sha': '830d9d253201b138aeeec797ad20ae99d21cc1fca6aa0111d6e248ba283b337a', 'round': 8, 'rows': 251, 'seconds': 454.84020665500066, 'uids': '90f20600f30838988b41663d083e1b471121b27d80d91572d0ed769fd6c34eb4', 'offload': False} training + validation minutes remaining (rough) 30.2
+fed 9/12 bn | step 10/63 | loss 1.0644 | local ETA 10s | live 2.95 GiB | peak 3.14 GiB
+fed 9/12 bn | step 20/63 | loss 0.1171 | local ETA 8s | live 2.95 GiB | peak 3.14 GiB
+fed 9/12 bn | step 30/63 | loss 0.5682 | local ETA 6s | live 2.95 GiB | peak 3.14 GiB
+fed 9/12 bn | step 40/63 | loss 1.0450 | local ETA 5s | live 2.95 GiB | peak 3.14 GiB
+fed 9/12 bn | step 50/63 | loss 0.7022 | local ETA 3s | live 2.95 GiB | peak 3.14 GiB
+fed 9/12 bn | step 60/63 | loss 1.0216 | local ETA 1s | live 2.95 GiB | peak 3.14 GiB
+fed 9/12 bn | step 63/63 | loss 0.6974 | local ETA 0s | live 2.95 GiB | peak 3.14 GiB
+Validation 9/12 hospital_A_bn bn 32/334 | ETA 31s
+Validation 9/12 hospital_A_bn bn 64/334 | ETA 28s
+Validation 9/12 hospital_A_bn bn 96/334 | ETA 37s
+Validation 9/12 hospital_A_bn bn 128/334 | ETA 38s
+Validation 9/12 hospital_A_bn bn 160/334 | ETA 31s
+Validation 9/12 hospital_A_bn bn 192/334 | ETA 24s
+Validation 9/12 hospital_A_bn bn 224/334 | ETA 18s
+Validation 9/12 hospital_A_bn bn 256/334 | ETA 13s
+Validation 9/12 hospital_A_bn bn 288/334 | ETA 7s
+Validation 9/12 hospital_A_bn bn 320/334 | ETA 2s
+Validation 9/12 hospital_A_bn bn 334/334 | ETA 0s
+Round 9 hospital_A_bn bn: exact 59.58% | NLL 0.5668
+Validation 9/12 hospital_A_bn en 32/334 | ETA 31s
+Validation 9/12 hospital_A_bn en 64/334 | ETA 28s
+Validation 9/12 hospital_A_bn en 96/334 | ETA 37s
+Validation 9/12 hospital_A_bn en 128/334 | ETA 39s
+Validation 9/12 hospital_A_bn en 160/334 | ETA 31s
+Validation 9/12 hospital_A_bn en 192/334 | ETA 25s
+Validation 9/12 hospital_A_bn en 224/334 | ETA 18s
+Validation 9/12 hospital_A_bn en 256/334 | ETA 13s
+Validation 9/12 hospital_A_bn en 288/334 | ETA 7s
+Validation 9/12 hospital_A_bn en 320/334 | ETA 2s
+Validation 9/12 hospital_A_bn en 334/334 | ETA 0s
+Round 9 hospital_A_bn en: exact 58.38% | NLL 0.5271
+Validation 9/12 half_bn bn 32/334 | ETA 36s
+Validation 9/12 half_bn bn 64/334 | ETA 30s
+Validation 9/12 half_bn bn 96/334 | ETA 39s
+Validation 9/12 half_bn bn 128/334 | ETA 39s
+Validation 9/12 half_bn bn 160/334 | ETA 32s
+Validation 9/12 half_bn bn 192/334 | ETA 25s
+Validation 9/12 half_bn bn 224/334 | ETA 18s
+Validation 9/12 half_bn bn 256/334 | ETA 13s
+Validation 9/12 half_bn bn 288/334 | ETA 7s
+Validation 9/12 half_bn bn 320/334 | ETA 2s
+Validation 9/12 half_bn bn 334/334 | ETA 0s
+Round 9 half_bn bn: exact 58.08% | NLL 0.5732
+fed 9/12 en | step 10/63 | loss 0.8190 | local ETA 10s | live 2.95 GiB | peak 3.14 GiB
+fed 9/12 en | step 20/63 | loss 0.2465 | local ETA 8s | live 2.95 GiB | peak 3.14 GiB
+fed 9/12 en | step 30/63 | loss 0.5777 | local ETA 6s | live 2.95 GiB | peak 3.14 GiB
+fed 9/12 en | step 40/63 | loss 1.0138 | local ETA 4s | live 2.95 GiB | peak 3.14 GiB
+fed 9/12 en | step 50/63 | loss 0.6111 | local ETA 2s | live 2.95 GiB | peak 3.14 GiB
+fed 9/12 en | step 60/63 | loss 0.9690 | local ETA 1s | live 2.95 GiB | peak 3.14 GiB
+fed 9/12 en | step 63/63 | loss 0.6710 | local ETA 0s | live 2.95 GiB | peak 3.14 GiB
+Validation 9/12 hospital_B_en bn 32/334 | ETA 32s
+Validation 9/12 hospital_B_en bn 64/334 | ETA 31s
+Validation 9/12 hospital_B_en bn 96/334 | ETA 39s
+Validation 9/12 hospital_B_en bn 128/334 | ETA 39s
+Validation 9/12 hospital_B_en bn 160/334 | ETA 32s
+Validation 9/12 hospital_B_en bn 192/334 | ETA 25s
+Validation 9/12 hospital_B_en bn 224/334 | ETA 19s
+Validation 9/12 hospital_B_en bn 256/334 | ETA 13s
+Validation 9/12 hospital_B_en bn 288/334 | ETA 8s
+Validation 9/12 hospital_B_en bn 320/334 | ETA 2s
+Validation 9/12 hospital_B_en bn 334/334 | ETA 0s
+Round 9 hospital_B_en bn: exact 60.18% | NLL 0.5986
+Validation 9/12 hospital_B_en en 32/334 | ETA 31s
+Validation 9/12 hospital_B_en en 64/334 | ETA 27s
+Validation 9/12 hospital_B_en en 96/334 | ETA 37s
+Validation 9/12 hospital_B_en en 128/334 | ETA 38s
+Validation 9/12 hospital_B_en en 160/334 | ETA 31s
+Validation 9/12 hospital_B_en en 192/334 | ETA 24s
+Validation 9/12 hospital_B_en en 224/334 | ETA 18s
+Validation 9/12 hospital_B_en en 256/334 | ETA 13s
+Validation 9/12 hospital_B_en en 288/334 | ETA 7s
+Validation 9/12 hospital_B_en en 320/334 | ETA 2s
+Validation 9/12 hospital_B_en en 334/334 | ETA 0s
+Round 9 hospital_B_en en: exact 60.48% | NLL 0.5080
+Validation 9/12 half_en en 32/334 | ETA 31s
+Validation 9/12 half_en en 64/334 | ETA 28s
+Validation 9/12 half_en en 96/334 | ETA 37s
+Validation 9/12 half_en en 128/334 | ETA 38s
+Validation 9/12 half_en en 160/334 | ETA 31s
+Validation 9/12 half_en en 192/334 | ETA 24s
+Validation 9/12 half_en en 224/334 | ETA 18s
+Validation 9/12 half_en en 256/334 | ETA 13s
+Validation 9/12 half_en en 288/334 | ETA 7s
+Validation 9/12 half_en en 320/334 | ETA 2s
+Validation 9/12 half_en en 334/334 | ETA 0s
+Round 9 half_en en: exact 60.78% | NLL 0.5131
+Validation 9/12 global bn 32/334 | ETA 32s
+Validation 9/12 global bn 64/334 | ETA 28s
+Validation 9/12 global bn 96/334 | ETA 38s
+Validation 9/12 global bn 128/334 | ETA 38s
+Validation 9/12 global bn 160/334 | ETA 31s
+Validation 9/12 global bn 192/334 | ETA 24s
+Validation 9/12 global bn 224/334 | ETA 18s
+Validation 9/12 global bn 256/334 | ETA 13s
+Validation 9/12 global bn 288/334 | ETA 7s
+Validation 9/12 global bn 320/334 | ETA 2s
+Validation 9/12 global bn 334/334 | ETA 0s
+Round 9 global bn: exact 59.58% | NLL 0.5759
+Validation 9/12 global en 32/334 | ETA 31s
+Validation 9/12 global en 64/334 | ETA 28s
+Validation 9/12 global en 96/334 | ETA 37s
+Validation 9/12 global en 128/334 | ETA 38s
+Validation 9/12 global en 160/334 | ETA 31s
+Validation 9/12 global en 192/334 | ETA 24s
+Validation 9/12 global en 224/334 | ETA 18s
+Validation 9/12 global en 256/334 | ETA 13s
+Validation 9/12 global en 288/334 | ETA 7s
+Validation 9/12 global en 320/334 | ETA 2s
+Validation 9/12 global en 334/334 | ETA 0s
+Round 9 global en: exact 59.88% | NLL 0.5134
+fed {'stage': 'round_9', 'pid': 18369, 'time_utc': '2026-12-30T20:51:21Z', 'offload': False, 'allocator_retries': 0, 'allocator_ooms': 0, 'rss_MiB': 5256.77, 'allocated_MiB': 3013.17, 'reserved_MiB': 3496.0, 'peak_MiB': 3212.65, 'peak_rss_MiB': 8602.91, 'cached_images': 0, 'feature_cache': 1253, 'peak_reserved_MiB': 3496.0, 'free_MiB': 2846.69}
+fed {'incoming': 'f3cb9ef3f73d5b01007f1bff1648af2b543fe760979849eeb4a71fa4dd3adbe6', 'bn': 0.7207813914791047, 'hospital_A_bn_steps': 63, 'hospital_A_bn_nonzero_steps': 63, 'en': 0.619575338593992, 'hospital_B_en_steps': 63, 'hospital_B_en_nonzero_steps': 63, 'loss': 0.6701783650365484, 'hospital_A_bn_delta_l2': 2.1058023509897126, 'hospital_B_en_delta_l2': 2.171847785137553, 'global_delta_l2': 1.7421044127796197, 'update_cosine': 0.3267078226349627, 'cancellation': 0.18548532119783345, 'rounding_l2': 4.157173500378804e-07, 'outgoing': 'f0da08da9e0aa490fd1f56c541c57a9e6d9f9146ab0a63f2de093f176c205c71', 'validation_sha': 'e8531a8632f5bdf166ea87f3266f313684c9fb81163e46d65b7d58e08cbfd963', 'round': 9, 'rows': 251, 'seconds': 462.3413247519993, 'uids': '7a47d95647c190628b0e17cac53c928b1d676eed635b0852485d9ec2d79e9ea2', 'offload': False} training + validation minutes remaining (rough) 22.8
+fed 10/12 bn | step 10/63 | loss 0.9324 | local ETA 10s | live 2.95 GiB | peak 3.14 GiB
+fed 10/12 bn | step 20/63 | loss 1.2214 | local ETA 8s | live 2.95 GiB | peak 3.14 GiB
+fed 10/12 bn | step 30/63 | loss 0.4613 | local ETA 6s | live 2.95 GiB | peak 3.14 GiB
+fed 10/12 bn | step 40/63 | loss 0.0447 | local ETA 4s | live 2.95 GiB | peak 3.14 GiB
+fed 10/12 bn | step 50/63 | loss 0.5864 | local ETA 2s | live 2.95 GiB | peak 3.14 GiB
+fed 10/12 bn | step 60/63 | loss 0.5024 | local ETA 1s | live 2.95 GiB | peak 3.14 GiB
+fed 10/12 bn | step 63/63 | loss 0.5730 | local ETA 0s | live 2.95 GiB | peak 3.14 GiB
+Validation 10/12 hospital_A_bn bn 32/334 | ETA 31s
+Validation 10/12 hospital_A_bn bn 64/334 | ETA 28s
+Validation 10/12 hospital_A_bn bn 96/334 | ETA 37s
+Validation 10/12 hospital_A_bn bn 128/334 | ETA 38s
+Validation 10/12 hospital_A_bn bn 160/334 | ETA 31s
+Validation 10/12 hospital_A_bn bn 192/334 | ETA 24s
+Validation 10/12 hospital_A_bn bn 224/334 | ETA 18s
+Validation 10/12 hospital_A_bn bn 256/334 | ETA 13s
+Validation 10/12 hospital_A_bn bn 288/334 | ETA 7s
+Validation 10/12 hospital_A_bn bn 320/334 | ETA 2s
+Validation 10/12 hospital_A_bn bn 334/334 | ETA 0s
+Round 10 hospital_A_bn bn: exact 59.88% | NLL 0.5695
+Validation 10/12 hospital_A_bn en 32/334 | ETA 31s
+Validation 10/12 hospital_A_bn en 64/334 | ETA 28s
+Validation 10/12 hospital_A_bn en 96/334 | ETA 41s
+Validation 10/12 hospital_A_bn en 128/334 | ETA 40s
+Validation 10/12 hospital_A_bn en 160/334 | ETA 32s
+Validation 10/12 hospital_A_bn en 192/334 | ETA 25s
+Validation 10/12 hospital_A_bn en 224/334 | ETA 19s
+Validation 10/12 hospital_A_bn en 256/334 | ETA 13s
+Validation 10/12 hospital_A_bn en 288/334 | ETA 8s
+Validation 10/12 hospital_A_bn en 320/334 | ETA 2s
+Validation 10/12 hospital_A_bn en 334/334 | ETA 0s
+Round 10 hospital_A_bn en: exact 56.89% | NLL 0.5144
+Validation 10/12 half_bn bn 32/334 | ETA 31s
+Validation 10/12 half_bn bn 64/334 | ETA 27s
+Validation 10/12 half_bn bn 96/334 | ETA 37s
+Validation 10/12 half_bn bn 128/334 | ETA 38s
+Validation 10/12 half_bn bn 160/334 | ETA 31s
+Validation 10/12 half_bn bn 192/334 | ETA 24s
+Validation 10/12 half_bn bn 224/334 | ETA 18s
+Validation 10/12 half_bn bn 256/334 | ETA 13s
+Validation 10/12 half_bn bn 288/334 | ETA 7s
+Validation 10/12 half_bn bn 320/334 | ETA 2s
+Validation 10/12 half_bn bn 334/334 | ETA 0s
+Round 10 half_bn bn: exact 60.18% | NLL 0.5642
+fed 10/12 en | step 10/63 | loss 0.8983 | local ETA 10s | live 2.95 GiB | peak 3.14 GiB
+fed 10/12 en | step 20/63 | loss 0.9819 | local ETA 8s | live 2.95 GiB | peak 3.14 GiB
+fed 10/12 en | step 30/63 | loss 0.4395 | local ETA 6s | live 2.95 GiB | peak 3.14 GiB
+fed 10/12 en | step 40/63 | loss 0.0836 | local ETA 5s | live 2.95 GiB | peak 3.14 GiB
+fed 10/12 en | step 50/63 | loss 0.5550 | local ETA 3s | live 2.95 GiB | peak 3.14 GiB
+fed 10/12 en | step 60/63 | loss 0.4696 | local ETA 1s | live 2.95 GiB | peak 3.14 GiB
+fed 10/12 en | step 63/63 | loss 0.4949 | local ETA 0s | live 2.95 GiB | peak 3.14 GiB
+Validation 10/12 hospital_B_en bn 32/334 | ETA 31s
+Validation 10/12 hospital_B_en bn 64/334 | ETA 28s
+Validation 10/12 hospital_B_en bn 96/334 | ETA 38s
+Validation 10/12 hospital_B_en bn 128/334 | ETA 38s
+Validation 10/12 hospital_B_en bn 160/334 | ETA 31s
+Validation 10/12 hospital_B_en bn 192/334 | ETA 24s
+Validation 10/12 hospital_B_en bn 224/334 | ETA 18s
+Validation 10/12 hospital_B_en bn 256/334 | ETA 13s
+Validation 10/12 hospital_B_en bn 288/334 | ETA 7s
+Validation 10/12 hospital_B_en bn 320/334 | ETA 2s
+Validation 10/12 hospital_B_en bn 334/334 | ETA 0s
+Round 10 hospital_B_en bn: exact 61.68% | NLL 0.5742
+Validation 10/12 hospital_B_en en 32/334 | ETA 31s
+Validation 10/12 hospital_B_en en 64/334 | ETA 28s
+Validation 10/12 hospital_B_en en 96/334 | ETA 37s
+Validation 10/12 hospital_B_en en 128/334 | ETA 38s
+Validation 10/12 hospital_B_en en 160/334 | ETA 31s
+Validation 10/12 hospital_B_en en 192/334 | ETA 24s
+Validation 10/12 hospital_B_en en 224/334 | ETA 18s
+Validation 10/12 hospital_B_en en 256/334 | ETA 13s
+Validation 10/12 hospital_B_en en 288/334 | ETA 7s
+Validation 10/12 hospital_B_en en 320/334 | ETA 2s
+Validation 10/12 hospital_B_en en 334/334 | ETA 0s
+Round 10 hospital_B_en en: exact 58.98% | NLL 0.5209
+Validation 10/12 half_en en 32/334 | ETA 31s
+Validation 10/12 half_en en 64/334 | ETA 28s
+Validation 10/12 half_en en 96/334 | ETA 37s
+Validation 10/12 half_en en 128/334 | ETA 38s
+Validation 10/12 half_en en 160/334 | ETA 31s
+Validation 10/12 half_en en 192/334 | ETA 24s
+Validation 10/12 half_en en 224/334 | ETA 18s
+Validation 10/12 half_en en 256/334 | ETA 13s
+Validation 10/12 half_en en 288/334 | ETA 7s
+Validation 10/12 half_en en 320/334 | ETA 2s
+Validation 10/12 half_en en 334/334 | ETA 0s
+Round 10 half_en en: exact 58.68% | NLL 0.5132
+Validation 10/12 global bn 32/334 | ETA 31s
+Validation 10/12 global bn 64/334 | ETA 28s
+Validation 10/12 global bn 96/334 | ETA 37s
+Validation 10/12 global bn 128/334 | ETA 38s
+Validation 10/12 global bn 160/334 | ETA 31s
+Validation 10/12 global bn 192/334 | ETA 24s
+Validation 10/12 global bn 224/334 | ETA 18s
+Validation 10/12 global bn 256/334 | ETA 13s
+Validation 10/12 global bn 288/334 | ETA 7s
+Validation 10/12 global bn 320/334 | ETA 2s
+Validation 10/12 global bn 334/334 | ETA 0s
+Round 10 global bn: exact 61.08% | NLL 0.5662
+Validation 10/12 global en 32/334 | ETA 31s
+Validation 10/12 global en 64/334 | ETA 28s
+Validation 10/12 global en 96/334 | ETA 37s
+Validation 10/12 global en 128/334 | ETA 38s
+Validation 10/12 global en 160/334 | ETA 31s
+Validation 10/12 global en 192/334 | ETA 24s
+Validation 10/12 global en 224/334 | ETA 18s
+Validation 10/12 global en 256/334 | ETA 13s
+Validation 10/12 global en 288/334 | ETA 7s
+Validation 10/12 global en 320/334 | ETA 2s
+Validation 10/12 global en 334/334 | ETA 0s
+Round 10 global en: exact 58.08% | NLL 0.5152
+fed {'stage': 'round_10', 'pid': 18369, 'time_utc': '2026-12-30T20:59:05Z', 'offload': False, 'allocator_retries': 0, 'allocator_ooms': 0, 'rss_MiB': 5266.89, 'allocated_MiB': 3013.17, 'reserved_MiB': 3496.0, 'peak_MiB': 3212.65, 'peak_rss_MiB': 8602.91, 'cached_images': 0, 'feature_cache': 1253, 'peak_reserved_MiB': 3496.0, 'free_MiB': 2846.69}
+fed {'incoming': 'f0da08da9e0aa490fd1f56c541c57a9e6d9f9146ab0a63f2de093f176c205c71', 'bn': 0.5309428309202194, 'hospital_A_bn_steps': 63, 'hospital_A_bn_nonzero_steps': 63, 'en': 0.4583466954231262, 'hospital_B_en_steps': 63, 'hospital_B_en_nonzero_steps': 63, 'loss': 0.49464476317167283, 'hospital_A_bn_delta_l2': 1.783026080891187, 'hospital_B_en_delta_l2': 1.8320071767267616, 'global_delta_l2': 1.4266260790687533, 'update_cosine': 0.24576877915828188, 'cancellation': 0.2107258894501135, 'rounding_l2': 4.3497019196977436e-07, 'outgoing': 'fa5245adfb8fde5428855cb2c7282be591e6565fd6b1c7b88723945f8d7e9158', 'validation_sha': 'b9a01ec41f8e669565e142523312c2ef44d48633b895e6448686abe82039f92b', 'round': 10, 'rows': 250, 'seconds': 463.9653668769997, 'uids': '64310464bb27a1d4a48635830eb9ddb437754c7e9156af158c8f6f6958f8121c', 'offload': False} training + validation minutes remaining (rough) 15.3
+fed 11/12 bn | step 10/63 | loss 0.4622 | local ETA 10s | live 2.95 GiB | peak 3.14 GiB
+fed 11/12 bn | step 20/63 | loss 0.3940 | local ETA 8s | live 2.95 GiB | peak 3.14 GiB
+fed 11/12 bn | step 30/63 | loss 0.1531 | local ETA 6s | live 2.95 GiB | peak 3.14 GiB
+fed 11/12 bn | step 40/63 | loss 0.1885 | local ETA 4s | live 2.95 GiB | peak 3.14 GiB
+fed 11/12 bn | step 50/63 | loss 0.3718 | local ETA 2s | live 2.95 GiB | peak 3.14 GiB
+fed 11/12 bn | step 60/63 | loss 0.1110 | local ETA 1s | live 2.95 GiB | peak 3.14 GiB
+fed 11/12 bn | step 63/63 | loss 0.4611 | local ETA 0s | live 2.95 GiB | peak 3.14 GiB
+Validation 11/12 hospital_A_bn bn 32/334 | ETA 31s
+Validation 11/12 hospital_A_bn bn 64/334 | ETA 28s
+Validation 11/12 hospital_A_bn bn 96/334 | ETA 37s
+Validation 11/12 hospital_A_bn bn 128/334 | ETA 37s
+Validation 11/12 hospital_A_bn bn 160/334 | ETA 30s
+Validation 11/12 hospital_A_bn bn 192/334 | ETA 24s
+Validation 11/12 hospital_A_bn bn 224/334 | ETA 18s
+Validation 11/12 hospital_A_bn bn 256/334 | ETA 12s
+Validation 11/12 hospital_A_bn bn 288/334 | ETA 7s
+Validation 11/12 hospital_A_bn bn 320/334 | ETA 2s
+Validation 11/12 hospital_A_bn bn 334/334 | ETA 0s
+Round 11 hospital_A_bn bn: exact 60.18% | NLL 0.5454
+Validation 11/12 hospital_A_bn en 32/334 | ETA 31s
+Validation 11/12 hospital_A_bn en 64/334 | ETA 28s
+Validation 11/12 hospital_A_bn en 96/334 | ETA 41s
+Validation 11/12 hospital_A_bn en 128/334 | ETA 40s
+Validation 11/12 hospital_A_bn en 160/334 | ETA 32s
+Validation 11/12 hospital_A_bn en 192/334 | ETA 25s
+Validation 11/12 hospital_A_bn en 224/334 | ETA 19s
+Validation 11/12 hospital_A_bn en 256/334 | ETA 13s
+Validation 11/12 hospital_A_bn en 288/334 | ETA 8s
+Validation 11/12 hospital_A_bn en 320/334 | ETA 2s
+Validation 11/12 hospital_A_bn en 334/334 | ETA 0s
+Round 11 hospital_A_bn en: exact 57.49% | NLL 0.5188
+Validation 11/12 half_bn bn 32/334 | ETA 31s
+Validation 11/12 half_bn bn 64/334 | ETA 28s
+Validation 11/12 half_bn bn 96/334 | ETA 38s
+Validation 11/12 half_bn bn 128/334 | ETA 38s
+Validation 11/12 half_bn bn 160/334 | ETA 31s
+Validation 11/12 half_bn bn 192/334 | ETA 24s
+Validation 11/12 half_bn bn 224/334 | ETA 18s
+Validation 11/12 half_bn bn 256/334 | ETA 13s
+Validation 11/12 half_bn bn 288/334 | ETA 7s
+Validation 11/12 half_bn bn 320/334 | ETA 2s
+Validation 11/12 half_bn bn 334/334 | ETA 0s
+Round 11 half_bn bn: exact 61.68% | NLL 0.5501
+fed 11/12 en | step 10/63 | loss 0.4288 | local ETA 10s | live 2.95 GiB | peak 3.14 GiB
+fed 11/12 en | step 20/63 | loss 0.4785 | local ETA 8s | live 2.95 GiB | peak 3.14 GiB
+fed 11/12 en | step 30/63 | loss 0.1935 | local ETA 6s | live 2.95 GiB | peak 3.14 GiB
+fed 11/12 en | step 40/63 | loss 0.2453 | local ETA 4s | live 2.95 GiB | peak 3.14 GiB
+fed 11/12 en | step 50/63 | loss 0.2906 | local ETA 2s | live 2.95 GiB | peak 3.14 GiB
+fed 11/12 en | step 60/63 | loss 0.1666 | local ETA 1s | live 2.95 GiB | peak 3.14 GiB
+fed 11/12 en | step 63/63 | loss 0.5519 | local ETA 0s | live 2.95 GiB | peak 3.14 GiB
+Validation 11/12 hospital_B_en bn 32/334 | ETA 31s
+Validation 11/12 hospital_B_en bn 64/334 | ETA 28s
+Validation 11/12 hospital_B_en bn 96/334 | ETA 38s
+Validation 11/12 hospital_B_en bn 128/334 | ETA 38s
+Validation 11/12 hospital_B_en bn 160/334 | ETA 31s
+Validation 11/12 hospital_B_en bn 192/334 | ETA 24s
+Validation 11/12 hospital_B_en bn 224/334 | ETA 18s
+Validation 11/12 hospital_B_en bn 256/334 | ETA 13s
+Validation 11/12 hospital_B_en bn 288/334 | ETA 7s
+Validation 11/12 hospital_B_en bn 320/334 | ETA 2s
+Validation 11/12 hospital_B_en bn 334/334 | ETA 0s
+Round 11 hospital_B_en bn: exact 61.38% | NLL 0.5591
+Validation 11/12 hospital_B_en en 32/334 | ETA 31s
+Validation 11/12 hospital_B_en en 64/334 | ETA 28s
+Validation 11/12 hospital_B_en en 96/334 | ETA 40s
+Validation 11/12 hospital_B_en en 128/334 | ETA 40s
+Validation 11/12 hospital_B_en en 160/334 | ETA 32s
+Validation 11/12 hospital_B_en en 192/334 | ETA 25s
+Validation 11/12 hospital_B_en en 224/334 | ETA 19s
+Validation 11/12 hospital_B_en en 256/334 | ETA 13s
+Validation 11/12 hospital_B_en en 288/334 | ETA 8s
+Validation 11/12 hospital_B_en en 320/334 | ETA 2s
+Validation 11/12 hospital_B_en en 334/334 | ETA 0s
+Round 11 hospital_B_en en: exact 62.57% | NLL 0.5008
+Validation 11/12 half_en en 32/334 | ETA 32s
+Validation 11/12 half_en en 64/334 | ETA 28s
+Validation 11/12 half_en en 96/334 | ETA 41s
+Validation 11/12 half_en en 128/334 | ETA 41s
+Validation 11/12 half_en en 160/334 | ETA 33s
+Validation 11/12 half_en en 192/334 | ETA 25s
+Validation 11/12 half_en en 224/334 | ETA 19s
+Validation 11/12 half_en en 256/334 | ETA 13s
+Validation 11/12 half_en en 288/334 | ETA 8s
+Validation 11/12 half_en en 320/334 | ETA 2s
+Validation 11/12 half_en en 334/334 | ETA 0s
+Round 11 half_en en: exact 58.98% | NLL 0.5059
+Validation 11/12 global bn 32/334 | ETA 32s
+Validation 11/12 global bn 64/334 | ETA 28s
+Validation 11/12 global bn 96/334 | ETA 38s
+Validation 11/12 global bn 128/334 | ETA 38s
+Validation 11/12 global bn 160/334 | ETA 31s
+Validation 11/12 global bn 192/334 | ETA 24s
+Validation 11/12 global bn 224/334 | ETA 18s
+Validation 11/12 global bn 256/334 | ETA 13s
+Validation 11/12 global bn 288/334 | ETA 7s
+Validation 11/12 global bn 320/334 | ETA 2s
+Validation 11/12 global bn 334/334 | ETA 0s
+Round 11 global bn: exact 61.98% | NLL 0.5470
+Validation 11/12 global en 32/334 | ETA 31s
+Validation 11/12 global en 64/334 | ETA 28s
+Validation 11/12 global en 96/334 | ETA 41s
+Validation 11/12 global en 128/334 | ETA 40s
+Validation 11/12 global en 160/334 | ETA 32s
+Validation 11/12 global en 192/334 | ETA 25s
+Validation 11/12 global en 224/334 | ETA 19s
+Validation 11/12 global en 256/334 | ETA 13s
+Validation 11/12 global en 288/334 | ETA 8s
+Validation 11/12 global en 320/334 | ETA 2s
+Validation 11/12 global en 334/334 | ETA 0s
+Round 11 global en: exact 58.08% | NLL 0.5080
+fed {'stage': 'round_11', 'pid': 18369, 'time_utc': '2026-12-30T21:06:51Z', 'offload': False, 'allocator_retries': 0, 'allocator_ooms': 0, 'rss_MiB': 5273.91, 'allocated_MiB': 3013.17, 'reserved_MiB': 3496.0, 'peak_MiB': 3212.65, 'peak_rss_MiB': 8602.91, 'cached_images': 0, 'feature_cache': 1253, 'peak_reserved_MiB': 3496.0, 'free_MiB': 2846.69}
+fed {'incoming': 'fa5245adfb8fde5428855cb2c7282be591e6565fd6b1c7b88723945f8d7e9158', 'bn': 0.6267224080562591, 'hospital_A_bn_steps': 63, 'hospital_A_bn_nonzero_steps': 63, 'en': 0.573245645314455, 'hospital_B_en_steps': 63, 'hospital_B_en_nonzero_steps': 63, 'loss': 0.5999840266853571, 'hospital_A_bn_delta_l2': 2.002518446423977, 'hospital_B_en_delta_l2': 1.8769805583973653, 'global_delta_l2': 1.5473764779039567, 'update_cosine': 0.271951227692346, 'cancellation': 0.20228025427355667, 'rounding_l2': 4.478081222865943e-07, 'outgoing': '954f5b128b29f4848d5ada1700d0af2fbf34988140042dded4640731c747ed83', 'validation_sha': 'ddc820b1dae5557e93babc509aada90d823fd7f6003a6b8fa21b64e4439e98a9', 'round': 11, 'rows': 250, 'seconds': 465.5996093170006, 'uids': '5f0f330b338fa378a83752b3f1abdf8baf539e31cc73d6460514d9f9148aba25', 'offload': False} training + validation minutes remaining (rough) 7.7
+fed 12/12 bn | step 10/63 | loss 0.3043 | local ETA 10s | live 2.95 GiB | peak 3.14 GiB
+fed 12/12 bn | step 20/63 | loss 0.6843 | local ETA 8s | live 2.95 GiB | peak 3.14 GiB
+fed 12/12 bn | step 30/63 | loss 0.7339 | local ETA 6s | live 2.95 GiB | peak 3.14 GiB
+fed 12/12 bn | step 40/63 | loss 0.5291 | local ETA 4s | live 2.95 GiB | peak 3.14 GiB
+fed 12/12 bn | step 50/63 | loss 0.1761 | local ETA 2s | live 2.95 GiB | peak 3.14 GiB
+fed 12/12 bn | step 60/63 | loss 0.0332 | local ETA 1s | live 2.95 GiB | peak 3.14 GiB
+fed 12/12 bn | step 63/63 | loss 0.6468 | local ETA 0s | live 2.95 GiB | peak 3.14 GiB
+Validation 12/12 hospital_A_bn bn 32/334 | ETA 31s
+Validation 12/12 hospital_A_bn bn 64/334 | ETA 28s
+Validation 12/12 hospital_A_bn bn 96/334 | ETA 37s
+Validation 12/12 hospital_A_bn bn 128/334 | ETA 38s
+Validation 12/12 hospital_A_bn bn 160/334 | ETA 31s
+Validation 12/12 hospital_A_bn bn 192/334 | ETA 24s
+Validation 12/12 hospital_A_bn bn 224/334 | ETA 18s
+Validation 12/12 hospital_A_bn bn 256/334 | ETA 13s
+Validation 12/12 hospital_A_bn bn 288/334 | ETA 7s
+Validation 12/12 hospital_A_bn bn 320/334 | ETA 2s
+Validation 12/12 hospital_A_bn bn 334/334 | ETA 0s
+Round 12 hospital_A_bn bn: exact 60.18% | NLL 0.5424
+Validation 12/12 hospital_A_bn en 32/334 | ETA 31s
+Validation 12/12 hospital_A_bn en 64/334 | ETA 27s
+Validation 12/12 hospital_A_bn en 96/334 | ETA 41s
+Validation 12/12 hospital_A_bn en 128/334 | ETA 40s
+Validation 12/12 hospital_A_bn en 160/334 | ETA 32s
+Validation 12/12 hospital_A_bn en 192/334 | ETA 26s
+Validation 12/12 hospital_A_bn en 224/334 | ETA 19s
+Validation 12/12 hospital_A_bn en 256/334 | ETA 13s
+Validation 12/12 hospital_A_bn en 288/334 | ETA 8s
+Validation 12/12 hospital_A_bn en 320/334 | ETA 2s
+Validation 12/12 hospital_A_bn en 334/334 | ETA 0s
+Round 12 hospital_A_bn en: exact 58.68% | NLL 0.5208
+Validation 12/12 half_bn bn 32/334 | ETA 31s
+Validation 12/12 half_bn bn 64/334 | ETA 27s
+Validation 12/12 half_bn bn 96/334 | ETA 37s
+Validation 12/12 half_bn bn 128/334 | ETA 38s
+Validation 12/12 half_bn bn 160/334 | ETA 31s
+Validation 12/12 half_bn bn 192/334 | ETA 24s
+Validation 12/12 half_bn bn 224/334 | ETA 18s
+Validation 12/12 half_bn bn 256/334 | ETA 13s
+Validation 12/12 half_bn bn 288/334 | ETA 7s
+Validation 12/12 half_bn bn 320/334 | ETA 2s
+Validation 12/12 half_bn bn 334/334 | ETA 0s
+Round 12 half_bn bn: exact 60.48% | NLL 0.5390
+fed 12/12 en | step 10/63 | loss 0.2170 | local ETA 10s | live 2.95 GiB | peak 3.14 GiB
+fed 12/12 en | step 20/63 | loss 0.4950 | local ETA 8s | live 2.95 GiB | peak 3.14 GiB
+fed 12/12 en | step 30/63 | loss 0.5526 | local ETA 6s | live 2.95 GiB | peak 3.14 GiB
+fed 12/12 en | step 40/63 | loss 0.4883 | local ETA 4s | live 2.95 GiB | peak 3.14 GiB
+fed 12/12 en | step 50/63 | loss 0.1583 | local ETA 2s | live 2.95 GiB | peak 3.14 GiB
+fed 12/12 en | step 60/63 | loss 0.0201 | local ETA 1s | live 2.95 GiB | peak 3.14 GiB
+fed 12/12 en | step 63/63 | loss 0.4882 | local ETA 0s | live 2.95 GiB | peak 3.14 GiB
+Validation 12/12 hospital_B_en bn 32/334 | ETA 31s
+Validation 12/12 hospital_B_en bn 64/334 | ETA 27s
+Validation 12/12 hospital_B_en bn 96/334 | ETA 37s
+Validation 12/12 hospital_B_en bn 128/334 | ETA 38s
+Validation 12/12 hospital_B_en bn 160/334 | ETA 31s
+Validation 12/12 hospital_B_en bn 192/334 | ETA 24s
+Validation 12/12 hospital_B_en bn 224/334 | ETA 18s
+Validation 12/12 hospital_B_en bn 256/334 | ETA 13s
+Validation 12/12 hospital_B_en bn 288/334 | ETA 7s
+Validation 12/12 hospital_B_en bn 320/334 | ETA 2s
+Validation 12/12 hospital_B_en bn 334/334 | ETA 0s
+Round 12 hospital_B_en bn: exact 60.48% | NLL 0.5417
+Validation 12/12 hospital_B_en en 32/334 | ETA 31s
+Validation 12/12 hospital_B_en en 64/334 | ETA 27s
+Validation 12/12 hospital_B_en en 96/334 | ETA 37s
+Validation 12/12 hospital_B_en en 128/334 | ETA 38s
+Validation 12/12 hospital_B_en en 160/334 | ETA 31s
+Validation 12/12 hospital_B_en en 192/334 | ETA 24s
+Validation 12/12 hospital_B_en en 224/334 | ETA 18s
+Validation 12/12 hospital_B_en en 256/334 | ETA 13s
+Validation 12/12 hospital_B_en en 288/334 | ETA 7s
+Validation 12/12 hospital_B_en en 320/334 | ETA 2s
+Validation 12/12 hospital_B_en en 334/334 | ETA 0s
+Round 12 hospital_B_en en: exact 60.48% | NLL 0.4968
+Validation 12/12 half_en en 32/334 | ETA 31s
+Validation 12/12 half_en en 64/334 | ETA 27s
+Validation 12/12 half_en en 96/334 | ETA 37s
+Validation 12/12 half_en en 128/334 | ETA 38s
+Validation 12/12 half_en en 160/334 | ETA 31s
+Validation 12/12 half_en en 192/334 | ETA 24s
+Validation 12/12 half_en en 224/334 | ETA 18s
+Validation 12/12 half_en en 256/334 | ETA 13s
+Validation 12/12 half_en en 288/334 | ETA 7s
+Validation 12/12 half_en en 320/334 | ETA 2s
+Validation 12/12 half_en en 334/334 | ETA 0s
+Round 12 half_en en: exact 60.78% | NLL 0.4986
+Validation 12/12 global bn 32/334 | ETA 31s
+Validation 12/12 global bn 64/334 | ETA 28s
+Validation 12/12 global bn 96/334 | ETA 37s
+Validation 12/12 global bn 128/334 | ETA 38s
+Validation 12/12 global bn 160/334 | ETA 31s
+Validation 12/12 global bn 192/334 | ETA 24s
+Validation 12/12 global bn 224/334 | ETA 18s
+Validation 12/12 global bn 256/334 | ETA 13s
+Validation 12/12 global bn 288/334 | ETA 7s
+Validation 12/12 global bn 320/334 | ETA 2s
+Validation 12/12 global bn 334/334 | ETA 0s
+Round 12 global bn: exact 60.78% | NLL 0.5386
+Validation 12/12 global en 32/334 | ETA 31s
+Validation 12/12 global en 64/334 | ETA 27s
+Validation 12/12 global en 96/334 | ETA 37s
+Validation 12/12 global en 128/334 | ETA 38s
+Validation 12/12 global en 160/334 | ETA 31s
+Validation 12/12 global en 192/334 | ETA 24s
+Validation 12/12 global en 224/334 | ETA 18s
+Validation 12/12 global en 256/334 | ETA 13s
+Validation 12/12 global en 288/334 | ETA 7s
+Validation 12/12 global en 320/334 | ETA 2s
+Validation 12/12 global en 334/334 | ETA 0s
+Round 12 global en: exact 61.38% | NLL 0.5060
+fed {'stage': 'round_12', 'pid': 18369, 'time_utc': '2026-12-30T21:14:35Z', 'offload': False, 'allocator_retries': 0, 'allocator_ooms': 0, 'rss_MiB': 5280.23, 'allocated_MiB': 3013.17, 'reserved_MiB': 3496.0, 'peak_MiB': 3212.65, 'peak_rss_MiB': 8602.91, 'cached_images': 0, 'feature_cache': 1253, 'peak_reserved_MiB': 3496.0, 'free_MiB': 2846.69}
+fed {'incoming': '954f5b128b29f4848d5ada1700d0af2fbf34988140042dded4640731c747ed83', 'bn': 0.5767611809968949, 'hospital_A_bn_steps': 63, 'hospital_A_bn_nonzero_steps': 63, 'en': 0.5361211244761944, 'hospital_B_en_steps': 63, 'hospital_B_en_nonzero_steps': 63, 'loss': 0.5564411527365447, 'hospital_A_bn_delta_l2': 1.91183894536415, 'hospital_B_en_delta_l2': 1.8392080951804919, 'global_delta_l2': 1.5336283166682863, 'update_cosine': 0.3370402273961909, 'cancellation': 0.18229321163147716, 'rounding_l2': 4.6185752987836503e-07, 'outgoing': 'fe1b03e08e8bd6b5763c6c65beb57f5f3f62e95947d082829f3aaefb74dbb13f', 'validation_sha': 'eb2e822666c62190f6a65a6a8bab31bf0db8a8ccb83b482aefaed0cd91cec70d', 'round': 12, 'rows': 250, 'seconds': 463.7727510479999, 'uids': '8dea2b817351a155592723d62a5f953b69b4c2d1c74815d547a08805d6d0f8cb', 'offload': False} training + validation minutes remaining (rough) 0.0
+fed {'stage': 'generation_ready', 'pid': 18369, 'time_utc': '2026-12-30T21:14:35Z', 'offload': False, 'allocator_retries': 0, 'allocator_ooms': 0, 'rss_MiB': 4913.14, 'allocated_MiB': 3013.17, 'reserved_MiB': 3216.0, 'peak_MiB': 3212.65, 'peak_rss_MiB': 8602.91, 'cached_images': 0, 'feature_cache': 191, 'peak_reserved_MiB': 3496.0, 'free_MiB': 3126.69}
+fed en test predictions 20 / 200 ETA seconds 26
+fed en test predictions 40 / 200 ETA seconds 24
+fed en test predictions 60 / 200 ETA seconds 20
+fed en test predictions 80 / 200 ETA seconds 17
+fed en test predictions 100 / 200 ETA seconds 14
+fed en test predictions 120 / 200 ETA seconds 11
+fed en test predictions 140 / 200 ETA seconds 8
+fed en test predictions 160 / 200 ETA seconds 5
+fed en test predictions 180 / 200 ETA seconds 3
+fed en test predictions 200 / 200 ETA seconds 0
+fed bn test predictions 20 / 200 ETA seconds 27
+fed bn test predictions 40 / 200 ETA seconds 24
+fed bn test predictions 60 / 200 ETA seconds 21
+fed bn test predictions 80 / 200 ETA seconds 17
+fed bn test predictions 100 / 200 ETA seconds 14
+fed bn test predictions 120 / 200 ETA seconds 11
+fed bn test predictions 140 / 200 ETA seconds 8
+fed bn test predictions 160 / 200 ETA seconds 6
+fed bn test predictions 180 / 200 ETA seconds 3
+fed bn test predictions 200 / 200 ETA seconds 0
+fed {'stage': 'fed_evaluated', 'pid': 18369, 'time_utc': '2026-12-30T21:15:29Z', 'offload': False, 'allocator_retries': 0, 'allocator_ooms': 0, 'rss_MiB': 4969.1, 'allocated_MiB': 3013.17, 'reserved_MiB': 3520.0, 'peak_MiB': 3212.65, 'peak_rss_MiB': 8602.91, 'cached_images': 0, 'feature_cache': 191, 'peak_reserved_MiB': 3520.0, 'free_MiB': 2822.69}
+pretrained en test predictions 20 / 200 ETA seconds 39
+pretrained en test predictions 40 / 200 ETA seconds 29
+pretrained en test predictions 60 / 200 ETA seconds 29
+pretrained en test predictions 80 / 200 ETA seconds 24
+pretrained en test predictions 100 / 200 ETA seconds 25
+pretrained en test predictions 120 / 200 ETA seconds 20
+pretrained en test predictions 140 / 200 ETA seconds 14
+pretrained en test predictions 160 / 200 ETA seconds 9
+pretrained en test predictions 180 / 200 ETA seconds 4
+pretrained en test predictions 200 / 200 ETA seconds 0
+pretrained bn test predictions 20 / 200 ETA seconds 90
+pretrained bn test predictions 40 / 200 ETA seconds 104
+pretrained bn test predictions 60 / 200 ETA seconds 102
+pretrained bn test predictions 80 / 200 ETA seconds 87
+pretrained bn test predictions 100 / 200 ETA seconds 77
+pretrained bn test predictions 120 / 200 ETA seconds 65
+pretrained bn test predictions 140 / 200 ETA seconds 48
+pretrained bn test predictions 160 / 200 ETA seconds 32
+pretrained bn test predictions 180 / 200 ETA seconds 15
+pretrained bn test predictions 200 / 200 ETA seconds 0
+fed {'stage': 'pretrained_evaluated', 'pid': 18369, 'time_utc': '2026-12-30T21:18:46Z', 'offload': False, 'allocator_retries': 0, 'allocator_ooms': 0, 'rss_MiB': 4969.1, 'allocated_MiB': 3013.17, 'reserved_MiB': 3520.0, 'peak_MiB': 3212.65, 'peak_rss_MiB': 8602.91, 'cached_images': 0, 'feature_cache': 191, 'peak_reserved_MiB': 3520.0, 'free_MiB': 2822.69}
+fed {'stage': 'finished', 'pid': 18369, 'time_utc': '2026-12-30T21:18:46Z', 'offload': False, 'allocator_retries': 0, 'allocator_ooms': 0, 'rss_MiB': 4969.1, 'allocated_MiB': 3013.17, 'reserved_MiB': 3520.0, 'peak_MiB': 3212.65, 'peak_rss_MiB': 8602.91, 'cached_images': 0, 'feature_cache': 191, 'peak_reserved_MiB': 3520.0, 'free_MiB': 2822.69}
+exact arm                       fed  fed_minus_pretrained  pretrained
+metric                                                         
+abs_gap                  3.50                 -21.0       24.50
+agreement               87.00                  78.5        8.50
+bn                      60.00                  56.5        3.50
+bn_only                  2.50                   2.5        0.00
+both                    57.50                  54.0        3.50
+different_wrong          4.50                 -62.5       67.00
+discordant_correctness   8.50                 -16.0       24.50
+empty_bn                 0.00                   0.0        0.00
+empty_en                 0.00                   0.0        0.00
+en                      63.50                  35.5       28.00
+en_only                  6.00                 -18.5       24.50
+flip                    13.00                 -78.5       91.50
+gap                      3.50                 -21.0       24.50
+invalid_pair             0.00                   0.0        0.00
+limit_bn                 0.00                 -18.0       18.00
+limit_en                 0.00                  -1.5        1.50
+mean_accuracy           61.75                  46.0       15.75
+neither                 34.00                 -38.0       72.00
+same_wrong              29.50                  24.5        5.00
+   category  questions  patients                  arm  metric  estimate     low    high
+    overall        200       187 fed_minus_pretrained    flip     -78.5  -84.18  -72.82
+    overall        200       187 fed_minus_pretrained     gap     -21.0  -27.36  -14.56
+    overall        200       187 fed_minus_pretrained abs_gap     -21.0  -31.27   -9.79
+abnormality         40        40 fed_minus_pretrained    flip     -65.0  -80.00  -50.00
+abnormality         40        40 fed_minus_pretrained     gap     -15.0  -32.50    0.00
+abnormality         40        40 fed_minus_pretrained abs_gap     -15.0  -42.50   18.78
+  condition         40        40 fed_minus_pretrained    flip     -75.0  -87.50  -60.00
+  condition         40        40 fed_minus_pretrained     gap       0.0    0.00    0.00
+  condition         40        40 fed_minus_pretrained abs_gap       0.0    0.00    0.00
+   modality         40        40 fed_minus_pretrained    flip     -82.5  -92.50  -70.00
+   modality         40        40 fed_minus_pretrained     gap     -62.5  -77.50  -47.50
+   modality         40        40 fed_minus_pretrained abs_gap     -62.5  -80.00  -45.00
+      organ         40        40 fed_minus_pretrained    flip    -100.0 -100.00 -100.00
+      organ         40        40 fed_minus_pretrained     gap     -32.5  -47.50  -17.50
+      organ         40        40 fed_minus_pretrained abs_gap     -32.5  -50.00  -17.50
+   position         40        40 fed_minus_pretrained    flip     -70.0  -82.56  -55.00
+   position         40        40 fed_minus_pretrained     gap       5.0   -5.00   15.00
+   position         40        40 fed_minus_pretrained abs_gap       5.0  -10.00   17.50
+proxy arm                      fed  fed_minus_pretrained  pretrained
+metric                                                        
+abs_gap                  3.0                -21.50       24.50
+agreement               89.0                 80.50        8.50
+bn                      63.5                 60.00        3.50
+bn_only                  2.5                  2.50        0.00
+both                    61.0                 57.50        3.50
+different_wrong          3.0                -64.00       67.00
+discordant_correctness   8.0                -16.50       24.50
+empty_bn                 0.0                  0.00        0.00
+empty_en                 0.0                  0.00        0.00
+en                      66.5                 38.50       28.00
+en_only                  5.5                -19.00       24.50
+flip                    11.0                -80.50       91.50
+gap                      3.0                -21.50       24.50
+invalid_pair             0.0                  0.00        0.00
+limit_bn                 0.0                -18.00       18.00
+limit_en                 0.0                 -1.50        1.50
+mean_accuracy           65.0                 49.25       15.75
+neither                 31.0                -41.00       72.00
+same_wrong              28.0                 23.00        5.00
+   category  questions  patients                  arm  metric  estimate     low    high
+    overall        200       187 fed_minus_pretrained    flip     -80.5  -85.71  -75.25
+    overall        200       187 fed_minus_pretrained     gap     -21.5  -27.86  -15.27
+    overall        200       187 fed_minus_pretrained abs_gap     -21.5  -31.27  -10.41
+abnormality         40        40 fed_minus_pretrained    flip     -65.0  -80.00  -50.00
+abnormality         40        40 fed_minus_pretrained     gap     -15.0  -32.50    0.00
+abnormality         40        40 fed_minus_pretrained abs_gap     -15.0  -42.50   18.78
+  condition         40        40 fed_minus_pretrained    flip     -75.0  -87.50  -60.00
+  condition         40        40 fed_minus_pretrained     gap       0.0    0.00    0.00
+  condition         40        40 fed_minus_pretrained abs_gap       0.0    0.00    0.00
+   modality         40        40 fed_minus_pretrained    flip     -82.5  -92.50  -70.00
+   modality         40        40 fed_minus_pretrained     gap     -62.5  -77.50  -47.50
+   modality         40        40 fed_minus_pretrained abs_gap     -62.5  -80.00  -45.00
+      organ         40        40 fed_minus_pretrained    flip    -100.0 -100.00 -100.00
+      organ         40        40 fed_minus_pretrained     gap     -32.5  -47.50  -17.50
+      organ         40        40 fed_minus_pretrained abs_gap     -32.5  -50.00  -17.50
+   position         40        40 fed_minus_pretrained    flip     -80.0  -92.50  -67.50
+   position         40        40 fed_minus_pretrained     gap       2.5   -5.00   12.50
+   position         40        40 fed_minus_pretrained abs_gap       2.5  -10.00   15.00
+Complete. Verified 10 PNGs, 10 vector PDFs and Detailed_results.pdf in /home/tanvi/repos/MedVQA_Bias/MedVQA_3070_Linux_31/medvqa_3070_6f1286ea74c0/figures
+END 2026-12-31T03:19:05+06:00 EXIT=0

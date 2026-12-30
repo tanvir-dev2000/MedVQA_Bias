@@ -17,3 +17,12 @@ MedVQA_Linux_Agent/medvqa_3070_*/.lock
 MedVQA_Linux_Agent/medvqa_3070_*/exact_per_pair.csv
 MedVQA_Linux_Agent/medvqa_3070_*/exact_per_pair.json
 MedVQA_Linux_Agent/medvqa_3070_*/*_progress.json
+
+# Study 4 (MedVQA_3070_Linux_31) local-only/private artifacts
+MedVQA_3070_Linux_31/.medvqa3070-py*/
+MedVQA_3070_Linux_31/medvqa_3070_*/COMPLETE
+MedVQA_3070_Linux_31/medvqa_3070_*/.lock
+MedVQA_3070_Linux_31/medvqa_3070_*/fed.pt
+MedVQA_3070_Linux_31/medvqa_3070_*/*.state.gz
+MedVQA_3070_Linux_31/medvqa_3070_*/validation/
+MedVQA_3070_Linux_31/medvqa_3070_*/figures/Detailed_results.pdf

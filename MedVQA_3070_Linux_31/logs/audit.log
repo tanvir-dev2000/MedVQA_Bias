@@ -1,0 +1,16 @@
+Output directory /home/tanvi/repos/MedVQA_Bias/MedVQA_3070_Linux_31/medvqa_3070_6f1286ea74c0
+Reading pinned BanglaMedVQA chest X-ray shards. The first run downloads about 1.5 GB.
+split        test  train
+category                
+abnormality    40    710
+condition      40    707
+modality       40    707
+organ          40    695
+position       40    681
+       patient  image_id  pixel
+split                          
+test       187       191    191
+train     1152      1305   1305
+{'fit': {'rows': 3009, 'patients': 1004, 'images': 1130, 'categories': {'abnormality': 612, 'condition': 607, 'modality': 602, 'organ': 594, 'position': 594}, 'identical_questions': 0, 'no_bengali_script': 0, 'repeated_pairs': 0, 'repeated_en': 0, 'repeated_bn': 2}, 'val': {'rows': 334, 'patients': 112, 'images': 123, 'categories': {'condition': 68, 'modality': 68, 'organ': 68, 'abnormality': 66, 'position': 64}, 'identical_questions': 0, 'no_bengali_script': 0, 'repeated_pairs': 0, 'repeated_en': 0, 'repeated_bn': 0}, 'test': {'rows': 200, 'patients': 187, 'images': 191, 'categories': {'modality': 40, 'abnormality': 40, 'organ': 40, 'condition': 40, 'position': 40}, 'identical_questions': 0, 'no_bengali_script': 0, 'repeated_pairs': 0, 'repeated_en': 0, 'repeated_bn': 0}}
+Excluded: {'rows': 157, 'patients': 36}
+Verified split and schedule: 3009 fit, 334 validation, 200 test. 756 updates per path.
